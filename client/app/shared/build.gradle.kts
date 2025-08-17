@@ -1,0 +1,153 @@
+plugins {
+    kotlin("multiplatform")
+    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.jetbrains.compose)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ktorfit)
+    alias(libs.plugins.ksp)
+}
+
+kotlin {
+    applyDefaultHierarchyTemplate()
+    explicitApi()
+
+    androidTarget()
+    jvm()
+    @Suppress("OPT_IN_USAGE")
+    wasmJs {
+        browser {
+            testTask {
+                enabled = false
+            }
+        }
+
+        binaries.executable()
+    }
+
+    sourceSets {
+        all {
+            // Disable warnings and errors related to these expected @OptIn annotations.
+            // See: https://kotlinlang.org/docs/opt-in-requirements.html#module-wide-opt-in
+            languageSettings.optIn("kotlin.RequiresOptIn")
+            languageSettings.optIn("kotlin.time.ExperimentalTime")
+        }
+
+        val commonMain by getting {
+            dependencies {
+                api(libs.kotlinx.coroutines.core)
+                api(libs.kotlinx.serialization.json)
+                implementation(libs.kotlinx.datetime)
+
+                api(compose.runtime)
+                api(compose.foundation)
+                api(compose.ui)
+                implementation(compose.material3)
+                implementation(compose.material3AdaptiveNavigationSuite)
+                implementation(compose.materialIconsExtended)
+                implementation(compose.components.resources)
+
+                implementation(libs.window.size)
+
+                // State Management - statex
+                implementation(libs.kodetools.statex.viewmodel)
+
+                api(libs.multiplatform.settings)
+                implementation(libs.multiplatform.settings.serialization)
+                implementation(libs.multiplatform.settings.no.arg)
+
+                // Storage - storagex
+                implementation(libs.kodetools.storagex.krud)
+                api(libs.kodetools.storagex.keyvalue)
+                implementation(libs.kodetools.storagex.keyvalue.cache)
+                implementation(libs.kodetools.storagex.keyvalue.settings)
+
+                api(libs.ktor.client.core)
+                implementation(libs.ktor.client.content.negotiation)
+                implementation(libs.ktor.serialization.kotlinx.json)
+                implementation(libs.ktor.client.logging)
+
+                api(libs.image.coil.compose)
+
+                implementation(libs.androidx.navigation)
+
+                // Network Utils - ktorfit
+                implementation(libs.ktorfit.runtime)
+                implementation(libs.ktorfit.converters.flow)
+                implementation(libs.ktorfit.converters.response)
+
+                implementation(libs.di.kotlin.inject)
+            }
+        }
+
+        val androidMain by getting {
+            dependencies {
+                api(libs.kotlinx.coroutines.android)
+
+                implementation(libs.compose.ui.tooling)
+                implementation(libs.compose.ui.tooling.preview)
+
+                api(libs.ktor.client.okhttp)
+
+                implementation(libs.androidx.activity.ktx)
+
+                implementation(libs.image.coil.gif)
+                implementation(libs.image.coil.video)
+                implementation(libs.image.coil.svg)
+                implementation(libs.image.coil.okhttp)
+
+                implementation(libs.androidx.browser)
+
+                implementation(libs.androidx.camera.core)
+                implementation(libs.androidx.camera.camera2)
+                implementation(libs.androidx.camera.lifecycle)
+                implementation(libs.androidx.camera.view)
+                implementation(libs.androidx.camera.mlkit)
+
+                implementation(libs.google.mlkit.barcode.scanner)
+            }
+        }
+
+        val jvmMain by getting {
+            dependencies {
+                api(libs.kotlinx.coroutines.swing)
+
+                implementation(libs.compose.ui.tooling)
+                implementation(libs.compose.ui.tooling.preview)
+
+                implementation(libs.image.coil.okhttp)
+
+                api(libs.ktor.client.okhttp)
+            }
+        }
+    }
+
+    compilerOptions {
+        freeCompilerArgs.add("-Xexpect-actual-classes")
+        freeCompilerArgs.add("-Xskip-prerelease-check")
+    }
+}
+
+dependencies {
+    add("kspCommonMainMetadata", libs.di.kotlin.inject.ksp)
+    add("kspAndroid", libs.di.kotlin.inject.ksp)
+    add("kspJvm", libs.di.kotlin.inject.ksp)
+    add("kspWasmJs", libs.di.kotlin.inject.ksp)
+
+    // Android:
+}
+
+android {
+    namespace = "codes.chriskeenan.home.client.app.shared"
+
+    compileSdk = AppConstants.Android.compileSdkVersion
+
+    defaultConfig {
+        minSdk = AppConstants.Android.minSdkVersion
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+}

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">Home Base</string>
+
+    <string name="theme_preference_light">Light</string>
+    <string name="theme_preference_dark">Dark</string>
+    <string name="theme_preference_system">System</string>
+
+    <string name="landing_header">Welcome Home.</string>
+    <string name="landing_subtitle">Your private smart home hub — securely connect to your services and control your home from anywhere.</string>
+    <string name="landing_host_label">Enter Home Domain</string>
+    <string name="landing_host_placeholder">home.example.com</string>
+    <string name="landing_action_login">Log in</string>
+
+    <string name="permission_rationale_action_dismiss">Not now</string>
+    <string name="permission_rationale_action_confirm_open_settings">Open Settings</string>
+    <string name="permission_rationale_action_confirm_allow">Allow</string>
+    <string name="permission_rationale_settings_label_denied">Permission was denied with “Don’t ask again”. You can enable it anytime in Settings.</string>
+    <string name="permission_rationale_settings_label">You can change this decision anytime in Settings.</string>
+
+</resources>

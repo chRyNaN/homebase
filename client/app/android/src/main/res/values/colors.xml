@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Brand gradient endpoints -->
+    <color name="accent_primary">#6D8CFF</color>   <!-- blue -->
+    <color name="accent_secondary">#9B59FF</color> <!-- purple -->
+
+    <!-- Primary brand color mapping (use brand for primary as well) -->
+    <color name="primary">#6D8CFF</color>
+    <color name="primary_variant">#9B59FF</color>
+
+    <!-- Dark background from HTML -->
+    <color name="primary_dark">#0B1220</color>
+
+    <!-- Secondary (light content/surfaces) -->
+    <color name="secondary">#FFFFFF</color>
+    <color name="secondary_variant">#F7F9FF</color> <!-- subtle cool-tinted surface -->
+    <color name="secondary_dark">#A3ADC2</color>    <!-- muted on dark -->
+
+    <!-- Error aligned to theme -->
+    <color name="error">#FF6B6B</color>
+
+    <!-- System/navigation bar color -->
+    <color name="system_navigation_bar_color">@color/primary_dark</color>
+
+    <!-- AppBar colors -->
+    <color name="app_bar_light">#FFFFFF</color>
+    <color name="app_bar_accent">@color/primary_dark</color>
+
+    <!-- Additional helpful tokens (optional, for parity with Compose theme) -->
+    <color name="background_dark">#0B1220</color>
+    <color name="background_light">#FFFFFF</color>
+
+    <color name="surface_dark">#111827</color>         <!-- panel base -->
+    <color name="surface_variant_dark">#1A2334</color>
+    <color name="surface_light">#F7F9FF</color>
+    <color name="surface_variant_light">#E6EAF5</color>
+
+    <color name="on_background_dark">#FFFFFFFF</color>
+    <color name="on_background_light">#0B1220</color>
+
+    <color name="on_surface_dark">#FFFFFFFF</color>
+    <color name="on_surface_variant_dark">#A3ADC2</color>
+    <color name="on_surface_light">#0B1220</color>
+    <color name="on_surface_variant_light">#5B6475</color>
+
+    <!-- Border/glass outline from HTML (8% white) -->
+    <color name="border_on_dark">#14FFFFFF</color>
+
+    <!-- Accent from HTML -->
+    <color name="accent_1">#A5B4FC</color>
+
+</resources>
