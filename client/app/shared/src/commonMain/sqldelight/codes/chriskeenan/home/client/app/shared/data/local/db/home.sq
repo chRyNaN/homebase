@@ -1,0 +1,145 @@
+-- Database schema for Smart Home API
+-- Package: codes.chriskeenan.home.client.app.shared.data.local.db
+
+CREATE TABLE home (
+  domain TEXT NOT NULL PRIMARY KEY,
+  name TEXT,
+  description TEXT,
+  timezone TEXT,
+  locale TEXT,
+  latitude REAL,
+  longitude REAL,
+  units_temperature TEXT,
+  units_length TEXT,
+  units_mass TEXT,
+  units_pressure TEXT,
+  units_speed TEXT,
+  version TEXT,
+  created TEXT,
+  updated TEXT
+);
+
+CREATE TABLE level (
+  id TEXT NOT NULL PRIMARY KEY,
+  name TEXT NOT NULL,
+  sort INTEGER,
+  icon TEXT,
+  metadata TEXT
+);
+
+CREATE TABLE area (
+  id TEXT NOT NULL PRIMARY KEY,
+  name TEXT NOT NULL,
+  level_id TEXT,
+  icon TEXT,
+  metadata TEXT
+);
+
+CREATE TABLE device (
+  id TEXT NOT NULL PRIMARY KEY,
+  name TEXT NOT NULL,
+  area_id TEXT,
+  manufacturer TEXT,
+  model TEXT,
+  integration_id TEXT,
+  via_device_id TEXT,
+  identifiers TEXT,
+  connections TEXT,
+  metadata TEXT
+);
+
+CREATE TABLE entity (
+  id TEXT NOT NULL PRIMARY KEY,
+  device_id TEXT NOT NULL,
+  area_id TEXT,
+  domain TEXT NOT NULL,
+  device_class TEXT,
+  unit_of_measurement TEXT,
+  state_class TEXT,
+  supported_features INTEGER,
+  icon TEXT,
+  category TEXT,
+  hidden INTEGER,
+  disabled INTEGER,
+  metadata TEXT
+);
+
+CREATE TABLE zone (
+  id TEXT NOT NULL PRIMARY KEY,
+  name TEXT NOT NULL,
+  latitude REAL NOT NULL,
+  longitude REAL NOT NULL,
+  radius_m REAL NOT NULL,
+  passive INTEGER NOT NULL,
+  icon TEXT,
+  color TEXT,
+  metadata TEXT
+);
+
+-- Basic queries
+getHome:
+SELECT * FROM home LIMIT 1;
+
+upsertHome:
+INSERT OR REPLACE INTO home(
+  domain, name, description, timezone, locale, latitude, longitude,
+  units_temperature, units_length, units_mass, units_pressure, units_speed,
+  version, created, updated
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+getLevels:
+SELECT * FROM level ORDER BY (sort IS NULL), sort, name;
+
+getLevel:
+SELECT * FROM level WHERE id = ?;
+
+upsertLevel:
+INSERT OR REPLACE INTO level(id, name, sort, icon, metadata) VALUES(?, ?, ?, ?, ?);
+
+deleteLevel:
+DELETE FROM level WHERE id = ?;
+
+getAreas:
+SELECT * FROM area WHERE (:levelId IS NULL OR level_id = :levelId) ORDER BY name;
+
+getArea:
+SELECT * FROM area WHERE id = ?;
+
+upsertArea:
+INSERT OR REPLACE INTO area(id, name, level_id, icon, metadata) VALUES(?, ?, ?, ?, ?);
+
+deleteArea:
+DELETE FROM area WHERE id = ?;
+
+getDevices:
+SELECT * FROM device WHERE (:areaId IS NULL OR area_id = :areaId) ORDER BY name;
+
+getDevice:
+SELECT * FROM device WHERE id = ?;
+
+upsertDevice:
+INSERT OR REPLACE INTO device(id, name, area_id, manufacturer, model, integration_id, via_device_id, identifiers, connections, metadata)
+VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+getEntities:
+SELECT * FROM entity WHERE (:deviceId IS NULL OR device_id = :deviceId) AND (:areaId IS NULL OR area_id = :areaId);
+
+getEntity:
+SELECT * FROM entity WHERE id = ?;
+
+upsertEntity:
+INSERT OR REPLACE INTO entity(id, device_id, area_id, domain, device_class, unit_of_measurement, state_class, supported_features, icon, category, hidden, disabled, metadata)
+VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+getZones:
+SELECT * FROM zone ORDER BY name;
+
+getZone:
+SELECT * FROM zone WHERE id = ?;
+
+upsertZone:
+INSERT OR REPLACE INTO zone(id, name, latitude, longitude, radius_m, passive, icon, color, metadata)
+VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+deleteZone:
+DELETE FROM zone WHERE id = ?;

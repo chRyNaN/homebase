@@ -6,6 +6,8 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ktorfit)
     alias(libs.plugins.ksp)
+    // SQLDelight for local cache/database
+    id("app.cash.sqldelight") version "2.0.2"
 }
 
 kotlin {
@@ -77,6 +79,11 @@ kotlin {
                 implementation(libs.ktorfit.converters.response)
 
                 implementation(libs.di.kotlin.inject)
+
+                // SQLDelight runtime + storagex integration
+                implementation("app.cash.sqldelight:runtime:2.0.2")
+                implementation("app.cash.sqldelight:coroutines-extensions:2.0.2")
+                implementation(libs.kodetools.storagex.sqldelight.core)
             }
         }
 
@@ -105,6 +112,9 @@ kotlin {
                 implementation(libs.androidx.camera.mlkit)
 
                 implementation(libs.google.mlkit.barcode.scanner)
+
+                // SQLDelight Android driver
+                implementation("app.cash.sqldelight:android-driver:2.0.2")
             }
         }
 
@@ -118,6 +128,9 @@ kotlin {
                 implementation(libs.image.coil.okhttp)
 
                 api(libs.ktor.client.okhttp)
+
+                // SQLDelight JVM driver (SQLite via JDBC)
+                implementation("app.cash.sqldelight:sqlite-driver:2.0.2")
             }
         }
     }
@@ -135,6 +148,15 @@ dependencies {
     add("kspWasmJs", libs.di.kotlin.inject.ksp)
 
     // Android:
+}
+
+sqldelight {
+    databases {
+        create("HomeDatabase") {
+            packageName.set("codes.chriskeenan.home.client.app.shared.data.local.db")
+            // The schema and migration files will be placed under commonMain/sqldelight
+        }
+    }
 }
 
 android {
