@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.client.app.shared.api
+package codes.chriskeenan.home.client.app.shared.api.smarthome
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

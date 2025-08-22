@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.client.app.shared.api
+package codes.chriskeenan.home.client.app.shared.api.smarthome
 
 import de.jensklingenberg.ktorfit.http.Body
 import de.jensklingenberg.ktorfit.http.DELETE

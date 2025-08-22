@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.client.app.shared.api
+package codes.chriskeenan.home.client.app.shared.api.smarthome
 
 import codes.chriskeenan.home.client.app.shared.api.location.Address
 import codes.chriskeenan.home.client.app.shared.api.units.HomeUnits

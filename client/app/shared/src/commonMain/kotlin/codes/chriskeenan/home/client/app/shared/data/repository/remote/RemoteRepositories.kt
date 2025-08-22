@@ -1,6 +1,23 @@
 package codes.chriskeenan.home.client.app.shared.data.repository.remote
 
-import codes.chriskeenan.home.client.app.shared.api.*
+import codes.chriskeenan.home.client.app.shared.api.smarthome.Area
+import codes.chriskeenan.home.client.app.shared.api.smarthome.AreasApi
+import codes.chriskeenan.home.client.app.shared.api.smarthome.Device
+import codes.chriskeenan.home.client.app.shared.api.smarthome.DevicesApi
+import codes.chriskeenan.home.client.app.shared.api.smarthome.EntitiesApi
+import codes.chriskeenan.home.client.app.shared.api.smarthome.Entity
+import codes.chriskeenan.home.client.app.shared.api.smarthome.Home
+import codes.chriskeenan.home.client.app.shared.api.smarthome.HomeApi
+import codes.chriskeenan.home.client.app.shared.api.smarthome.Level
+import codes.chriskeenan.home.client.app.shared.api.smarthome.LevelsApi
+import codes.chriskeenan.home.client.app.shared.api.smarthome.UpdateAreaRequest
+import codes.chriskeenan.home.client.app.shared.api.smarthome.UpdateDeviceRequest
+import codes.chriskeenan.home.client.app.shared.api.smarthome.UpdateEntityRequest
+import codes.chriskeenan.home.client.app.shared.api.smarthome.UpdateHomeRequest
+import codes.chriskeenan.home.client.app.shared.api.smarthome.UpdateLevelRequest
+import codes.chriskeenan.home.client.app.shared.api.smarthome.UpdateZoneRequest
+import codes.chriskeenan.home.client.app.shared.api.smarthome.Zone
+import codes.chriskeenan.home.client.app.shared.api.smarthome.ZonesApi
 import codes.chriskeenan.home.client.app.shared.data.repository.*
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -12,17 +29,19 @@ public class RemoteHomeRepository(private val api: HomeApi) : HomeRepository {
     override suspend fun get(): Home? = api.getHome().also { state.value = it }
     override suspend fun upsert(home: Home) {
         // Only updates are supported remotely
-        state.value = api.updateHome(UpdateHomeRequest(
-            domain = home.domain,
-            name = home.name,
-            description = home.description,
-            address = home.location?.address,
-            timezone = home.location?.timezone?.id,
-            locale = home.location?.locale?.value,
-            latitude = home.location?.latitude,
-            longitude = home.location?.longitude,
-            units = home.units
-        ))
+        state.value = api.updateHome(
+            UpdateHomeRequest(
+                domain = home.domain,
+                name = home.name,
+                description = home.description,
+                address = home.location?.address,
+                timezone = home.location?.timezone?.id,
+                locale = home.location?.locale?.value,
+                latitude = home.location?.latitude,
+                longitude = home.location?.longitude,
+                units = home.units
+            )
+        )
     }
 }
 
@@ -33,7 +52,9 @@ public class RemoteLevelRepository(private val api: LevelsApi) : LevelRepository
     override suspend fun list(): List<Level> = api.listLevels().also { all.value = it }
     override suspend fun get(id: String): Level? = api.getLevel(id)
     override suspend fun upsert(item: Level) {
-        val updated = api.updateLevel(item.id, UpdateLevelRequest(name = item.name, sort = item.sort, icon = item.icon, metadata = item.metadata))
+        val updated = api.updateLevel(item.id,
+            UpdateLevelRequest(name = item.name, sort = item.sort, icon = item.icon, metadata = item.metadata)
+        )
         all.value = all.value.filterNot { it.id == updated.id } + updated
     }
     override suspend fun delete(id: String) {
@@ -49,7 +70,9 @@ public class RemoteAreaRepository(private val api: AreasApi) : AreaRepository {
     override suspend fun list(levelId: String?): List<Area> = api.listAreas(levelId).also { all.value = it }
     override suspend fun get(id: String): Area? = api.getArea(id)
     override suspend fun upsert(item: Area) {
-        val updated = api.updateArea(item.id, UpdateAreaRequest(name = item.name, levelId = item.levelId, icon = item.icon, metadata = item.metadata))
+        val updated = api.updateArea(item.id,
+            UpdateAreaRequest(name = item.name, levelId = item.levelId, icon = item.icon, metadata = item.metadata)
+        )
         all.value = all.value.filterNot { it.id == updated.id } + updated
     }
     override suspend fun delete(id: String) {
@@ -65,7 +88,9 @@ public class RemoteDeviceRepository(private val api: DevicesApi) : DeviceReposit
     override suspend fun list(areaId: String?): List<Device> = api.listDevices(areaId).also { all.value = it }
     override suspend fun get(id: String): Device? = api.getDevice(id)
     override suspend fun upsert(item: Device) {
-        val updated = api.updateDevice(item.id, UpdateDeviceRequest(areaId = item.areaId, name = item.name, metadata = item.metadata))
+        val updated = api.updateDevice(item.id,
+            UpdateDeviceRequest(areaId = item.areaId, name = item.name, metadata = item.metadata)
+        )
         all.value = all.value.filterNot { it.id == updated.id } + updated
     }
 }
@@ -77,7 +102,16 @@ public class RemoteEntityRepository(private val api: EntitiesApi) : EntityReposi
     override suspend fun list(deviceId: String?, areaId: String?): List<Entity> = api.listEntities(deviceId, areaId).also { all.value = it }
     override suspend fun get(id: String): Entity? = api.getEntity(id)
     override suspend fun upsert(item: Entity) {
-        val updated = api.updateEntity(item.id, UpdateEntityRequest(areaId = item.areaId, name = null, icon = item.icon, hidden = item.hidden, disabled = item.disabled, metadata = item.metadata))
+        val updated = api.updateEntity(item.id,
+            UpdateEntityRequest(
+                areaId = item.areaId,
+                name = null,
+                icon = item.icon,
+                hidden = item.hidden,
+                disabled = item.disabled,
+                metadata = item.metadata
+            )
+        )
         all.value = all.value.filterNot { it.id == updated.id } + updated
     }
 }
@@ -89,7 +123,18 @@ public class RemoteZoneRepository(private val api: ZonesApi) : ZoneRepository {
     override suspend fun list(): List<Zone> = api.listZones().also { all.value = it }
     override suspend fun get(id: String): Zone? = api.getZone(id)
     override suspend fun upsert(item: Zone) {
-        val updated = api.updateZone(item.id, UpdateZoneRequest(name = item.name, latitude = item.latitude, longitude = item.longitude, radiusMeters = item.radiusMeters, passive = item.passive, icon = item.icon, color = item.color, metadata = item.metadata))
+        val updated = api.updateZone(item.id,
+            UpdateZoneRequest(
+                name = item.name,
+                latitude = item.latitude,
+                longitude = item.longitude,
+                radiusMeters = item.radiusMeters,
+                passive = item.passive,
+                icon = item.icon,
+                color = item.color,
+                metadata = item.metadata
+            )
+        )
         all.value = all.value.filterNot { it.id == updated.id } + updated
     }
     override suspend fun delete(id: String) {
