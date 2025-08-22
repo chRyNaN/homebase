@@ -2,6 +2,8 @@ package codes.chriskeenan.home.client.app.shared.di
 
 import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.staticCompositionLocalOf
+import codes.chriskeenan.home.client.app.shared.analytics.AnalyticsRecorder
+import codes.chriskeenan.home.client.app.shared.analytics.LoggerAnalyticsRecorder
 import codes.chriskeenan.home.client.app.shared.util.DefaultHostProvider
 import codes.chriskeenan.home.client.app.shared.util.DefaultKtorfitFactory
 import codes.chriskeenan.home.client.app.shared.util.HomeImageLoaderFactory
@@ -104,6 +106,16 @@ public abstract class ApplicationComponent public constructor() : ApplicationDep
     @Provides
     @ApplicationScoped
     public fun provideLogger(): Logger = Logger
+
+    @Provides
+    @ApplicationScoped
+    public fun provideAnalyticsRecorder(
+        logger: Logger,
+        json: Json,
+    ): AnalyticsRecorder = LoggerAnalyticsRecorder(
+        logger = logger,
+        json = json
+    )
 
     @Provides
     @ApplicationScoped

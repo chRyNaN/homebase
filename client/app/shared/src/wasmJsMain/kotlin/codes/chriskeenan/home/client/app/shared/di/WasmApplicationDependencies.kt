@@ -1,5 +1,6 @@
 package codes.chriskeenan.home.client.app.shared.di
 
+import codes.chriskeenan.home.client.app.shared.analytics.AnalyticsRecorder
 import codes.chriskeenan.home.client.app.shared.util.ApplicationCoroutineScope
 import codes.chriskeenan.home.client.app.shared.util.HomeImageLoaderFactory
 import codes.chriskeenan.home.client.app.shared.util.KtorfitFactory
@@ -20,6 +21,7 @@ public actual interface ApplicationDependencies {
     @OptIn(ExperimentalTime::class)
     public actual val clock: Clock
     public actual val logger: Logger
+    public actual val analyticsRecorder: AnalyticsRecorder
     public actual val applicationCoroutineScope: ApplicationCoroutineScope
     public actual val imageLoaderFactory: HomeImageLoaderFactory
 
