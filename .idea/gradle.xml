@@ -12,6 +12,11 @@
                   <project path="$PROJECT_DIR$/build-logic" />
                 </projects>
               </build>
+              <build path="$PROJECT_DIR$/build-plugins/gradle" name="gradle">
+                <projects>
+                  <project path="$PROJECT_DIR$/build-plugins/gradle" />
+                </projects>
+              </build>
             </builds>
           </compositeBuild>
         </compositeConfiguration>
@@ -24,6 +29,10 @@
             <option value="$PROJECT_DIR$/app" />
             <option value="$PROJECT_DIR$/app/server" />
             <option value="$PROJECT_DIR$/build-logic" />
+            <option value="$PROJECT_DIR$/build-plugins" />
+            <option value="$PROJECT_DIR$/build-plugins/gradle" />
+            <option value="$PROJECT_DIR$/build-plugins/kotlin" />
+            <option value="$PROJECT_DIR$/build-plugins/ksp" />
             <option value="$PROJECT_DIR$/client" />
             <option value="$PROJECT_DIR$/client/app" />
             <option value="$PROJECT_DIR$/client/app/android" />

@@ -20,7 +20,7 @@ dependencyResolutionManagement {
 plugins {
     // This is the plugin we use to handle our dependency versions. See the versions.properties file for the latest versions.
     // See https://jmfayard.github.io/refreshVersions
-    id("de.fayard.refreshVersions") version "0.60.5"
+    id("de.fayard.refreshVersions") version "0.60.6"
 
     // See root build.gradle.kts file for the rest of the plugins applied.
 }

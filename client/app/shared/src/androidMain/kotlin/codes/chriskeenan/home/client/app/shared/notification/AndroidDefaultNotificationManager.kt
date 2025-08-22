@@ -16,6 +16,7 @@ public operator fun codes.chriskeenan.home.client.app.shared.notification.Notifi
 ): codes.chriskeenan.home.client.app.shared.notification.NotificationManager =
     AndroidDefaultNotificationManager(context = context)
 
+@SuppressLint("NotificationPermission") // Optional: class-level if you want to silence all occurrences in this file
 internal class AndroidDefaultNotificationManager internal constructor(
     override val context: Context
 ) : codes.chriskeenan.home.client.app.shared.notification.NotificationManager {

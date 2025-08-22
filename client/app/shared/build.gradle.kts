@@ -6,8 +6,8 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ktorfit)
     alias(libs.plugins.ksp)
-    // SQLDelight for local cache/database
-    id("app.cash.sqldelight") version "2.0.2"
+    alias(libs.plugins.sqldelight)
+    id("build.plugins.gradle")
 }
 
 kotlin {
@@ -16,6 +16,8 @@ kotlin {
 
     androidTarget()
     jvm()
+
+    /* FIXME: Re-enable
     @Suppress("OPT_IN_USAGE")
     wasmJs {
         browser {
@@ -25,7 +27,7 @@ kotlin {
         }
 
         binaries.executable()
-    }
+    }*/
 
     sourceSets {
         all {
@@ -145,7 +147,7 @@ dependencies {
     add("kspCommonMainMetadata", libs.di.kotlin.inject.ksp)
     add("kspAndroid", libs.di.kotlin.inject.ksp)
     add("kspJvm", libs.di.kotlin.inject.ksp)
-    add("kspWasmJs", libs.di.kotlin.inject.ksp)
+    // FIXME: Re-enable: add("kspWasmJs", libs.di.kotlin.inject.ksp)
 
     // Android:
 }
