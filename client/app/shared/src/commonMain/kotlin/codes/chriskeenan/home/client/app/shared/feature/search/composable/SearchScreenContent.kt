@@ -46,7 +46,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import codes.chriskeenan.home.client.app.shared.feature.search.api.SearchResult
+import codes.chriskeenan.home.client.app.shared.feature.search.api.result.SearchResult
 import codes.chriskeenan.home.client.app.shared.feature.search.api.SearchSuggestion
 import home.client.app.shared.generated.resources.Res
 import home.client.app.shared.generated.resources.search_action_clear

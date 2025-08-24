@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import codes.chriskeenan.home.client.app.shared.feature.search.api.DefaultSearchSuggestion
-import codes.chriskeenan.home.client.app.shared.feature.search.api.SearchResult
+import codes.chriskeenan.home.client.app.shared.feature.search.api.result.SearchResult
 import codes.chriskeenan.home.client.app.shared.feature.search.api.SearchSuggestion
 import codes.chriskeenan.home.client.app.shared.feature.search.composable.SearchScreenContent
 

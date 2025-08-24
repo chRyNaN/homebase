@@ -6,7 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import codes.chriskeenan.home.client.app.shared.feature.search.api.DefaultSearchSuggestion
-import codes.chriskeenan.home.client.app.shared.feature.search.api.SearchResult
+import codes.chriskeenan.home.client.app.shared.feature.search.api.result.SearchResult
 import codes.chriskeenan.home.client.app.shared.feature.search.api.SearchSuggestion
 import codes.chriskeenan.home.client.app.shared.theme.HomeTheme
 
