@@ -71,6 +71,8 @@ public fun SignUpForm(
     isSignUpEnabled: Boolean = true,
     title: String = "Create your account",
     subtitle: String? = null,
+    toggleLinkLabel: String? = null,
+    onToggleClick: (() -> Unit)? = null,
 ) {
 
     val cs = MaterialTheme.colorScheme
@@ -82,6 +84,18 @@ public fun SignUpForm(
             .ambientBrandBackground(darkTheme = HomeTheme.isInDarkTheme()),
         contentAlignment = Alignment.Center
     ) {
+        // Optional toggle action (e.g., switch to Sign In)
+        if (!toggleLinkLabel.isNullOrBlank() && onToggleClick != null) {
+            androidx.compose.material3.TextButton(
+                onClick = onToggleClick,
+                enabled = !isLoading,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(16.dp)
+            ) {
+                androidx.compose.material3.Text(text = toggleLinkLabel)
+            }
+        }
         val scroll = rememberScrollState()
 
         AnimatedVisibility(

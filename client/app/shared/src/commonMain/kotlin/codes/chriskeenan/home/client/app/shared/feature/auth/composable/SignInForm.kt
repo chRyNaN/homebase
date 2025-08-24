@@ -71,6 +71,8 @@ public fun SignInForm(
     isSendCodeEnabled: Boolean = true,
     title: String = stringResource(Res.string.auth_signin_title),
     subtitle: String? = stringResource(Res.string.auth_signin_subtitle),
+    toggleLinkLabel: String? = null,
+    onToggleClick: (() -> Unit)? = null,
 ) {
     val cs = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(24.dp)
@@ -81,6 +83,18 @@ public fun SignInForm(
             .ambientBrandBackground(darkTheme = HomeTheme.isInDarkTheme()),
         contentAlignment = Alignment.Center
     ) {
+        // Optional toggle action (e.g., switch to Sign Up)
+        if (!toggleLinkLabel.isNullOrBlank() && onToggleClick != null) {
+            androidx.compose.material3.TextButton(
+                onClick = onToggleClick,
+                enabled = !(isLoadingPasskey || isLoadingSendCode),
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(16.dp)
+            ) {
+                androidx.compose.material3.Text(text = toggleLinkLabel)
+            }
+        }
         val scroll = rememberScrollState()
 
         AnimatedVisibility(

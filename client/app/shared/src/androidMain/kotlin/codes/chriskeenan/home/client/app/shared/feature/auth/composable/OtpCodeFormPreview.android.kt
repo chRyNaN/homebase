@@ -14,7 +14,7 @@ import codes.chriskeenan.home.client.app.shared.theme.HomeTheme
 private fun OtpCodeFormPreview() {
     HomeTheme {
         OtpCodeForm(
-            code = TextFieldValue(""),
+            code = codes.chriskeenan.home.client.app.shared.ui.model.TextFieldStateModel(""),
             onCodeChange = {},
             onSubmit = {},
             modifier = Modifier.fillMaxSize(),

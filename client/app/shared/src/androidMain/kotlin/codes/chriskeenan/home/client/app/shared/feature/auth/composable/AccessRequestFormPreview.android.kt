@@ -8,6 +8,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import codes.chriskeenan.home.client.app.shared.api.users.AccessRequestStatus
 import codes.chriskeenan.home.client.app.shared.theme.HomeTheme
+import codes.chriskeenan.home.client.app.shared.ui.model.TextFieldStateModel
 
 @Preview(name = "AccessRequestForm - Request (Light)", showBackground = true)
 @Preview(name = "AccessRequestForm - Request (Dark)", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
@@ -18,7 +19,7 @@ private fun AccessRequestFormPreview_Request() {
             status = null,
             onRequestAccess = {},
             onRefresh = {},
-            note = TextFieldValue(""),
+            note = codes.chriskeenan.home.client.app.shared.ui.model.TextFieldStateModel(""),
             onNoteChange = {},
             modifier = Modifier.fillMaxSize(),
             isLoading = false,
@@ -36,7 +37,7 @@ private fun AccessRequestFormPreview_Pending() {
             status = AccessRequestStatus.PENDING,
             onRequestAccess = {},
             onRefresh = {},
-            note = TextFieldValue(""),
+            note = TextFieldStateModel(""),
             onNoteChange = {},
             modifier = Modifier.fillMaxSize(),
             isLoading = false,
@@ -54,8 +55,7 @@ private fun AccessRequestFormPreview_Denied() {
             status = AccessRequestStatus.DENIED,
             onRequestAccess = {},
             onRefresh = {},
-            note = TextFieldValue("")
-                .copy(text = "I rent the downstairs apartment; please grant access."),
+            note = codes.chriskeenan.home.client.app.shared.ui.model.TextFieldStateModel("I rent the downstairs apartment; please grant access."),
             onNoteChange = {},
             modifier = Modifier.fillMaxSize(),
             isLoading = false,
