@@ -26,4 +26,11 @@
     <string name="auth_signup_action_sign_up">Sign up</string>
     <string name="auth_signup_action_signing_up">Signing up…</string>
 
+    
+    <!-- Auth / OTP Verification -->
+    <string name="auth_otp_label_code">Verification code</string>
+    <string name="auth_otp_action_verify">Verify</string>
+    <string name="auth_otp_action_verifying">Verifying…</string>
+    <string name="auth_otp_hint_code_digits">6-digit code</string>
+
 </resources>
