@@ -1,0 +1,65 @@
+package codes.chriskeenan.home.client.app.shared.feature.auth.composable
+
+import android.content.res.Configuration
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.tooling.preview.Preview
+import codes.chriskeenan.home.client.app.shared.api.users.AccessRequestStatus
+import codes.chriskeenan.home.client.app.shared.theme.HomeTheme
+
+@Preview(name = "AccessRequestForm - Request (Light)", showBackground = true)
+@Preview(name = "AccessRequestForm - Request (Dark)", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+private fun AccessRequestFormPreview_Request() {
+    HomeTheme {
+        AccessRequestForm(
+            status = null,
+            onRequestAccess = {},
+            onRefresh = {},
+            note = TextFieldValue(""),
+            onNoteChange = {},
+            modifier = Modifier.fillMaxSize(),
+            isLoading = false,
+            isActionEnabled = true,
+        )
+    }
+}
+
+@Preview(name = "AccessRequestForm - Pending (Light)", showBackground = true)
+@Preview(name = "AccessRequestForm - Pending (Dark)", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+private fun AccessRequestFormPreview_Pending() {
+    HomeTheme {
+        AccessRequestForm(
+            status = AccessRequestStatus.PENDING,
+            onRequestAccess = {},
+            onRefresh = {},
+            note = TextFieldValue(""),
+            onNoteChange = {},
+            modifier = Modifier.fillMaxSize(),
+            isLoading = false,
+            isActionEnabled = true,
+        )
+    }
+}
+
+@Preview(name = "AccessRequestForm - Denied (Light)", showBackground = true)
+@Preview(name = "AccessRequestForm - Denied (Dark)", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+private fun AccessRequestFormPreview_Denied() {
+    HomeTheme {
+        AccessRequestForm(
+            status = AccessRequestStatus.DENIED,
+            onRequestAccess = {},
+            onRefresh = {},
+            note = TextFieldValue("")
+                .copy(text = "I rent the downstairs apartment; please grant access."),
+            onNoteChange = {},
+            modifier = Modifier.fillMaxSize(),
+            isLoading = false,
+            isActionEnabled = true,
+        )
+    }
+}

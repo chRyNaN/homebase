@@ -33,4 +33,20 @@
     <string name="auth_otp_action_verifying">Verifying…</string>
     <string name="auth_otp_hint_code_digits">6-digit code</string>
 
+    
+    <!-- Auth / Access Request -->
+    <string name="auth_access_title_request">Request access</string>
+    <string name="auth_access_subtitle_request">This home is private. If you weren’t invited by an admin, you can request access. An admin will review your request.</string>
+    <string name="auth_access_action_request">Request access</string>
+    <string name="auth_access_action_requesting">Requesting…</string>
+
+    <string name="auth_access_title_pending">Waiting for approval</string>
+    <string name="auth_access_subtitle_pending">Your request has been sent. You’ll be notified when an admin approves or denies it.</string>
+    <string name="auth_access_action_refresh">Refresh status</string>
+
+    <string name="auth_access_title_denied">Request denied</string>
+    <string name="auth_access_subtitle_denied">Your access request was denied. You can contact a home admin if you believe this is a mistake or try sending a new request.</string>
+    <string name="auth_access_action_try_again">Send a new request</string>
+    <string name="auth_access_label_message_optional">Message to admins (optional)</string>
+ 
 </resources>
