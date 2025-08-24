@@ -19,4 +19,11 @@
     <string name="permission_rationale_settings_label_denied">Permission was denied with “Don’t ask again”. You can enable it anytime in Settings.</string>
     <string name="permission_rationale_settings_label">You can change this decision anytime in Settings.</string>
 
+    <!-- Auth / Sign Up -->
+    <string name="auth_signup_label_email">Email</string>
+    <string name="auth_signup_label_username">Username</string>
+    <string name="auth_signup_label_display_name_optional">Display name (optional)</string>
+    <string name="auth_signup_action_sign_up">Sign up</string>
+    <string name="auth_signup_action_signing_up">Signing up…</string>
+
 </resources>
