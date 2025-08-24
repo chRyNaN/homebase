@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -42,6 +41,7 @@ import codes.chriskeenan.home.client.app.shared.theme.HomeTheme
 import codes.chriskeenan.home.client.app.shared.theme.ambientBrandBackground
 import codes.chriskeenan.home.client.app.shared.theme.isInDarkTheme
 import codes.chriskeenan.home.client.app.shared.ui.component.GradientButton
+import codes.chriskeenan.home.client.app.shared.ui.model.TextFieldStateModel
 import home.client.app.shared.generated.resources.Res
 import home.client.app.shared.generated.resources.auth_signup_action_sign_up
 import home.client.app.shared.generated.resources.auth_signup_action_signing_up
@@ -59,9 +59,9 @@ import org.jetbrains.compose.resources.stringResource
  */
 @Composable
 public fun SignUpForm(
-    email: TextFieldValue,
-    username: TextFieldValue,
-    displayName: TextFieldValue,
+    email: TextFieldStateModel,
+    username: TextFieldStateModel,
+    displayName: TextFieldStateModel,
     onEmailChange: (TextFieldValue) -> Unit,
     onUsernameChange: (TextFieldValue) -> Unit,
     onDisplayNameChange: (TextFieldValue) -> Unit,
@@ -78,7 +78,6 @@ public fun SignUpForm(
 
     Box(
         modifier = modifier
-            .fillMaxSize()
             .background(cs.background)
             .ambientBrandBackground(darkTheme = HomeTheme.isInDarkTheme()),
         contentAlignment = Alignment.Center
@@ -132,10 +131,14 @@ public fun SignUpForm(
                     // Email
                     OutlinedTextField(
                         modifier = Modifier.fillMaxWidth(),
-                        value = email,
+                        value = email.value,
                         onValueChange = onEmailChange,
                         leadingIcon = { Icon(Icons.Default.Email, contentDescription = null) },
                         label = { Text(stringResource(Res.string.auth_signup_label_email)) },
+                        supportingText = email.supporting?.let { supportingText ->
+                            @Composable { Text(supportingText) }
+                        },
+                        isError = email.isError,
                         singleLine = true,
                         enabled = !isLoading,
                         keyboardOptions = KeyboardOptions(
@@ -150,10 +153,14 @@ public fun SignUpForm(
                     // Username
                     OutlinedTextField(
                         modifier = Modifier.fillMaxWidth(),
-                        value = username,
+                        value = username.value,
                         onValueChange = onUsernameChange,
                         leadingIcon = { Icon(Icons.Default.AlternateEmail, contentDescription = null) },
                         label = { Text(stringResource(Res.string.auth_signup_label_username)) },
+                        supportingText = username.supporting?.let { supportingText ->
+                            @Composable { Text(supportingText) }
+                        },
+                        isError = username.isError,
                         singleLine = true,
                         enabled = !isLoading,
                         keyboardOptions = KeyboardOptions(
@@ -168,10 +175,14 @@ public fun SignUpForm(
                     // Display name (optional)
                     OutlinedTextField(
                         modifier = Modifier.fillMaxWidth(),
-                        value = displayName,
+                        value = displayName.value,
                         onValueChange = onDisplayNameChange,
                         leadingIcon = { Icon(Icons.Default.Badge, contentDescription = null) },
                         label = { Text(stringResource(Res.string.auth_signup_label_display_name_optional)) },
+                        supportingText = displayName.supporting?.let { supportingText ->
+                            @Composable { Text(supportingText) }
+                        },
+                        isError = displayName.isError,
                         singleLine = true,
                         enabled = !isLoading,
                         keyboardOptions = KeyboardOptions(

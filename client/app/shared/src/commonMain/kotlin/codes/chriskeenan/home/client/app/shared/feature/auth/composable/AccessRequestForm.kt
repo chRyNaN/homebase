@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -38,6 +37,7 @@ import codes.chriskeenan.home.client.app.shared.theme.HomeTheme
 import codes.chriskeenan.home.client.app.shared.theme.ambientBrandBackground
 import codes.chriskeenan.home.client.app.shared.theme.isInDarkTheme
 import codes.chriskeenan.home.client.app.shared.ui.component.GradientButton
+import codes.chriskeenan.home.client.app.shared.ui.model.TextFieldStateModel
 import home.client.app.shared.generated.resources.Res
 import home.client.app.shared.generated.resources.auth_access_action_refresh
 import home.client.app.shared.generated.resources.auth_access_action_request
@@ -62,8 +62,8 @@ public fun AccessRequestForm(
     status: AccessRequestStatus?,
     onRequestAccess: () -> Unit,
     onRefresh: () -> Unit,
-    note: androidx.compose.ui.text.input.TextFieldValue,
-    onNoteChange: (androidx.compose.ui.text.input.TextFieldValue) -> Unit,
+    note: TextFieldStateModel,
+    onNoteChange: (TextFieldValue) -> Unit,
     modifier: Modifier = Modifier,
     isLoading: Boolean = false,
     isActionEnabled: Boolean = true,
@@ -90,7 +90,6 @@ public fun AccessRequestForm(
 
     Box(
         modifier = modifier
-            .fillMaxSize()
             .background(cs.background)
             .ambientBrandBackground(darkTheme = HomeTheme.isInDarkTheme()),
         contentAlignment = Alignment.Center
@@ -145,10 +144,14 @@ public fun AccessRequestForm(
                             // Not requested yet: optional note field + request button
                             OutlinedTextField(
                                 modifier = Modifier.fillMaxWidth(),
-                                value = note,
+                                value = note.value,
                                 onValueChange = onNoteChange,
                                 label = { Text(stringResource(Res.string.auth_access_label_message_optional)) },
                                 enabled = isActionEnabled && !isLoading,
+                                supportingText = note.supporting?.let { supportingText ->
+                                    @Composable { Text(supportingText) }
+                                },
+                                isError = note.isError,
                                 singleLine = false,
                                 minLines = 2,
                                 keyboardOptions = KeyboardOptions(
@@ -174,6 +177,7 @@ public fun AccessRequestForm(
                                 )
                             }
                         }
+
                         AccessRequestStatus.PENDING, AccessRequestStatus.APPROVED -> {
                             // Pending state: allow user to refresh status
                             GradientButton(
@@ -186,14 +190,19 @@ public fun AccessRequestForm(
                                 Text(text = stringResource(Res.string.auth_access_action_refresh))
                             }
                         }
+
                         AccessRequestStatus.DENIED -> {
                             // Denied: allow re-request/try again with optional note
                             OutlinedTextField(
                                 modifier = Modifier.fillMaxWidth(),
-                                value = note,
+                                value = note.value,
                                 onValueChange = onNoteChange,
                                 label = { Text(stringResource(Res.string.auth_access_label_message_optional)) },
                                 enabled = isActionEnabled && !isLoading,
+                                supportingText = note.supporting?.let { supportingText ->
+                                    @Composable { Text(supportingText) }
+                                },
+                                isError = note.isError,
                                 singleLine = false,
                                 minLines = 2,
                                 keyboardOptions = KeyboardOptions(

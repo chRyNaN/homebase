@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -40,6 +39,7 @@ import codes.chriskeenan.home.client.app.shared.theme.HomeTheme
 import codes.chriskeenan.home.client.app.shared.theme.ambientBrandBackground
 import codes.chriskeenan.home.client.app.shared.theme.isInDarkTheme
 import codes.chriskeenan.home.client.app.shared.ui.component.GradientButton
+import codes.chriskeenan.home.client.app.shared.ui.model.TextFieldStateModel
 import home.client.app.shared.generated.resources.Res
 import home.client.app.shared.generated.resources.auth_otp_action_verify
 import home.client.app.shared.generated.resources.auth_otp_action_verifying
@@ -54,13 +54,14 @@ import org.jetbrains.compose.resources.stringResource
  */
 @Composable
 public fun OtpCodeForm(
-    code: TextFieldValue,
+    code: TextFieldStateModel,
     onCodeChange: (TextFieldValue) -> Unit,
     onSubmit: () -> Unit,
     modifier: Modifier = Modifier,
     isLoading: Boolean = false,
     isSubmitEnabled: Boolean = true,
     title: String = "Verify your email",
+    maxCount: Int = 6,
     subtitle: String? = null,
 ) {
     val cs = MaterialTheme.colorScheme
@@ -68,7 +69,6 @@ public fun OtpCodeForm(
 
     Box(
         modifier = modifier
-            .fillMaxSize()
             .background(cs.background)
             .ambientBrandBackground(darkTheme = HomeTheme.isInDarkTheme()),
         contentAlignment = Alignment.Center
@@ -122,16 +122,20 @@ public fun OtpCodeForm(
                     // OTP Code
                     OutlinedTextField(
                         modifier = Modifier.fillMaxWidth(),
-                        value = code,
+                        value = code.value,
                         onValueChange = { newValue ->
                             // Allow only digits, up to a sensible max (e.g., 6)
-                            val filtered = newValue.text.filter { it.isDigit() }.take(6)
+                            val filtered = newValue.text.filter { it.isDigit() }.take(maxCount)
                             val adjusted = if (filtered == newValue.text) newValue else newValue.copy(text = filtered)
                             onCodeChange(adjusted)
                         },
                         leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null) },
                         label = { Text(stringResource(Res.string.auth_otp_label_code)) },
                         placeholder = { Text(stringResource(Res.string.auth_otp_hint_code_digits)) },
+                        supportingText = code.supporting?.let { supportingText ->
+                            @Composable { Text(supportingText) }
+                        },
+                        isError = code.isError,
                         singleLine = true,
                         enabled = !isLoading,
                         keyboardOptions = KeyboardOptions(

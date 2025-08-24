@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -21,7 +20,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AlternateEmail
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -42,6 +40,7 @@ import codes.chriskeenan.home.client.app.shared.theme.HomeTheme
 import codes.chriskeenan.home.client.app.shared.theme.ambientBrandBackground
 import codes.chriskeenan.home.client.app.shared.theme.isInDarkTheme
 import codes.chriskeenan.home.client.app.shared.ui.component.GradientButton
+import codes.chriskeenan.home.client.app.shared.ui.model.TextFieldStateModel
 import home.client.app.shared.generated.resources.Res
 import home.client.app.shared.generated.resources.auth_signin_action_send_code
 import home.client.app.shared.generated.resources.auth_signin_action_sending_code
@@ -61,7 +60,7 @@ import org.jetbrains.compose.resources.stringResource
  */
 @Composable
 public fun SignInForm(
-    identifier: TextFieldValue,
+    identifier: TextFieldStateModel,
     onIdentifierChange: (TextFieldValue) -> Unit,
     onUsePasskey: () -> Unit,
     onSendCode: () -> Unit,
@@ -78,7 +77,6 @@ public fun SignInForm(
 
     Box(
         modifier = modifier
-            .fillMaxSize()
             .background(cs.background)
             .ambientBrandBackground(darkTheme = HomeTheme.isInDarkTheme()),
         contentAlignment = Alignment.Center
@@ -132,11 +130,15 @@ public fun SignInForm(
                     // Identifier: email or username
                     OutlinedTextField(
                         modifier = Modifier.fillMaxWidth(),
-                        value = identifier,
+                        value = identifier.value,
                         onValueChange = onIdentifierChange,
                         leadingIcon = { Icon(Icons.Default.AlternateEmail, contentDescription = null) },
                         label = { Text(stringResource(Res.string.auth_signin_label_identifier)) },
                         placeholder = { Text(stringResource(Res.string.auth_signin_placeholder_identifier)) },
+                        supportingText = identifier.supporting?.let { supportingText ->
+                            @Composable { Text(supportingText) }
+                        },
+                        isError = identifier.isError,
                         singleLine = true,
                         enabled = !(isLoadingPasskey || isLoadingSendCode),
                         keyboardOptions = KeyboardOptions(
