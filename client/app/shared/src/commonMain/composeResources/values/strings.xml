@@ -97,4 +97,14 @@
     <string name="settings_section_appearance">Appearance</string>
     <string name="settings_action_view_details">View details</string>
     <string name="settings_theme_label">Theme</string>
+
+    <!-- Search -->
+    <string name="search_title">Searching…</string>
+    <string name="search_hint_query">Search home, devices, people, and more</string>
+    <string name="search_empty_title">Find anything</string>
+    <string name="search_empty_subtitle">Start typing to see suggestions, or search for devices, members, and settings.</string>
+    <string name="search_section_suggestions">Suggestions</string>
+    <string name="search_section_results">Results</string>
+    <string name="search_cd_back">Back</string>
+    <string name="search_action_clear">Clear query</string>
 </resources>
