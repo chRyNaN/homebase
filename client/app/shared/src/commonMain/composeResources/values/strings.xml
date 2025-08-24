@@ -49,4 +49,14 @@
     <string name="auth_access_action_try_again">Send a new request</string>
     <string name="auth_access_label_message_optional">Message to admins (optional)</string>
  
+    <!-- Auth / Sign In -->
+    <string name="auth_signin_title">Welcome back</string>
+    <string name="auth_signin_subtitle">Sign in with a passkey or receive a one-time code by email.</string>
+    <string name="auth_signin_label_identifier">Email or username</string>
+    <string name="auth_signin_placeholder_identifier">name@example.com or username</string>
+    <string name="auth_signin_action_use_passkey">Use passkey</string>
+    <string name="auth_signin_action_using_passkey">Waiting for passkey…</string>
+    <string name="auth_signin_action_send_code">Send sign-in code</string>
+    <string name="auth_signin_action_sending_code">Sending code…</string>
+
 </resources>
