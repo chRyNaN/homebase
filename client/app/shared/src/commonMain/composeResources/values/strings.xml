@@ -90,4 +90,11 @@
     <string name="member_list_confirm_body_revoke">Are you sure you want to revoke this invitation?</string>
 
     <string name="member_list_invited_timestamp">Invited • %1$s</string>
+    
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_home">Home</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_action_view_details">View details</string>
+    <string name="settings_theme_label">Theme</string>
 </resources>
