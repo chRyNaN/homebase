@@ -8,116 +8,116 @@ import de.jensklingenberg.ktorfit.http.POST
 import de.jensklingenberg.ktorfit.http.Path
 import de.jensklingenberg.ktorfit.http.Query
 
-public interface ListsApi {
+public interface ListsNetworkService {
+
     // Lists
-    @GET("list/lists")
-    public suspend fun listLists(): List<ListBoard>
+    @POST("lists/board")
+    public suspend fun createBoard(
+        @Body body: CreateListRequest
+    ): ListBoard
 
-    @POST("list/lists")
-    public suspend fun createList(@Body body: CreateListRequest): ListBoard
+    @GET("lists/boards")
+    public suspend fun getBoards(): List<ListBoard>
 
-    @GET("list/lists/{list_id}")
-    public suspend fun getList(@Path("list_id") listId: String): ListBoard
+    @GET("lists/board/{board_id}")
+    public suspend fun getBoard(
+        @Path("board_id") boardId: String
+    ): ListBoard
 
-    @PATCH("list/lists/{list_id}")
-    public suspend fun updateList(
-        @Path("list_id") listId: String,
+    @PATCH("lists/board/{board_id}")
+    public suspend fun updateBoard(
+        @Path("board_id") boardId: String,
         @Body body: UpdateListRequest
     ): ListBoard
 
-    @DELETE("list/lists/{list_id}")
-    public suspend fun deleteList(@Path("list_id") listId: String)
+    @DELETE("lists/board/{board_id}")
+    public suspend fun deleteBoard(
+        @Path("board_id") boardId: String
+    )
 
     // Columns (States)
-    @GET("list/lists/{list_id}/columns")
-    public suspend fun listColumns(@Path("list_id") listId: String): List<ListColumn>
-
-    @POST("list/lists/{list_id}/columns")
+    @POST("lists/board/{board_id}/column")
     public suspend fun createColumn(
-        @Path("list_id") listId: String,
+        @Path("board_id") boardId: String,
         @Body body: CreateColumnRequest
     ): ListColumn
 
-    @GET("list/lists/{list_id}/columns/{column_id}")
-    public suspend fun getColumn(
-        @Path("list_id") listId: String,
-        @Path("column_id") columnId: String
-    ): ListColumn
-
-    @PATCH("list/lists/{list_id}/columns/{column_id}")
+    @PATCH("lists/board/{board_id}/column/{column_id}")
     public suspend fun updateColumn(
-        @Path("list_id") listId: String,
+        @Path("board_id") boardId: String,
         @Path("column_id") columnId: String,
         @Body body: UpdateColumnRequest
     ): ListColumn
 
-    @DELETE("list/lists/{list_id}/columns/{column_id}")
+    @DELETE("lists/board/{board_id}/column/{column_id}")
     public suspend fun deleteColumn(
-        @Path("list_id") listId: String,
+        @Path("board_id") boardId: String,
         @Path("column_id") columnId: String
     )
 
     // Items
-    @GET("list/lists/{list_id}/items")
+    @GET("lists/board/{board_id}/items")
     public suspend fun listItems(
-        @Path("list_id") listId: String,
+        @Path("board_id") boardId: String,
         @Query("column_id") columnId: String? = null,
         @Query("assignee_id") assigneeId: String? = null,
         @Query("label") label: String? = null
     ): List<ListItem>
 
-    @POST("list/lists/{list_id}/items")
+    @POST("lists/board/{board_id}/item")
     public suspend fun createItem(
-        @Path("list_id") listId: String,
+        @Path("board_id") boardId: String,
         @Body body: CreateItemRequest
     ): ListItem
 
-    @GET("list/lists/{list_id}/items/{item_id}")
+    @GET("lists/board/{board_id}/item/{item_id}")
     public suspend fun getItem(
-        @Path("list_id") listId: String,
+        @Path("board_id") boardId: String,
         @Path("item_id") itemId: String
     ): ListItem
 
-    @PATCH("list/lists/{list_id}/items/{item_id}")
+    @PATCH("lists/board/{board_id}/item/{item_id}")
     public suspend fun updateItem(
-        @Path("list_id") listId: String,
+        @Path("board_id") boardId: String,
         @Path("item_id") itemId: String,
         @Body body: UpdateItemRequest
     ): ListItem
 
-    @DELETE("list/lists/{list_id}/items/{item_id}")
+    @DELETE("lists/board/{board_id}/item/{item_id}")
     public suspend fun deleteItem(
-        @Path("list_id") listId: String,
+        @Path("board_id") boardId: String,
         @Path("item_id") itemId: String
     )
 
-    @POST("list/lists/{list_id}/items/{item_id}/move")
+    @POST("lists/board/{board_id}/item/{item_id}/move")
     public suspend fun moveItem(
-        @Path("list_id") listId: String,
+        @Path("board_id") boardId: String,
         @Path("item_id") itemId: String,
         @Body body: MoveItemRequest
     ): ListItem
 
     // Sharing
-    @GET("list/lists/{list_id}/members")
-    public suspend fun listMembers(@Path("list_id") listId: String): List<ListMember>
+    @GET("lists/board/{board_id}/members")
+    public suspend fun listMembers(
+        @Path("board_id") boardId: String
+    ): List<ListMember>
 
-    @POST("list/lists/{list_id}/members")
+    @POST("lists/board/{board_id}/member")
     public suspend fun addMember(
-        @Path("list_id") listId: String,
+        @Path("board_id") boardId: String,
         @Body body: AddMemberRequest
     ): ListMember
 
-    @PATCH("list/lists/{list_id}/members/{user_id}")
+    @PATCH("lists/board/{board_id}/member/{user_id}")
     public suspend fun updateMemberRole(
-        @Path("list_id") listId: String,
+        @Path("board_id") boardId: String,
         @Path("user_id") userId: String,
         @Body body: UpdateMemberRoleRequest
     ): ListMember
 
-    @DELETE("list/lists/{list_id}/members/{user_id}")
+    @DELETE("lists/board/{board_id}/member/{user_id}")
     public suspend fun removeMember(
-        @Path("list_id") listId: String,
+        @Path("board_id") boardId: String,
         @Path("user_id") userId: String
     )
 }

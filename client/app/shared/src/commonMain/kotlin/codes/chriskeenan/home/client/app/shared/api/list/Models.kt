@@ -18,6 +18,9 @@ import kotlin.time.Duration
 
 @Serializable
 public enum class ListStyle {
+    @SerialName("shopping")
+    SHOPPING,
+
     @SerialName("checklist")
     CHECKLIST,
 
@@ -31,14 +34,13 @@ public data class ListBoard(
     @SerialName("title") val title: String,
     @SerialName("description") val description: String? = null,
     @SerialName("icon") val icon: String? = null,
-    @SerialName("uri") val uri: String? = null,
     @SerialName("style") val style: ListStyle = ListStyle.CHECKLIST,
     @SerialName("columns") val columns: List<ListColumn>,
     @SerialName("owned_by") val ownerUserId: String? = null,
     @SerialName("members") val members: List<ListMember> = emptyList(),
     @SerialName("created_at") val created: Instant? = null,
     @SerialName("updated_at") val updated: Instant? = null,
-    @SerialName("metadata") val metadata: Map<String, String>? = null,
+    @SerialName("metadata") val metadata: Map<String, JsonElement>? = null,
 )
 
 @Serializable
@@ -49,8 +51,18 @@ public data class ListColumn(
     // Jira-like lexicographic order key. Clients can compute new keys or use the move API.
     @SerialName("order_key") val orderKey: String,
     @SerialName("wip_limit") val wipLimit: Int? = null,
-    @SerialName("metadata") val metadata: Map<String, String>? = null
+    @SerialName("visibility") val visibility: ListColumnVisibility = ListColumnVisibility.ALWAYS_VISIBLE,
+    @SerialName("metadata") val metadata: Map<String, JsonElement>? = null
 )
+
+@Serializable
+public enum class ListColumnVisibility {
+    @SerialName("always_visible")
+    ALWAYS_VISIBLE,
+
+    @SerialName("hidden_by_default")
+    HIDDEN_BY_DEFAULT,
+}
 
 @Serializable
 public enum class MemberRole {
@@ -81,7 +93,8 @@ public data class ListItem(
     @SerialName("title") val title: String,
     @SerialName("subtitle") val subtitle: String? = null,
     // Mobile-friendly rich text description (optional).
-    @SerialName("description_rich") @Serializable(with = AnnotatedStringSerializer::class) val descriptionRich: AnnotatedString? = null,
+    @SerialName("description") @Serializable(with = AnnotatedStringSerializer::class) val descriptionRich: AnnotatedString? = null,
+    @SerialName("uri") val uri: String? = null,
     @SerialName("images") val images: ListItemImages? = null,
     @SerialName("created_by") val createdById: String? = null,
     @SerialName("assigned_to") val assigneeIds: List<String> = emptyList(),
@@ -95,6 +108,7 @@ public data class ListItem(
     @SerialName("expires_at") val expiresAt: Instant? = null,
     @SerialName("scheduled_at") val scheduledAt: Instant? = null,
     @SerialName("attachments") val attachments: List<ListItemAttachment> = emptyList(),
+    @SerialName("quantity") val quantity: Int? = null,
     @SerialName("metadata") val metadata: Map<String, JsonElement>? = null,
 )
 
