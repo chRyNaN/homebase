@@ -46,7 +46,6 @@ private fun SampleListItem(
         assigneeIds = listOf("u1", "u2"),
         category = "UX",
         labels = labels,
-        complexity = "M",
         dueAt = now,
         attachments = listOf(
             ListItemAttachment(uri = "file://doc-1", mimeType = "application/pdf", name = "Spec"),
