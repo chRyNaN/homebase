@@ -219,7 +219,6 @@ private fun buildSecondaryLine(item: ListItem): String {
 private fun buildFooterBadges(item: ListItem): List<String> {
     val out = mutableListOf<String>()
     if (item.category != null && item.category.isNotBlank()) out += item.category
-    item.complexity?.let { out += it }
     if (item.assigneeIds.isNotEmpty()) out += "${item.assigneeIds.size} assignee${if (item.assigneeIds.size == 1) "" else "s"}"
     val attachmentCount = item.attachments.size
     if (attachmentCount > 0) out += "$attachmentCount attachment${if (attachmentCount == 1) "" else "s"}"

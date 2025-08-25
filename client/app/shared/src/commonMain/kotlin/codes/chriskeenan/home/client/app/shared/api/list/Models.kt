@@ -88,6 +88,7 @@ public data class ListItem(
     @SerialName("category") val category: String? = null,
     @SerialName("labels") val labels: List<String> = emptyList(),
     @SerialName("effort") val effortEstimate: EffortEstimate? = null,
+    @SerialName("priority") val priority: ListItemPriority? = null,
     @SerialName("created_at") val createdAt: Instant? = null,
     @SerialName("updated_at") val updatedAt: Instant? = null,
     @SerialName("due_at") val dueAt: Instant? = null,
@@ -109,6 +110,24 @@ public data class ListItemImages public constructor(
     @SerialName("icon") val icon: String? = null,
     @SerialName("banner") val banner: String? = null,
 )
+
+@Serializable
+public enum class ListItemPriority {
+    @SerialName("low")
+    LOW,
+
+    @SerialName("medium")
+    MEDIUM,
+
+    @SerialName("high")
+    HIGH,
+
+    @SerialName("critical")
+    CRITICAL,
+
+    @SerialName("none")
+    NONE,
+}
 
 @Serializable
 public enum class ListItemPhase {
