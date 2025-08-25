@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import codes.chriskeenan.home.client.app.shared.feature.search.api.suggestion.DefaultSearchSuggestion
-import codes.chriskeenan.home.client.app.shared.feature.search.api.result.SearchResultItem
+import codes.chriskeenan.home.client.app.shared.feature.search.api.result.SearchResult
 import codes.chriskeenan.home.client.app.shared.feature.search.api.suggestion.SearchSuggestion
 import codes.chriskeenan.home.client.app.shared.feature.search.composable.SearchScreenContent
 
@@ -15,7 +15,7 @@ internal fun SearchScreen(
 ) {
     var query by remember { mutableStateOf("") }
     var suggestions by remember { mutableStateOf<List<SearchSuggestion>>(emptyList()) }
-    var results by remember { mutableStateOf<List<SearchResultItem>>(emptyList()) }
+    var results by remember { mutableStateOf<List<SearchResult>>(emptyList()) }
     var active by remember { mutableStateOf(true) }
 
     fun triggerSearch(text: String) {

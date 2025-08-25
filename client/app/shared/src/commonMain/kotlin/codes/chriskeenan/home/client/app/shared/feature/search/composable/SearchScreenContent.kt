@@ -39,7 +39,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import codes.chriskeenan.home.client.app.shared.feature.search.api.result.SearchResultItem
+import codes.chriskeenan.home.client.app.shared.feature.search.api.result.SearchResult
 import codes.chriskeenan.home.client.app.shared.feature.search.api.suggestion.SearchSuggestion
 import home.client.app.shared.generated.resources.Res
 import home.client.app.shared.generated.resources.search_action_clear
@@ -65,7 +65,7 @@ internal fun SearchScreenContent(
     query: String,
     isLoading: Boolean,
     suggestions: List<SearchSuggestion>,
-    results: List<SearchResultItem>,
+    results: List<SearchResult>,
     errorMessage: String? = null,
     active: Boolean,
 
@@ -75,7 +75,7 @@ internal fun SearchScreenContent(
     onClearQuery: () -> Unit,
     onBack: () -> Unit,
     onSelectSuggestion: (SearchSuggestion) -> Unit,
-    onSelectResult: (SearchResultItem) -> Unit,
+    onSelectResult: (SearchResult) -> Unit,
     onActiveChange: (Boolean) -> Unit,
 
     // Optional UI params
@@ -230,7 +230,7 @@ private fun SuggestionRow(
 
 @Composable
 private fun ResultRow(
-    result: SearchResultItem,
+    result: SearchResult,
     onClick: () -> Unit,
 ) {
     val item = VisualItem(

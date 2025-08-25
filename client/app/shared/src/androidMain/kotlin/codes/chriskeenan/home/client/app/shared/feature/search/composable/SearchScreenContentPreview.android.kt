@@ -6,7 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import codes.chriskeenan.home.client.app.shared.feature.search.api.suggestion.DefaultSearchSuggestion
-import codes.chriskeenan.home.client.app.shared.feature.search.api.result.SearchResultItem
+import codes.chriskeenan.home.client.app.shared.feature.search.api.result.SearchResult
 import codes.chriskeenan.home.client.app.shared.feature.search.api.suggestion.SearchSuggestion
 import codes.chriskeenan.home.client.app.shared.theme.HomeTheme
 
@@ -19,7 +19,7 @@ private fun SearchScreenContentPreview() {
             DefaultSearchSuggestion(id = "1", query = "light", title = "Lights", description = "Devices"),
             DefaultSearchSuggestion(id = "2", query = "member", title = "Members", description = "People"),
         )
-        val demoResults: List<SearchResultItem> = emptyList()
+        val demoResults: List<SearchResult> = emptyList()
 
         SearchScreenContent(
             query = "li",

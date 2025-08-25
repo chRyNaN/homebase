@@ -1,6 +1,6 @@
 package codes.chriskeenan.home.client.app.shared.feature.search.api.action
 
-import codes.chriskeenan.home.client.app.shared.feature.search.api.result.SearchResultItem
+import codes.chriskeenan.home.client.app.shared.feature.search.api.result.SearchResult
 
 /**
  * Represents the action to perform when the user selects the "search" action. The text input is analyzed to determine
@@ -29,7 +29,7 @@ public sealed interface ResolvedAction {
      * A feed list should be displayed.
      */
     public data class DisplayResults public constructor(
-        public val results: List<SearchResultItem> = emptyList(),
+        public val results: List<SearchResult> = emptyList(),
     ) : ResolvedAction
 
     /**
