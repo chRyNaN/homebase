@@ -8,6 +8,7 @@ import kotlinx.datetime.Instant
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
+import kotlin.time.Duration
 
 /**
  * List domain models to support flexible use cases (checklist, Kanban/Jira-like).
@@ -86,7 +87,7 @@ public data class ListItem(
     @SerialName("assigned_to") val assigneeIds: List<String> = emptyList(),
     @SerialName("category") val category: String? = null,
     @SerialName("labels") val labels: List<String> = emptyList(),
-    @SerialName("complexity") val complexity: String? = null,
+    @SerialName("effort") val effortEstimate: EffortEstimate? = null,
     @SerialName("created_at") val createdAt: Instant? = null,
     @SerialName("updated_at") val updatedAt: Instant? = null,
     @SerialName("due_at") val dueAt: Instant? = null,
@@ -170,3 +171,47 @@ public data class ListItemStatus public constructor(
     @SerialName("set_by") val setById: String? = null,
     @SerialName("updated_at") val setAt: Instant? = null,
 )
+
+@Serializable
+public sealed interface EffortEstimate {
+
+    // Optional confidence from 0.0 to 1.0; null if not provided.
+    public val confidence: Double?
+    public val note: String?
+
+    @Serializable
+    @SerialName("points")
+    public data class PointsEstimate(
+        @SerialName("confidence") override val confidence: Double? = null,
+        @SerialName("note") override val note: String? = null,
+        @SerialName("points") val points: Double,
+    ) : EffortEstimate
+
+    @Serializable
+    @SerialName("time")
+    public data class TimeEstimate(
+        @SerialName("confidence") override val confidence: Double? = null,
+        @SerialName("note") override val note: String? = null,
+        @SerialName("duration") val duration: Duration,
+    ) : EffortEstimate
+
+    @Serializable
+    @SerialName("tier")
+    public data class TierEstimate(
+        @SerialName("confidence") override val confidence: Double? = null,
+        @SerialName("note") override val note: String? = null,
+        @SerialName("tier") val tier: EffortTier,
+    ) : EffortEstimate
+}
+
+@Serializable
+public enum class EffortTier {
+    @SerialName("easy")
+    EASY,
+
+    @SerialName("medium")
+    MEDIUM,
+
+    @SerialName("hard")
+    HARD
+}
