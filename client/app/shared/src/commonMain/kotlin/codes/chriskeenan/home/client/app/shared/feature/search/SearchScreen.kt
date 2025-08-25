@@ -29,7 +29,7 @@ internal fun SearchScreen(
 
     SearchScreenContent(
         query = query,
-        isLoading = state.isLoading,
+        isLoading = state.isSearching,
         suggestions = suggestions,
         results = results,
         errorMessage = state.errorMessage,

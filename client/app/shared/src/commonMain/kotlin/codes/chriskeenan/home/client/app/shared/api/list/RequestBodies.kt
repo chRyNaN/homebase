@@ -43,7 +43,7 @@ public data class UpdateColumnRequest(
 public data class CreateItemRequest(
     @SerialName("title") val title: String,
     @SerialName("column_id") val columnId: String? = null,
-    @SerialName("description_rich") val descriptionRich: RichTextDocument? = null,
+    @SerialName("description_rich") val descriptionRich: String? = null,
     @SerialName("checked") val checked: Boolean? = null,
     @SerialName("order_key") val orderKey: String,
     @SerialName("assignee_ids") val assigneeIds: List<String>? = null,
@@ -55,7 +55,7 @@ public data class CreateItemRequest(
 public data class UpdateItemRequest(
     @SerialName("title") val title: String? = null,
     @SerialName("column_id") val columnId: String? = null,
-    @SerialName("description_rich") val descriptionRich: RichTextDocument? = null,
+    @SerialName("description_rich") val descriptionRich: String? = null,
     @SerialName("checked") val checked: Boolean? = null,
     @SerialName("order_key") val orderKey: String? = null,
     @SerialName("assignee_ids") val assigneeIds: List<String>? = null,
