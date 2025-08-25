@@ -1,6 +1,6 @@
 package codes.chriskeenan.home.client.app.shared.feature.search.api.action
 
-import codes.chriskeenan.home.client.app.shared.feature.search.api.result.SearchResult
+import codes.chriskeenan.home.client.app.shared.feature.search.api.result.SearchResultItem
 
 /**
  * Represents the action to perform when the user selects the "search" action. The text input is analyzed to determine
@@ -11,16 +11,25 @@ public sealed interface ResolvedAction {
 
     /**
      * A search action should be performed.
+     *
+     * Differs from a "web" search in that it will also search the home server.
      */
     public data class PerformSearch public constructor(
         public val query: String,
     ) : ResolvedAction
 
     /**
+     * A search action should be performed.
+     */
+    public data class PerformWebSearch public constructor(
+        public val query: String,
+    ) : ResolvedAction
+
+    /**
      * A feed list should be displayed.
      */
-    public data class DisplayFeed public constructor(
-        public val results: List<SearchResult> = emptyList(),
+    public data class DisplayResults public constructor(
+        public val results: List<SearchResultItem> = emptyList(),
     ) : ResolvedAction
 
     /**

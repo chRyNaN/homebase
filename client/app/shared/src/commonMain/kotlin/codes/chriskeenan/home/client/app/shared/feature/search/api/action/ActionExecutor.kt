@@ -21,7 +21,7 @@ public interface ActionExecutor {
      * @return An [ActionResultModel] encapsulating the result of the action, such as search results, opened URI status,
      * or AI response.
      */
-    public suspend fun perform(action: ResolvedAction): Result<ActionResultModel>
+    public suspend fun perform(action: ResolvedAction): Result<Unit>
 
     public companion object
 }

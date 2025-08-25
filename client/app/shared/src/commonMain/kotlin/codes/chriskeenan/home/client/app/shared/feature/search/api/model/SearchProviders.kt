@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.client.app.shared.feature.search.api
+package codes.chriskeenan.home.client.app.shared.feature.search.api.model
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -14,6 +14,6 @@ import kotlinx.serialization.Serializable
  */
 @Serializable
 public data class SearchProviders public constructor(
-    @SerialName(value = "search") public val search: SearchProvider? = null,
-    @SerialName(value = "data") public val data: SearchProvider? = null,
+    @SerialName(value = "search") public val search: SearchProviderDetails? = null,
+    @SerialName(value = "data") public val data: SearchProviderDetails? = null,
 )

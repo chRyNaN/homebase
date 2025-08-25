@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.client.app.shared.feature.search.api
+package codes.chriskeenan.home.client.app.shared.feature.search.api.model
 
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmInline

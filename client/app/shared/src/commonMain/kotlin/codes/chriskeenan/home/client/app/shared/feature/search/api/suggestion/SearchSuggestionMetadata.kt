@@ -1,5 +1,6 @@
-package codes.chriskeenan.home.client.app.shared.feature.search.api
+package codes.chriskeenan.home.client.app.shared.feature.search.api.suggestion
 
+import codes.chriskeenan.home.client.app.shared.feature.search.api.model.RelationalProbability
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

@@ -3,7 +3,6 @@ package codes.chriskeenan.home.client.app.shared.feature.search.composable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -21,7 +20,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -30,10 +28,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Alignment
@@ -42,12 +37,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import codes.chriskeenan.home.client.app.shared.feature.search.api.result.SearchResult
-import codes.chriskeenan.home.client.app.shared.feature.search.api.SearchSuggestion
+import codes.chriskeenan.home.client.app.shared.feature.search.api.result.SearchResultItem
+import codes.chriskeenan.home.client.app.shared.feature.search.api.suggestion.SearchSuggestion
 import home.client.app.shared.generated.resources.Res
 import home.client.app.shared.generated.resources.search_action_clear
 import home.client.app.shared.generated.resources.search_cd_back
@@ -72,7 +65,7 @@ internal fun SearchScreenContent(
     query: String,
     isLoading: Boolean,
     suggestions: List<SearchSuggestion>,
-    results: List<SearchResult>,
+    results: List<SearchResultItem>,
     errorMessage: String? = null,
     active: Boolean,
 
@@ -82,7 +75,7 @@ internal fun SearchScreenContent(
     onClearQuery: () -> Unit,
     onBack: () -> Unit,
     onSelectSuggestion: (SearchSuggestion) -> Unit,
-    onSelectResult: (SearchResult) -> Unit,
+    onSelectResult: (SearchResultItem) -> Unit,
     onActiveChange: (Boolean) -> Unit,
 
     // Optional UI params
@@ -237,7 +230,7 @@ private fun SuggestionRow(
 
 @Composable
 private fun ResultRow(
-    result: SearchResult,
+    result: SearchResultItem,
     onClick: () -> Unit,
 ) {
     val item = VisualItem(

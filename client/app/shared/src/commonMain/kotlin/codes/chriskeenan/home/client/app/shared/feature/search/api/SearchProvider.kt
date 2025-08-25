@@ -1,13 +1,13 @@
 package codes.chriskeenan.home.client.app.shared.feature.search.api
 
-import kotlinx.serialization.SerialName
-import kotlinx.serialization.Serializable
+import kotlinx.coroutines.flow.Flow
 
-@Serializable
-public data class SearchProvider public constructor(
-    @SerialName(value = "template") public val template: SearchUriTemplate,
-    @SerialName(value = "uri") public val uri: String,
-    @SerialName(value = "name") public val name: String? = null,
-    @SerialName(value = "image") public val image: String? = null,
-    @SerialName(value = "attribution") public val attribution: String? = null
-)
+public interface SearchProvider<Result> {
+
+    public fun provide(
+        query: String,
+        page: Int? = null
+    ): Flow<Result>
+
+    public companion object
+}

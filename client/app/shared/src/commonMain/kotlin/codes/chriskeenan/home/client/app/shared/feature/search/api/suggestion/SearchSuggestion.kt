@@ -1,5 +1,7 @@
-package codes.chriskeenan.home.client.app.shared.feature.search.api
+package codes.chriskeenan.home.client.app.shared.feature.search.api.suggestion
 
+import codes.chriskeenan.home.client.app.shared.feature.search.api.model.DataSource
+import codes.chriskeenan.home.client.app.shared.feature.search.api.model.SearchProviders
 import kotlinx.datetime.Instant
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
