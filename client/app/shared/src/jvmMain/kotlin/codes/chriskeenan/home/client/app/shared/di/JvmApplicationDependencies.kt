@@ -5,6 +5,7 @@ import codes.chriskeenan.home.client.app.shared.util.ApplicationCoroutineScope
 import codes.chriskeenan.home.client.app.shared.util.HomeImageLoaderFactory
 import codes.chriskeenan.home.client.app.shared.util.KtorfitFactory
 import codes.chriskeenan.home.client.app.shared.util.Logger
+import codes.chriskeenan.home.client.app.shared.util.ThemeSettings
 import com.mooncloak.kodetools.storagex.keyvalue.MutableKeyValueStorage
 import io.ktor.client.HttpClient
 import kotlinx.serialization.json.Json
@@ -26,6 +27,7 @@ public actual interface ApplicationDependencies {
     public actual val applicationCoroutineScope: ApplicationCoroutineScope
     public actual val imageLoaderFactory: HomeImageLoaderFactory
     public actual val keyValueStorage: MutableKeyValueStorage<String>
+    public actual val themeSettings: ThemeSettings
 
     public actual companion object
 }

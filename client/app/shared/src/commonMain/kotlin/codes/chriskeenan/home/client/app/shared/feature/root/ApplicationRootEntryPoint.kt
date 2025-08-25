@@ -1,23 +1,27 @@
 package codes.chriskeenan.home.client.app.shared.feature.root
 
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
-import androidx.navigation.NavGraphBuilder
-import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import codes.chriskeenan.home.client.app.shared.di.LocalFeatureComponent
 import codes.chriskeenan.home.client.app.shared.navigation.LocalNavController
 
-public fun NavGraphBuilder.applicationRoot() {
-    composable<ApplicationRootDestination> {
-        val navController = LocalNavController.current
+@Composable
+public fun ApplicationRoot(
+    modifier: Modifier = Modifier,
+) {
+    val navController = rememberNavController()
+
+    CompositionLocalProvider(LocalNavController provides navController) {
         val featureComponent = rememberApplicationRootComponent(
             navController = navController,
         )
 
         CompositionLocalProvider(LocalFeatureComponent provides featureComponent) {
             ApplicationRootRoute(
-                modifier = Modifier.fillMaxSize()
+                modifier = modifier,
+                navController = navController,
             )
         }
     }

@@ -15,7 +15,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -33,6 +32,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import codes.chriskeenan.home.client.app.shared.theme.ThemePreference
 import home.client.app.shared.generated.resources.Res
 import home.client.app.shared.generated.resources.settings_action_view_details
 import home.client.app.shared.generated.resources.settings_section_appearance
@@ -51,9 +51,6 @@ internal data class SettingsHomeSummary(
     val membersSummary: String? = null,
     val leadingIcon: ImageVector? = null,
 )
-
-@Immutable
-internal enum class ThemePreference { LIGHT, DARK, SYSTEM }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -131,18 +128,18 @@ internal fun SettingsContent(
 
                             SingleChoiceRow(
                                 label = stringResource(Res.string.theme_preference_system),
-                                selected = theme == ThemePreference.SYSTEM,
-                                onClick = { onThemeChange(ThemePreference.SYSTEM) }
+                                selected = theme == ThemePreference.System,
+                                onClick = { onThemeChange(ThemePreference.System) }
                             )
                             SingleChoiceRow(
                                 label = stringResource(Res.string.theme_preference_light),
-                                selected = theme == ThemePreference.LIGHT,
-                                onClick = { onThemeChange(ThemePreference.LIGHT) }
+                                selected = theme == ThemePreference.Light,
+                                onClick = { onThemeChange(ThemePreference.Light) }
                             )
                             SingleChoiceRow(
                                 label = stringResource(Res.string.theme_preference_dark),
-                                selected = theme == ThemePreference.DARK,
-                                onClick = { onThemeChange(ThemePreference.DARK) }
+                                selected = theme == ThemePreference.Dark,
+                                onClick = { onThemeChange(ThemePreference.Dark) }
                             )
                             androidx.compose.foundation.layout.Spacer(Modifier.height(4.dp))
                         }

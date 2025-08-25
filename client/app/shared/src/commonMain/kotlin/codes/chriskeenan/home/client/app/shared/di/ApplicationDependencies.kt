@@ -5,8 +5,8 @@ import codes.chriskeenan.home.client.app.shared.util.ApplicationCoroutineScope
 import codes.chriskeenan.home.client.app.shared.util.HomeImageLoaderFactory
 import codes.chriskeenan.home.client.app.shared.util.KtorfitFactory
 import codes.chriskeenan.home.client.app.shared.util.Logger
+import codes.chriskeenan.home.client.app.shared.util.ThemeSettings
 import com.mooncloak.kodetools.storagex.keyvalue.MutableKeyValueStorage
-import de.jensklingenberg.ktorfit.Ktorfit
 import io.ktor.client.HttpClient
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.modules.SerializersModule
@@ -28,6 +28,7 @@ public expect interface ApplicationDependencies {
     public val imageLoaderFactory: HomeImageLoaderFactory
 
     public val keyValueStorage: MutableKeyValueStorage<String>
+    public val themeSettings: ThemeSettings
 
     public companion object
 }
