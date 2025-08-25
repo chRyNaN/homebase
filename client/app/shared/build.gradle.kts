@@ -65,6 +65,9 @@ kotlin {
                 api(libs.kodetools.storagex.keyvalue)
                 implementation(libs.kodetools.storagex.keyvalue.cache)
                 implementation(libs.kodetools.storagex.keyvalue.settings)
+                implementation(libs.kodetools.storagex.sqldelight.core)
+
+                implementation(libs.kodetools.compose.serialization)
 
                 api(libs.ktor.client.core)
                 implementation(libs.ktor.client.content.negotiation)
@@ -85,7 +88,6 @@ kotlin {
                 // SQLDelight runtime + storagex integration
                 implementation("app.cash.sqldelight:runtime:2.0.2")
                 implementation("app.cash.sqldelight:coroutines-extensions:2.0.2")
-                implementation(libs.kodetools.storagex.sqldelight.core)
             }
         }
 

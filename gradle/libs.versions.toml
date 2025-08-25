@@ -189,6 +189,7 @@ kotlin-inject = "0.8.0"
 # Kode Tools
 kodetools-statex = "1.0.0-beta04"
 kodetools-storagex = "1.0.0-alpha04"
+kodetools-compose-serialization = "1.0.0-alpha03"
 
 kotlinx-datetime = "0.6.2"
 ##            ⬆ = "0.7.0"
@@ -320,6 +321,7 @@ kodetools-storagex-keyvalue-cache = { module = "com.mooncloak.kodetools.storagex
 kodetools-storagex-keyvalue-settings = { module = "com.mooncloak.kodetools.storagex:storagex-keyvalue-settings", version.ref = "kodetools-storagex" }
 kodetools-storagex-krud = { module = "com.mooncloak.kodetools.storagex:storagex-krud", version.ref = "kodetools-storagex" }
 kodetools-storagex-sqldelight-core = { module = "com.mooncloak.kodetools.storagex:storagex-sqldelight-core", version.ref = "kodetools-storagex" }
+kodetools-compose-serialization = { module = "com.mooncloak.kodetools.compose.serialization:compose-serialization-core", version.ref = "kodetools-compose-serialization" }
 
 # Image Loading - coil
 image-coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "image-coil" }
