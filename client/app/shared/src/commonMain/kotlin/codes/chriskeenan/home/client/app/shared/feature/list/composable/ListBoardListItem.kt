@@ -1,22 +1,18 @@
 package codes.chriskeenan.home.client.app.shared.feature.list.composable
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,9 +22,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import codes.chriskeenan.home.client.app.shared.api.list.ListBoard
 import codes.chriskeenan.home.client.app.shared.api.list.ListStyle
+import coil3.compose.AsyncImage
 import home.client.app.shared.generated.resources.Res
 import home.client.app.shared.generated.resources.list_board_style_checklist
 import home.client.app.shared.generated.resources.list_board_style_kanban
@@ -45,91 +43,100 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 public fun ListBoardListItem(
     board: ListBoard,
+    onClick: () -> Unit,
     modifier: Modifier = Modifier,
     compact: Boolean = false,
-    onClick: (() -> Unit)? = null,
 ) {
     val cs = MaterialTheme.colorScheme
-    val verticalPad = if (compact) 10.dp else 14.dp
-    val horizontalPad = if (compact) 12.dp else 16.dp
 
     Card(
-        modifier = modifier
-            .fillMaxWidth()
-            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
-        colors = CardDefaults.cardColors(containerColor = cs.surface),
+        modifier = modifier,
+        onClick = onClick
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = horizontalPad, vertical = verticalPad),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            // Leading style indicator (subtle colored dot)
-            Box(
-                modifier = Modifier
-                    .size(if (compact) 20.dp else 24.dp)
-                    .clip(CircleShape)
-                    .background(styleColor(board.style, cs))
-            )
+        ListItem(
+            leadingContent = {
+                // Leading style indicator (subtle colored dot)
+                StyleIndicator(
+                    style = board.style,
+                    size = if (compact) 20.dp else 24.dp,
+                )
+            },
+            headlineContent = {
+                Text(
+                    text = board.title,
+                    style = if (compact) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium,
+                    color = cs.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            },
+            supportingContent = {
+                Column {
+                    val description = board.description
+                    if (!description.isNullOrBlank()) {
+                        Spacer(Modifier.height(if (compact) 2.dp else 4.dp))
+                        Text(
+                            text = description,
+                            style = if (compact) MaterialTheme.typography.bodySmall else MaterialTheme.typography.bodyMedium,
+                            color = cs.onSurfaceVariant,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
 
-            Spacer(Modifier.width(12.dp))
-
-            Column(modifier = Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = board.title,
-                        style = if (compact) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium,
-                        color = cs.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    StyleChip(style = board.style)
-                }
-
-                val description = board.description
-                if (!description.isNullOrBlank()) {
-                    Spacer(Modifier.height(if (compact) 2.dp else 4.dp))
-                    Text(
-                        text = description,
-                        style = if (compact) MaterialTheme.typography.bodySmall else MaterialTheme.typography.bodyMedium,
-                        color = cs.onSurfaceVariant,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-
-                // Optional subtle footer with counts (members • columns)
-                val members = board.members.size
-                val columns = board.columns.size
-                if (members > 0 || columns > 0) {
-                    Spacer(Modifier.height(if (compact) 6.dp else 8.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        if (members > 0) InfoBadge(text = "$members member${if (members == 1) "" else "s"}")
-                        if (columns > 0) InfoBadge(text = "$columns column${if (columns == 1) "" else "s"}")
+                    // Optional subtle footer with counts (members • columns)
+                    val members = board.members.size
+                    val columns = board.columns.size
+                    if (members > 0 || columns > 0) {
+                        Spacer(Modifier.height(if (compact) 6.dp else 8.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            if (members > 0) InfoBadge(text = "$members member${if (members == 1) "" else "s"}")
+                            if (columns > 0) InfoBadge(text = "$columns column${if (columns == 1) "" else "s"}")
+                        }
                     }
                 }
+            },
+            trailingContent = {
+                StyleChip(style = board.style)
             }
-        }
+        )
     }
 }
 
 @Composable
-private fun StyleChip(style: ListStyle) {
-    val label = when (style) {
-        ListStyle.SHOPPING -> stringResource(Res.string.list_board_style_shopping)
-        ListStyle.CHECKLIST -> stringResource(Res.string.list_board_style_checklist)
-        ListStyle.KANBAN -> stringResource(Res.string.list_board_style_kanban)
+private fun StyleIndicator(
+    style: ListStyle,
+    icon: String? = null,
+    size: Dp = 20.dp,
+) {
+    Box(
+        modifier = Modifier
+            .size(size)
+            .clip(CircleShape)
+            .background(style.containerColor()),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (!icon.isNullOrBlank()) {
+            AsyncImage(
+                modifier = Modifier.matchParentSize(),
+                model = icon,
+                contentDescription = null,
+            )
+        }
     }
-    val cs = MaterialTheme.colorScheme
+}
+
+
+@Composable
+private fun StyleChip(style: ListStyle) {
     AssistChip(
         onClick = {},
-        label = { Text(label) },
+        label = { Text(text = style.labelText()) },
         colors = AssistChipDefaults.assistChipColors(
-            containerColor = cs.surfaceVariant.copy(alpha = 0.6f),
-            labelColor = cs.onSurfaceVariant,
-        )
+            containerColor = style.containerColor(),
+            labelColor = style.contentColor(),
+        ),
+        border = null,
     )
 }
 
@@ -138,7 +145,13 @@ private fun InfoBadge(text: String) {
     val cs = MaterialTheme.colorScheme
     AssistChip(
         onClick = {},
-        label = { Text(text, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        label = {
+            Text(
+                text = text,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        },
         colors = AssistChipDefaults.assistChipColors(
             containerColor = cs.surfaceVariant.copy(alpha = 0.6f),
             labelColor = cs.onSurfaceVariant,
@@ -147,9 +160,24 @@ private fun InfoBadge(text: String) {
 }
 
 @Composable
+private fun ListStyle.labelText(): String = when (this) {
+    ListStyle.SHOPPING -> stringResource(Res.string.list_board_style_shopping)
+    ListStyle.CHECKLIST -> stringResource(Res.string.list_board_style_checklist)
+    ListStyle.KANBAN -> stringResource(Res.string.list_board_style_kanban)
+}
+
+@Composable
 @ReadOnlyComposable
-private fun styleColor(style: ListStyle, cs: androidx.compose.material3.ColorScheme): Color = when (style) {
-    ListStyle.SHOPPING -> cs.tertiary
-    ListStyle.CHECKLIST -> cs.primary
-    ListStyle.KANBAN -> cs.secondary
+private fun ListStyle.containerColor(): Color = when (this) {
+    ListStyle.SHOPPING -> MaterialTheme.colorScheme.tertiary
+    ListStyle.CHECKLIST -> MaterialTheme.colorScheme.primary
+    ListStyle.KANBAN -> MaterialTheme.colorScheme.secondary
+}
+
+@Composable
+@ReadOnlyComposable
+private fun ListStyle.contentColor(): Color = when (this) {
+    ListStyle.SHOPPING -> MaterialTheme.colorScheme.onTertiary
+    ListStyle.CHECKLIST -> MaterialTheme.colorScheme.onPrimary
+    ListStyle.KANBAN -> MaterialTheme.colorScheme.onSecondary
 }

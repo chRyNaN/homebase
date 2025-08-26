@@ -4,9 +4,11 @@ import android.content.res.Configuration
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import codes.chriskeenan.home.client.app.shared.api.list.ListBoard
@@ -26,13 +28,13 @@ private fun sampleBoard(
 ): ListBoard = ListBoard(
     id = id,
     title = title,
-    description = description,
+    description = AnnotatedString(description ?: ""),
     style = style,
     icon = null,
     columns = (1..columns).map { idx ->
         ListColumn(
             id = "col-$idx",
-            listId = id,
+            boardId = id,
             name = "Col $idx",
             orderKey = "$idx~",
         )
@@ -53,7 +55,10 @@ private fun sampleBoard(
 @Composable
 private fun ListBoardListItemPreview() {
     HomeTheme {
-        Surface(modifier = Modifier.fillMaxWidth()) {
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            color = MaterialTheme.colorScheme.background,
+        ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 ListBoardListItem(
                     board = sampleBoard(

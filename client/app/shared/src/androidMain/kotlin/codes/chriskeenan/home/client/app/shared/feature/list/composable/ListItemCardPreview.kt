@@ -1,7 +1,6 @@
 package codes.chriskeenan.home.client.app.shared.feature.list.composable
 
 import android.content.res.Configuration
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Surface
@@ -29,7 +28,7 @@ private fun SampleListItem(
     val now = Clock.System.now()
     return ListItem(
         id = "item-1",
-        listId = "list-1",
+        boardId = "list-1",
         columnId = "col-1",
         orderKey = "a~",
         status = ListItemStatus(

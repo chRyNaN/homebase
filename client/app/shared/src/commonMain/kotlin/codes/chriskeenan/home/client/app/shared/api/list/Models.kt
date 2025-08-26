@@ -32,10 +32,10 @@ public enum class ListStyle {
 public data class ListBoard(
     @SerialName("id") val id: String,
     @SerialName("title") val title: String,
-    @SerialName("description") val description: String? = null,
+    @SerialName("description") @Serializable(with = AnnotatedStringSerializer::class) val description: AnnotatedString? = null,
     @SerialName("icon") val icon: String? = null,
     @SerialName("style") val style: ListStyle = ListStyle.CHECKLIST,
-    @SerialName("columns") val columns: List<ListColumn>,
+    @SerialName("columns") val columns: List<ListColumn> = emptyList(),
     @SerialName("owned_by") val ownerUserId: String? = null,
     @SerialName("members") val members: List<ListMember> = emptyList(),
     @SerialName("created_at") val created: Instant? = null,
@@ -46,8 +46,9 @@ public data class ListBoard(
 @Serializable
 public data class ListColumn(
     @SerialName("id") val id: String,
-    @SerialName("list_id") val listId: String,
+    @SerialName("board_id") val boardId: String,
     @SerialName("name") val name: String,
+    @SerialName("description") @Serializable(with = AnnotatedStringSerializer::class) val description: AnnotatedString? = null,
     // Jira-like lexicographic order key. Clients can compute new keys or use the move API.
     @SerialName("order_key") val orderKey: String,
     @SerialName("wip_limit") val wipLimit: Int? = null,
@@ -85,7 +86,7 @@ public data class ListMember(
 @Serializable
 public data class ListItem(
     @SerialName("id") val id: String,
-    @SerialName("list_id") val listId: String,
+    @SerialName("board_id") val boardId: String,
     @SerialName("column_id") val columnId: String,
     // Lexicographic order key within the column (or within the list for checklist style).
     @SerialName("order_key") val orderKey: String,
@@ -93,7 +94,7 @@ public data class ListItem(
     @SerialName("title") val title: String,
     @SerialName("subtitle") val subtitle: String? = null,
     // Mobile-friendly rich text description (optional).
-    @SerialName("description") @Serializable(with = AnnotatedStringSerializer::class) val descriptionRich: AnnotatedString? = null,
+    @SerialName("description") @Serializable(with = AnnotatedStringSerializer::class) val description: AnnotatedString? = null,
     @SerialName("uri") val uri: String? = null,
     @SerialName("images") val images: ListItemImages? = null,
     @SerialName("created_by") val createdById: String? = null,
