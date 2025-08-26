@@ -160,6 +160,10 @@ sqldelight {
             packageName.set("codes.chriskeenan.home.client.app.shared.data.local.db")
             // The schema and migration files will be placed under commonMain/sqldelight
         }
+        create("UsersDatabase") {
+            srcDirs("src/commonMain/sqldelight/users")
+            packageName.set("codes.chriskeenan.home.client.app.shared.feature.users.data.local.db")
+        }
     }
 }
 

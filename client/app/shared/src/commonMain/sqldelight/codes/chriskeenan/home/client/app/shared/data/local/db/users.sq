@@ -1,0 +1,223 @@
+-- Users database schema (SQLDelight)
+-- Package: codes.chriskeenan.home.client.app.shared.data.local.db
+
+-- Core user table with embedded sub-objects flattened to columns where reasonable.
+CREATE TABLE user (
+  id TEXT NOT NULL PRIMARY KEY,
+  did TEXT,
+  username TEXT NOT NULL,
+  display_name TEXT,
+
+  -- Contact Details
+  contact_email TEXT,
+  contact_phone TEXT,
+
+  -- Images
+  avatar_url TEXT,
+  banner_url TEXT,
+  gravatar_hash TEXT,
+
+  -- Membership
+  membership_type TEXT,             -- HomeMembershipType
+  membership_starts_at INTEGER,     -- epoch millis
+  membership_ends_at INTEGER,       -- epoch millis
+  membership_access_state TEXT,     -- HomeAccessState
+  membership_note TEXT,
+
+  -- Presence
+  presence_status TEXT,             -- UserHomePresenceStatus
+  presence_since INTEGER,           -- epoch millis
+  presence_hint TEXT,
+
+  -- Timestamps
+  created_at INTEGER,
+  updated_at INTEGER,
+  last_seen_at INTEGER,
+
+  -- Arbitrary traits as JSON text
+  traits_json TEXT
+);
+CREATE INDEX user_did_idx ON user(did);
+
+-- Roles (one-to-many)
+CREATE TABLE user_role (
+  user_id TEXT NOT NULL,
+  role TEXT NOT NULL,               -- UserRole enum name
+  PRIMARY KEY(user_id, role),
+  FOREIGN KEY(user_id) REFERENCES user(id) ON DELETE CASCADE
+);
+CREATE INDEX user_role_user_idx ON user_role(user_id);
+
+-- Permissions (one-to-many, simple string value class)
+CREATE TABLE user_permission (
+  user_id TEXT NOT NULL,
+  permission TEXT NOT NULL,
+  PRIMARY KEY(user_id, permission),
+  FOREIGN KEY(user_id) REFERENCES user(id) ON DELETE CASCADE
+);
+CREATE INDEX user_permission_user_idx ON user_permission(user_id);
+
+-- Relationships (user -> other user)
+CREATE TABLE user_relationship (
+  user_id TEXT NOT NULL,
+  to_id TEXT NOT NULL,
+  value TEXT NOT NULL,
+  details TEXT,
+  PRIMARY KEY(user_id, to_id, value),
+  FOREIGN KEY(user_id) REFERENCES user(id) ON DELETE CASCADE
+);
+CREATE INDEX user_relationship_user_idx ON user_relationship(user_id);
+
+-- Important Events
+CREATE TABLE user_important_event (
+  user_id TEXT NOT NULL,
+  event_id TEXT NOT NULL,
+  label TEXT NOT NULL,
+  date TEXT NOT NULL,               -- ISO-8601 LocalDate string
+  note TEXT,
+  visibility_level TEXT NOT NULL,   -- UserImportantEventVisibilityLevel enum name
+  PRIMARY KEY(user_id, event_id),
+  FOREIGN KEY(user_id) REFERENCES user(id) ON DELETE CASCADE
+);
+CREATE INDEX user_important_event_user_idx ON user_important_event(user_id);
+
+-- Profile (one-to-one)
+CREATE TABLE user_profile (
+  user_id TEXT NOT NULL PRIMARY KEY,
+  tagline TEXT,
+  bio_json TEXT,                    -- AnnotatedString serialized as JSON
+  fields_json TEXT,                 -- Map<String, String> serialized as JSON
+  FOREIGN KEY(user_id) REFERENCES user(id) ON DELETE CASCADE
+);
+
+-- Profile Links (one-to-many)
+CREATE TABLE user_profile_link (
+  user_id TEXT NOT NULL,
+  uri TEXT NOT NULL,
+  title TEXT,
+  description TEXT,
+  icon TEXT,
+  PRIMARY KEY(user_id, uri),
+  FOREIGN KEY(user_id) REFERENCES user(id) ON DELETE CASCADE
+);
+CREATE INDEX user_profile_link_user_idx ON user_profile_link(user_id);
+
+-- Basic queries (kept minimal; repositories will compose logic as needed)
+
+-- Users
+getUsers:
+SELECT * FROM user ORDER BY username;
+
+getUser:
+SELECT * FROM user WHERE id = :id;
+
+getUserByDid:
+SELECT * FROM user WHERE did = :did;
+
+upsertUser:
+INSERT OR REPLACE INTO user(
+  id,
+  did,
+  username,
+  display_name,
+  contact_email,
+  contact_phone,
+  avatar_url,
+  banner_url,
+  gravatar_hash,
+  membership_type,
+  membership_starts_at,
+  membership_ends_at,
+  membership_access_state,
+  membership_note,
+  presence_status,
+  presence_since,
+  presence_hint,
+  created_at,
+  updated_at,
+  last_seen_at,
+  traits_json
+) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+-- Roles
+getUserRoles:
+SELECT role FROM user_role WHERE user_id = :userId;
+
+upsertUserRole:
+INSERT OR REPLACE INTO user_role(user_id, role) VALUES(:userId, :role);
+
+deleteUserRole:
+DELETE FROM user_role WHERE user_id = :userId AND role = :role;
+
+-- Permissions
+getUserPermissions:
+SELECT permission FROM user_permission WHERE user_id = :userId;
+
+upsertUserPermission:
+INSERT OR REPLACE INTO user_permission(
+    user_id,
+    permission
+) VALUES(:userId, :permission);
+
+deleteUserPermission:
+DELETE FROM user_permission WHERE user_id = :userId AND permission = :permission;
+
+-- Relationships
+getUserRelationships:
+SELECT * FROM user_relationship WHERE user_id = :userId;
+
+upsertUserRelationship:
+INSERT OR REPLACE INTO user_relationship(
+    user_id,
+    to_id,
+    value,
+    details
+) VALUES(:userId, :toId, :value, :details);
+
+deleteUserRelationship:
+DELETE FROM user_relationship WHERE user_id = :userId AND to_id = :toId AND value = :value;
+
+-- Important Events
+getUserImportantEvents:
+SELECT * FROM user_important_event WHERE user_id = :userId ORDER BY date;
+
+upsertUserImportantEvent:
+INSERT OR REPLACE INTO user_important_event(
+    user_id,
+    event_id,
+    label,
+    date,
+    note,
+    visibility_level
+) VALUES(:userId, :eventId, :label, :date, :note, :visibilityLevel);
+
+deleteUserImportantEvent:
+DELETE FROM user_important_event WHERE user_id = :userId AND event_id = :eventId;
+
+-- Profile
+getUserProfile:
+SELECT * FROM user_profile WHERE user_id = :userId;
+
+upsertUserProfile:
+INSERT OR REPLACE INTO user_profile(
+    user_id,
+    tagline,
+    bio_json,
+    fields_json
+) VALUES(:userId, :tagline, :bioJson, :fieldsJson);
+
+-- Profile Links
+getUserProfileLinks:
+SELECT * FROM user_profile_link WHERE user_id = :userId ORDER BY uri;
+
+upsertUserProfileLink:
+INSERT OR REPLACE INTO user_profile_link(
+    user_id,
+    uri,
+    title,
+    description,
+    icon
+) VALUES(:userId, :uri, :title, :description, :icon);
+
+deleteUserProfileLink:
+DELETE FROM user_profile_link WHERE user_id = :userId AND uri = :uri;
