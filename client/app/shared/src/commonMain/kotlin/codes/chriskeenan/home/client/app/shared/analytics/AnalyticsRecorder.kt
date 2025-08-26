@@ -6,6 +6,7 @@ import codes.chriskeenan.home.client.app.shared.di.LocalApplicationComponent
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.serializer
 
 public interface AnalyticsRecorder {
 
@@ -22,6 +23,24 @@ public interface AnalyticsRecorder {
     public suspend fun clearMetadata()
 
     public companion object
+}
+
+public suspend inline fun <reified Event : AnalyticsEvent> AnalyticsRecorder.record(
+    event: Event,
+) {
+    this.record(
+        event = event,
+        serializer = serializer()
+    )
+}
+
+public suspend inline fun <reified Metadata> AnalyticsRecorder.setMetadata(
+    metadata: Metadata,
+) {
+    this.setMetadata(
+        metadata = metadata,
+        serializer = serializer()
+    )
 }
 
 public interface AnalyticsEvent {

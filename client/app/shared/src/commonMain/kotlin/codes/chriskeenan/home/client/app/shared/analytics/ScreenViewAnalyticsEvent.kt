@@ -17,3 +17,14 @@ public data class ScreenViewAnalyticsEvent public constructor(
         EXIT
     }
 }
+
+public suspend fun AnalyticsRecorder.recordScreenView(
+    screenName: String,
+    mode: ScreenViewAnalyticsEvent.Mode = ScreenViewAnalyticsEvent.Mode.ENTER,
+): Unit = record(
+    event = ScreenViewAnalyticsEvent(
+        screenName = screenName,
+        mode = mode,
+    ),
+    serializer = ScreenViewAnalyticsEvent.serializer()
+)
