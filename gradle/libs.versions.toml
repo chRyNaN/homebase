@@ -128,6 +128,7 @@ android-gradle-plugin = "8.9.1"
 ##                 ⬆ = "8.13.0-alpha04"
 ##                 ⬆ = "8.13.0-rc01"
 ##                 ⬆ = "9.0.0-alpha01"
+##                 ⬆ = "9.0.0-alpha02"
 
 # Compose
 compose = "1.9.0-beta03"
@@ -187,7 +188,7 @@ dokka = "2.0.0"
 kotlin-inject = "0.8.0"
 
 # Kode Tools
-kodetools-statex = "1.0.0-beta04"
+kodetools-statex = "1.0.0-beta05"
 kodetools-storagex = "1.0.0-alpha04"
 kodetools-compose-serialization = "1.0.0-alpha03"
 
