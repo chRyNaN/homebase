@@ -1,19 +1,24 @@
 package codes.chriskeenan.home.client.app.shared.feature.users.data.remote.service
 
-import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkUserAccessRequest
-import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkUserAccessRequestStatus
-import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkHomeAccessState
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.AccessRequestsPage
 import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.CreateAccessRequestRequest
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.CreateInvitationRequest
 import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.DecideAccessRequest
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.InvitationsPage
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.ListAccessRequestsRequest
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.ListInvitationsRequest
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.ListUsersRequest
 import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkHomeUsersSummary
-import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkHomeMembershipType
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkUser
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkUserAccessRequest
 import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkUserHomePresenceStatus
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkUserInvitation
 import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.RevokeAccessRequest
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.SearchUsersRequest
 import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.UpdateUserPermissionsRequest
 import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.UpdateUserRequest
 import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.UpdateUserRolesRequest
-import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkUser
-import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkUserRole
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkUsersPage
 import de.jensklingenberg.ktorfit.http.Body
 import de.jensklingenberg.ktorfit.http.DELETE
 import de.jensklingenberg.ktorfit.http.GET
@@ -23,40 +28,42 @@ import de.jensklingenberg.ktorfit.http.Path
 import de.jensklingenberg.ktorfit.http.Query
 
 public interface UserNetworkService {
-    // Users
-    @GET("users")
+    // Users (all under "users/")
+    @POST("users/list")
     public suspend fun listUsers(
-        @Query("role") role: NetworkUserRole? = null,
-        @Query("membership_type") membershipType: NetworkHomeMembershipType? = null,
-        @Query("access_state") accessState: NetworkHomeAccessState? = null,
-        @Query("present") present: Boolean? = null
-    ): List<NetworkUser>
+        @Body body: ListUsersRequest
+    ): NetworkUsersPage
 
-    @GET("user/{user_id}")
+    @POST("users/search")
+    public suspend fun searchUsers(
+        @Body body: SearchUsersRequest
+    ): NetworkUsersPage
+
+    @GET("users/{user_id}")
     public suspend fun getUser(@Path("user_id") userId: String): NetworkUser
 
-    @PATCH("user/{user_id}")
+    @PATCH("users/{user_id}")
     public suspend fun updateUser(
         @Path("user_id") userId: String,
         @Body body: UpdateUserRequest
     ): NetworkUser
 
-    @DELETE("user/{user_id}")
+    @DELETE("users/{user_id}")
     public suspend fun deleteUser(@Path("user_id") userId: String)
 
-    @POST("user/{user_id}/roles")
+    @POST("users/{user_id}/roles")
     public suspend fun setUserRoles(
         @Path("user_id") userId: String,
         @Body body: UpdateUserRolesRequest
     ): NetworkUser
 
-    @PATCH("user/{user_id}/permissions")
+    @PATCH("users/{user_id}/permissions")
     public suspend fun updateUserPermissions(
         @Path("user_id") userId: String,
         @Body body: UpdateUserPermissionsRequest
     ): NetworkUser
 
-    @POST("user/{user_id}/revoke")
+    @POST("users/{user_id}/revoke")
     public suspend fun revokeUserAccess(
         @Path("user_id") userId: String,
         @Body body: RevokeAccessRequest
@@ -70,13 +77,29 @@ public interface UserNetworkService {
 
     @GET("users/summary")
     public suspend fun getHomeUsersSummary(): NetworkHomeUsersSummary
-}
 
-public interface AccessRequestsApi {
-    @GET("users/access/requests")
+    // Invitations
+    @POST("users/invitations")
+    public suspend fun createInvitation(
+        @Body body: CreateInvitationRequest
+    ): NetworkUserInvitation
+
+    // Optional lookup by email
+    @GET("users/invitations/lookup")
+    public suspend fun getInvitation(
+        @Query("email") email: String
+    ): NetworkUserInvitation?
+
+    @POST("users/invitations/list")
+    public suspend fun listInvitations(
+        @Body body: ListInvitationsRequest
+    ): InvitationsPage
+
+    // Access Requests
+    @POST("users/access/requests/list")
     public suspend fun listAccessRequests(
-        @Query("status") status: NetworkUserAccessRequestStatus? = null
-    ): List<NetworkUserAccessRequest>
+        @Body body: ListAccessRequestsRequest
+    ): AccessRequestsPage
 
     @POST("users/access/requests")
     public suspend fun createAccessRequest(

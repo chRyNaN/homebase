@@ -80,12 +80,14 @@ public fun AccessRequestForm(
         NetworkUserAccessRequestStatus.PENDING -> stringResource(Res.string.auth_access_title_pending)
         NetworkUserAccessRequestStatus.APPROVED -> stringResource(Res.string.auth_access_title_pending) // transient; likely navigated away
         NetworkUserAccessRequestStatus.DENIED -> stringResource(Res.string.auth_access_title_denied)
+        else -> ""
     }
     val defaultSubtitle = when (status) {
         null -> stringResource(Res.string.auth_access_subtitle_request)
         NetworkUserAccessRequestStatus.PENDING -> stringResource(Res.string.auth_access_subtitle_pending)
         NetworkUserAccessRequestStatus.APPROVED -> stringResource(Res.string.auth_access_subtitle_pending)
         NetworkUserAccessRequestStatus.DENIED -> stringResource(Res.string.auth_access_subtitle_denied)
+        else -> ""
     }
 
     Box(
@@ -224,6 +226,8 @@ public fun AccessRequestForm(
                                 Text(text = stringResource(Res.string.auth_access_action_try_again))
                             }
                         }
+
+                        else -> {}
                     }
 
                     Spacer(Modifier.height(4.dp))
