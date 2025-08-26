@@ -55,6 +55,7 @@ import codes.chriskeenan.home.client.app.shared.theme.ambientBrandBackground
 import codes.chriskeenan.home.client.app.shared.theme.isInDarkTheme
 import codes.chriskeenan.home.client.app.shared.ui.component.NotificationSnackbar
 import codes.chriskeenan.home.client.app.shared.ui.component.showError
+import codes.chriskeenan.home.client.app.shared.ui.model.error
 import codes.chriskeenan.home.client.app.shared.ui.model.isValid
 import home.client.app.shared.generated.resources.Res
 import home.client.app.shared.generated.resources.landing_action_login
@@ -126,6 +127,10 @@ internal fun LandingScreen(
                         .padding(top = 32.dp),
                     value = state.host.value,
                     onValueChange = onHostChange,
+                    singleLine = true,
+                    maxLines = 1,
+                    enabled = state.host.isEnabled,
+                    isError = state.host.isError,
                     keyboardOptions = KeyboardOptions(
                         capitalization = KeyboardCapitalization.None,
                         autoCorrectEnabled = false,
@@ -146,6 +151,9 @@ internal fun LandingScreen(
                         Text(
                             text = stringResource(Res.string.landing_host_placeholder)
                         )
+                    },
+                    supportingText = state.host.error?.let { error ->
+                        @Composable { Text(text = error) }
                     },
                     trailingIcon = {
                         Icon(

@@ -8,10 +8,10 @@ import codes.chriskeenan.home.client.app.shared.util.featureViewModel
 
 @Composable
 internal fun HomeRoute(
+    modifier: Modifier = Modifier,
     viewModel: HomeViewModel = featureViewModel<HomeViewModel, HomeViewModel.Factory> { factory ->
         factory.create()
     },
-    modifier: Modifier = Modifier,
 ) {
     val state by viewModel.uiState.current.collectAsState()
 

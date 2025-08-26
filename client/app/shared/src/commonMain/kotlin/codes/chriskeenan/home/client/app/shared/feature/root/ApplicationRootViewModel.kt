@@ -6,19 +6,21 @@ import codes.chriskeenan.home.client.app.shared.util.ThemeSettings
 import com.kodetools.statex.viewmodel.ViewModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.onStart
 import me.tatarka.inject.annotations.Inject
 
 internal class ApplicationRootViewModel internal constructor(
     private val navigationItemProvider: NavigationItemProvider,
     private val themeSettings: ThemeSettings
 ) : ViewModel<ApplicationRootStateModel>(
-    initialStateValue = ApplicationRootStateModel()
+    initialStateValue = ApplicationRootStateModel(),
 ) {
 
     override fun uiStateUpstreamFlow(): Flow<ApplicationRootStateModel> =
         combine(
             navigationItemProvider.get(),
             themeSettings.themePreference.flow()
+                .onStart { emit(themeSettings.themePreference.get()) },
         ) { navigationItems, themePreference ->
             uiState.current.value.copy(
                 navigationItems = navigationItems,
