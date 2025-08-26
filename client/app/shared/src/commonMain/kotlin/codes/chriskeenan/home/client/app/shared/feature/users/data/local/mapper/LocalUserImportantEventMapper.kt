@@ -2,8 +2,8 @@ package codes.chriskeenan.home.client.app.shared.feature.users.data.local.mapper
 
 import codes.chriskeenan.home.client.app.shared.feature.users.data.model.UserImportantEvent
 import codes.chriskeenan.home.client.app.shared.feature.users.data.model.UserImportantEventVisibilityLevel
-import codeschriskeenanhomeclientappsharedfeatureusersdatalocaldb.User_important_event
 import kotlinx.datetime.LocalDate
+import users.codes.chriskeenan.home.client.app.shared.feature.users.data.local.db.User_important_event
 
 public fun User_important_event.toUserImportantEvent(): UserImportantEvent = UserImportantEvent(
     eventId = this.event_id,

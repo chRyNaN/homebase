@@ -7,7 +7,7 @@ import codes.chriskeenan.home.client.app.shared.feature.users.data.model.UserHom
 import codes.chriskeenan.home.client.app.shared.feature.users.data.model.UserImages
 import codes.chriskeenan.home.client.app.shared.feature.users.data.model.UserPermission
 import codes.chriskeenan.home.client.app.shared.feature.users.data.model.UserRelationship
-import codeschriskeenanhomeclientappsharedfeatureusersdatalocaldb.User as DbUser
+import users.codes.chriskeenan.home.client.app.shared.feature.users.data.local.db.User as DbUser
 import kotlinx.datetime.Instant
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
