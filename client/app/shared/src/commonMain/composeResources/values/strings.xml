@@ -119,4 +119,20 @@
     <string name="list_board_style_shopping">Shopping</string>
     <string name="list_board_style_checklist">Checklist</string>
     <string name="list_board_style_kanban">Kanban</string>
+    
+    <!-- Lists / Create Board -->
+    <string name="list_create_title">Create list</string>
+    <string name="list_create_label_title">Title</string>
+    <string name="list_create_hint_title">Enter a title</string>
+    <string name="list_create_label_description">Description (optional)</string>
+    <string name="list_create_hint_description">Add a short description</string>
+    <string name="list_create_label_icon">Icon URL (optional)</string>
+    <string name="list_create_hint_icon">https://example.com/icon.png</string>
+    <string name="list_create_label_uri">Link (optional)</string>
+    <string name="list_create_hint_uri">https://example.com</string>
+    <string name="list_create_label_style">Style</string>
+    <string name="list_create_action_create">Create</string>
+    <string name="list_create_action_creating">Creating…</string>
+    <string name="list_create_validation_title_required">Title is required</string>
+
 </resources>
