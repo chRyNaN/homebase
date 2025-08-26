@@ -18,31 +18,31 @@ public interface UsersApi {
         @Query("present") present: Boolean? = null
     ): List<User>
 
-    @GET("users/{user_id}")
+    @GET("user/{user_id}")
     public suspend fun getUser(@Path("user_id") userId: String): User
 
-    @PATCH("users/{user_id}")
+    @PATCH("user/{user_id}")
     public suspend fun updateUser(
         @Path("user_id") userId: String,
         @Body body: UpdateUserRequest
     ): User
 
-    @DELETE("users/{user_id}")
+    @DELETE("user/{user_id}")
     public suspend fun deleteUser(@Path("user_id") userId: String)
 
-    @POST("users/{user_id}/roles")
+    @POST("user/{user_id}/roles")
     public suspend fun setUserRoles(
         @Path("user_id") userId: String,
         @Body body: UpdateUserRolesRequest
     ): User
 
-    @PATCH("users/{user_id}/permissions")
+    @PATCH("user/{user_id}/permissions")
     public suspend fun updateUserPermissions(
         @Path("user_id") userId: String,
         @Body body: UpdateUserPermissionsRequest
     ): User
 
-    @POST("users/{user_id}/revoke")
+    @POST("user/{user_id}/revoke")
     public suspend fun revokeUserAccess(
         @Path("user_id") userId: String,
         @Body body: RevokeAccessRequest
