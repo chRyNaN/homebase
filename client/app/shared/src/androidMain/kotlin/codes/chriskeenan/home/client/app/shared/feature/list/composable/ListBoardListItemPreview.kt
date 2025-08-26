@@ -1,0 +1,96 @@
+package codes.chriskeenan.home.client.app.shared.feature.list.composable
+
+import android.content.res.Configuration
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import codes.chriskeenan.home.client.app.shared.api.list.ListBoard
+import codes.chriskeenan.home.client.app.shared.api.list.ListColumn
+import codes.chriskeenan.home.client.app.shared.api.list.ListStyle
+import codes.chriskeenan.home.client.app.shared.api.list.ListMember
+import codes.chriskeenan.home.client.app.shared.theme.HomeTheme
+import kotlinx.datetime.Clock
+
+private fun sampleBoard(
+    id: String,
+    title: String,
+    description: String?,
+    style: ListStyle,
+    columns: Int,
+    members: Int,
+): ListBoard = ListBoard(
+    id = id,
+    title = title,
+    description = description,
+    style = style,
+    icon = null,
+    columns = (1..columns).map { idx ->
+        ListColumn(
+            id = "col-$idx",
+            listId = id,
+            name = "Col $idx",
+            orderKey = "$idx~",
+        )
+    },
+    ownerUserId = null,
+    members = (1..members).map { ListMember(userId = "u$it") },
+    created = Clock.System.now(),
+    updated = Clock.System.now(),
+)
+
+@Preview(name = "Boards • Light", showBackground = true, widthDp = 420)
+@Preview(
+    name = "Boards • Dark",
+    showBackground = true,
+    widthDp = 420,
+    uiMode = Configuration.UI_MODE_NIGHT_YES
+)
+@Composable
+private fun ListBoardListItemPreview() {
+    HomeTheme {
+        Surface(modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                ListBoardListItem(
+                    board = sampleBoard(
+                        id = "b1",
+                        title = "Groceries",
+                        description = "Weekly shopping list",
+                        style = ListStyle.SHOPPING,
+                        columns = 1,
+                        members = 3,
+                    ),
+                    onClick = {},
+                )
+                ListBoardListItem(
+                    board = sampleBoard(
+                        id = "b2",
+                        title = "Home Renovation",
+                        description = "Track tasks across phases",
+                        style = ListStyle.KANBAN,
+                        columns = 4,
+                        members = 5,
+                    ),
+                    modifier = Modifier.padding(top = 12.dp),
+                    onClick = {},
+                )
+                ListBoardListItem(
+                    board = sampleBoard(
+                        id = "b3",
+                        title = "Daily Tasks",
+                        description = null,
+                        style = ListStyle.CHECKLIST,
+                        columns = 1,
+                        members = 1,
+                    ),
+                    modifier = Modifier.padding(top = 12.dp),
+                    onClick = {},
+                )
+            }
+        }
+    }
+}

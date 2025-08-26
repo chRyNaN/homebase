@@ -107,4 +107,9 @@
     <string name="search_section_results">Results</string>
     <string name="search_cd_back">Back</string>
     <string name="search_action_clear">Clear query</string>
+
+    <!-- Lists / Boards -->
+    <string name="list_board_style_shopping">Shopping</string>
+    <string name="list_board_style_checklist">Checklist</string>
+    <string name="list_board_style_kanban">Kanban</string>
 </resources>
