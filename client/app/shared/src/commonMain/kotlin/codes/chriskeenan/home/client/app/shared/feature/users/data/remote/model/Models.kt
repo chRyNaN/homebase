@@ -14,34 +14,7 @@ import kotlinx.serialization.Serializable
 
 // ---- Access Requests ----
 
-@Serializable
-public enum class AccessRequestStatus {
-    @SerialName("pending")
-    PENDING,
 
-    @SerialName("approved")
-    APPROVED,
-
-    @SerialName("denied")
-    DENIED
-}
-
-@Serializable
-public data class AccessRequest(
-    @SerialName("id") val id: String,
-    @SerialName("requester_user_id") val requesterUserId: String? = null, // may be null for external requests
-    @SerialName("requested_username") val requestedUsername: String? = null,
-    @SerialName("requested_display_name") val requestedDisplayName: String? = null,
-    @SerialName("requested_membership_type") val requestedMembershipType: NetworkHomeMembershipType = NetworkHomeMembershipType.REQUESTER,
-
-    @SerialName("status") val status: AccessRequestStatus = AccessRequestStatus.PENDING,
-    @SerialName("reason") val reason: String? = null,
-
-    @SerialName("created") val created: Instant? = null,
-    @SerialName("decided_by_user_id") val decidedByUserId: String? = null,
-    @SerialName("decided_at") val decidedAt: Instant? = null,
-    @SerialName("decision_note") val decisionNote: String? = null
-)
 
 // ---- Request DTOs ----
 

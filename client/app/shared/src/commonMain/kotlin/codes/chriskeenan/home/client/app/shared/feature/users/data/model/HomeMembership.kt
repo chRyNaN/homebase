@@ -14,6 +14,8 @@ public data class HomeMembership public constructor(
 public enum class HomeMembershipType {
     MEMBER,
     TEMPORARY,
+
+    @Deprecated("Moved to new model")
     REQUESTER,
     SERVICE,
 }
@@ -22,7 +24,11 @@ public enum class HomeAccessState {
     ACTIVE,
     SUSPENDED,
     REVOKED,
+
+    @Deprecated("Moved to new model")
     PENDING_INVITATION,
+
+    @Deprecated("Moved to new model")
     PENDING_APPROVAL,
     EXPIRED,
 }

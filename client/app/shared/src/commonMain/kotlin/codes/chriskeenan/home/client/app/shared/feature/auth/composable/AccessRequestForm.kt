@@ -32,7 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.AccessRequestStatus
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkUserAccessRequestStatus
 import codes.chriskeenan.home.client.app.shared.theme.HomeTheme
 import codes.chriskeenan.home.client.app.shared.theme.ambientBrandBackground
 import codes.chriskeenan.home.client.app.shared.theme.isInDarkTheme
@@ -59,7 +59,7 @@ import org.jetbrains.compose.resources.stringResource
  */
 @Composable
 public fun AccessRequestForm(
-    status: AccessRequestStatus?,
+    status: NetworkUserAccessRequestStatus?,
     onRequestAccess: () -> Unit,
     onRefresh: () -> Unit,
     note: TextFieldStateModel,
@@ -77,15 +77,15 @@ public fun AccessRequestForm(
     // Resolve default title/subtitle based on state
     val defaultTitle = when (status) {
         null -> stringResource(Res.string.auth_access_title_request)
-        AccessRequestStatus.PENDING -> stringResource(Res.string.auth_access_title_pending)
-        AccessRequestStatus.APPROVED -> stringResource(Res.string.auth_access_title_pending) // transient; likely navigated away
-        AccessRequestStatus.DENIED -> stringResource(Res.string.auth_access_title_denied)
+        NetworkUserAccessRequestStatus.PENDING -> stringResource(Res.string.auth_access_title_pending)
+        NetworkUserAccessRequestStatus.APPROVED -> stringResource(Res.string.auth_access_title_pending) // transient; likely navigated away
+        NetworkUserAccessRequestStatus.DENIED -> stringResource(Res.string.auth_access_title_denied)
     }
     val defaultSubtitle = when (status) {
         null -> stringResource(Res.string.auth_access_subtitle_request)
-        AccessRequestStatus.PENDING -> stringResource(Res.string.auth_access_subtitle_pending)
-        AccessRequestStatus.APPROVED -> stringResource(Res.string.auth_access_subtitle_pending)
-        AccessRequestStatus.DENIED -> stringResource(Res.string.auth_access_subtitle_denied)
+        NetworkUserAccessRequestStatus.PENDING -> stringResource(Res.string.auth_access_subtitle_pending)
+        NetworkUserAccessRequestStatus.APPROVED -> stringResource(Res.string.auth_access_subtitle_pending)
+        NetworkUserAccessRequestStatus.DENIED -> stringResource(Res.string.auth_access_subtitle_denied)
     }
 
     Box(
@@ -178,7 +178,7 @@ public fun AccessRequestForm(
                             }
                         }
 
-                        AccessRequestStatus.PENDING, AccessRequestStatus.APPROVED -> {
+                        NetworkUserAccessRequestStatus.PENDING, NetworkUserAccessRequestStatus.APPROVED -> {
                             // Pending state: allow user to refresh status
                             GradientButton(
                                 onClick = onRefresh,
@@ -191,7 +191,7 @@ public fun AccessRequestForm(
                             }
                         }
 
-                        AccessRequestStatus.DENIED -> {
+                        NetworkUserAccessRequestStatus.DENIED -> {
                             // Denied: allow re-request/try again with optional note
                             OutlinedTextField(
                                 modifier = Modifier.fillMaxWidth(),

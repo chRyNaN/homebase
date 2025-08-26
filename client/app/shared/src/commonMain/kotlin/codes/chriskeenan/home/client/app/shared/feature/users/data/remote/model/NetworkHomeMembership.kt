@@ -22,6 +22,7 @@ public enum class NetworkHomeMembershipType {
     @SerialName("temporary")
     TEMPORARY,
 
+    @Deprecated("Moved to distinct model.")
     @SerialName("requester")
     REQUESTER,
 

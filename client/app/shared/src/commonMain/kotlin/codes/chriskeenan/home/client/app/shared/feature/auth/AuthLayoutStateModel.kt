@@ -1,7 +1,7 @@
 package codes.chriskeenan.home.client.app.shared.feature.auth
 
 import androidx.compose.runtime.Immutable
-import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.AccessRequestStatus
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkUserAccessRequestStatus
 import codes.chriskeenan.home.client.app.shared.ui.model.TextFieldStateModel
 
 @Immutable
@@ -33,7 +33,7 @@ internal sealed interface AuthLayoutStateModel {
 
     @Immutable
     data class AccessRequest(
-        val status: AccessRequestStatus? = null,
+        val status: NetworkUserAccessRequestStatus? = null,
         val note: TextFieldStateModel = TextFieldStateModel(),
         val isLoading: Boolean = false,
         val isActionEnabled: Boolean = true,

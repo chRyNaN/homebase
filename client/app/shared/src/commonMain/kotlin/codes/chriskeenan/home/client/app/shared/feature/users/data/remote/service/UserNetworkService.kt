@@ -1,7 +1,7 @@
 package codes.chriskeenan.home.client.app.shared.feature.users.data.remote.service
 
-import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.AccessRequest
-import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.AccessRequestStatus
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkUserAccessRequest
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkUserAccessRequestStatus
 import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkHomeAccessState
 import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.CreateAccessRequestRequest
 import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.DecideAccessRequest
@@ -22,7 +22,7 @@ import de.jensklingenberg.ktorfit.http.POST
 import de.jensklingenberg.ktorfit.http.Path
 import de.jensklingenberg.ktorfit.http.Query
 
-public interface UsersApi {
+public interface UserNetworkService {
     // Users
     @GET("users")
     public suspend fun listUsers(
@@ -75,28 +75,28 @@ public interface UsersApi {
 public interface AccessRequestsApi {
     @GET("users/access/requests")
     public suspend fun listAccessRequests(
-        @Query("status") status: AccessRequestStatus? = null
-    ): List<AccessRequest>
+        @Query("status") status: NetworkUserAccessRequestStatus? = null
+    ): List<NetworkUserAccessRequest>
 
     @POST("users/access/requests")
     public suspend fun createAccessRequest(
         @Body body: CreateAccessRequestRequest
-    ): AccessRequest
+    ): NetworkUserAccessRequest
 
     @GET("users/access/requests/{request_id}")
     public suspend fun getAccessRequest(
         @Path("request_id") requestId: String
-    ): AccessRequest
+    ): NetworkUserAccessRequest
 
     @POST("users/access/requests/{request_id}/approve")
     public suspend fun approveAccessRequest(
         @Path("request_id") requestId: String,
         @Body body: DecideAccessRequest
-    ): AccessRequest
+    ): NetworkUserAccessRequest
 
     @POST("users/access/requests/{request_id}/deny")
     public suspend fun denyAccessRequest(
         @Path("request_id") requestId: String,
         @Body body: DecideAccessRequest
-    ): AccessRequest
+    ): NetworkUserAccessRequest
 }

@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.AccessRequestStatus
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkUserAccessRequestStatus
 import codes.chriskeenan.home.client.app.shared.theme.HomeTheme
 import codes.chriskeenan.home.client.app.shared.ui.model.TextFieldStateModel
 
@@ -33,7 +33,7 @@ private fun AccessRequestFormPreview_Request() {
 private fun AccessRequestFormPreview_Pending() {
     HomeTheme {
         AccessRequestForm(
-            status = AccessRequestStatus.PENDING,
+            status = NetworkUserAccessRequestStatus.PENDING,
             onRequestAccess = {},
             onRefresh = {},
             note = TextFieldStateModel(""),
@@ -51,7 +51,7 @@ private fun AccessRequestFormPreview_Pending() {
 private fun AccessRequestFormPreview_Denied() {
     HomeTheme {
         AccessRequestForm(
-            status = AccessRequestStatus.DENIED,
+            status = NetworkUserAccessRequestStatus.DENIED,
             onRequestAccess = {},
             onRefresh = {},
             note = codes.chriskeenan.home.client.app.shared.ui.model.TextFieldStateModel("I rent the downstairs apartment; please grant access."),
