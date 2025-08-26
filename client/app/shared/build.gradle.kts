@@ -85,9 +85,9 @@ kotlin {
 
                 implementation(libs.di.kotlin.inject)
 
-                // SQLDelight runtime + storagex integration
-                implementation("app.cash.sqldelight:runtime:2.0.2")
-                implementation("app.cash.sqldelight:coroutines-extensions:2.0.2")
+                // SQLDelight runtime
+                implementation(libs.sqldelight.runtime)
+                implementation(libs.sqldelight.coroutines.extensions)
             }
         }
 
@@ -118,7 +118,7 @@ kotlin {
                 implementation(libs.google.mlkit.barcode.scanner)
 
                 // SQLDelight Android driver
-                implementation("app.cash.sqldelight:android-driver:2.0.2")
+                implementation(libs.sqldelight.driver.android)
             }
         }
 
@@ -134,7 +134,7 @@ kotlin {
                 api(libs.ktor.client.okhttp)
 
                 // SQLDelight JVM driver (SQLite via JDBC)
-                implementation("app.cash.sqldelight:sqlite-driver:2.0.2")
+                implementation(libs.sqldelight.driver.jvm)
             }
         }
     }
