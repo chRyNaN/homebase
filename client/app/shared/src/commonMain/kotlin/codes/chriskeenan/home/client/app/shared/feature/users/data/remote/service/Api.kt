@@ -1,5 +1,19 @@
-package codes.chriskeenan.home.client.app.shared.api.users
+package codes.chriskeenan.home.client.app.shared.feature.users.data.remote.service
 
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.AccessRequest
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.AccessRequestStatus
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkHomeAccessState
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.CreateAccessRequestRequest
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.DecideAccessRequest
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkHomeUsersSummary
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkHomeMembershipType
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkUserHomePresenceStatus
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.RevokeAccessRequest
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.UpdateUserPermissionsRequest
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.UpdateUserRequest
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.UpdateUserRolesRequest
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkUser
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkUserRole
 import de.jensklingenberg.ktorfit.http.Body
 import de.jensklingenberg.ktorfit.http.DELETE
 import de.jensklingenberg.ktorfit.http.GET
@@ -12,20 +26,20 @@ public interface UsersApi {
     // Users
     @GET("users")
     public suspend fun listUsers(
-        @Query("role") role: UserRole? = null,
-        @Query("membership_type") membershipType: MembershipType? = null,
-        @Query("access_state") accessState: AccessState? = null,
+        @Query("role") role: NetworkUserRole? = null,
+        @Query("membership_type") membershipType: NetworkHomeMembershipType? = null,
+        @Query("access_state") accessState: NetworkHomeAccessState? = null,
         @Query("present") present: Boolean? = null
-    ): List<User>
+    ): List<NetworkUser>
 
     @GET("user/{user_id}")
-    public suspend fun getUser(@Path("user_id") userId: String): User
+    public suspend fun getUser(@Path("user_id") userId: String): NetworkUser
 
     @PATCH("user/{user_id}")
     public suspend fun updateUser(
         @Path("user_id") userId: String,
         @Body body: UpdateUserRequest
-    ): User
+    ): NetworkUser
 
     @DELETE("user/{user_id}")
     public suspend fun deleteUser(@Path("user_id") userId: String)
@@ -34,28 +48,28 @@ public interface UsersApi {
     public suspend fun setUserRoles(
         @Path("user_id") userId: String,
         @Body body: UpdateUserRolesRequest
-    ): User
+    ): NetworkUser
 
     @PATCH("user/{user_id}/permissions")
     public suspend fun updateUserPermissions(
         @Path("user_id") userId: String,
         @Body body: UpdateUserPermissionsRequest
-    ): User
+    ): NetworkUser
 
     @POST("user/{user_id}/revoke")
     public suspend fun revokeUserAccess(
         @Path("user_id") userId: String,
         @Body body: RevokeAccessRequest
-    ): User
+    ): NetworkUser
 
     // Presence and summary
     @GET("users/presence")
     public suspend fun listPresence(
-        @Query("status") status: PresenceStatus? = null
-    ): List<User>
+        @Query("status") status: NetworkUserHomePresenceStatus? = null
+    ): List<NetworkUser>
 
     @GET("users/summary")
-    public suspend fun getHomeUsersSummary(): HomeUsersSummary
+    public suspend fun getHomeUsersSummary(): NetworkHomeUsersSummary
 }
 
 public interface AccessRequestsApi {

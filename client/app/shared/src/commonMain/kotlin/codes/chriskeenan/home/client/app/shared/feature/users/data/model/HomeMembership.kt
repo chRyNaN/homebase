@@ -1,0 +1,28 @@
+package codes.chriskeenan.home.client.app.shared.feature.users.data.model
+
+import kotlinx.datetime.Instant
+
+public data class HomeMembership public constructor(
+    public val type: HomeMembershipType = HomeMembershipType.MEMBER,
+    // For temporary or requester types
+    public val startsAt: Instant? = null,
+    public val endsAt: Instant? = null,
+    public val accessState: HomeAccessState = HomeAccessState.ACTIVE,
+    public val note: String? = null
+)
+
+public enum class HomeMembershipType {
+    MEMBER,
+    TEMPORARY,
+    REQUESTER,
+    SERVICE,
+}
+
+public enum class HomeAccessState {
+    ACTIVE,
+    SUSPENDED,
+    REVOKED,
+    PENDING_INVITATION,
+    PENDING_APPROVAL,
+    EXPIRED,
+}

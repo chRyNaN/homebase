@@ -32,7 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import codes.chriskeenan.home.client.app.shared.api.users.AccessRequestStatus
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.AccessRequestStatus
 import codes.chriskeenan.home.client.app.shared.theme.HomeTheme
 import codes.chriskeenan.home.client.app.shared.theme.ambientBrandBackground
 import codes.chriskeenan.home.client.app.shared.theme.isInDarkTheme

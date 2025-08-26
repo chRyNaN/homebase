@@ -4,9 +4,8 @@ import android.content.res.Configuration
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
-import codes.chriskeenan.home.client.app.shared.api.users.AccessRequestStatus
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.AccessRequestStatus
 import codes.chriskeenan.home.client.app.shared.theme.HomeTheme
 import codes.chriskeenan.home.client.app.shared.ui.model.TextFieldStateModel
 

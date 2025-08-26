@@ -1,0 +1,24 @@
+package codes.chriskeenan.home.client.app.shared.feature.users.data.model
+
+import kotlinx.datetime.Instant
+import kotlinx.serialization.json.JsonElement
+
+public data class User public constructor(
+    public val id: String,
+    public val did: String? = null,
+    public val username: String,
+    public val displayName: String? = null,
+    public val contact: UserContactDetails? = null,
+    public val images: UserImages? = null,
+    public val roles: List<UserRole> = listOf(UserRole.MEMBER),
+    public val permissions: List<UserPermission> = emptyList(),
+    public val membership: HomeMembership? = null,
+    public val presence: UserHomePresence? = null,
+    public val relationships: List<UserRelationship> = emptyList(),
+    public val createdAt: Instant? = null,
+    public val updatedAt: Instant? = null,
+    public val lastSeenAt: Instant? = null,
+    public val importantEvents: List<UserImportantEvent> = emptyList(),
+    // Arbitrary client/server metadata
+    public val traits: Map<String, JsonElement>? = null
+)

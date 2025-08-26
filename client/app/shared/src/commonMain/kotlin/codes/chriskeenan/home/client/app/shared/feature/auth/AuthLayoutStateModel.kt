@@ -1,7 +1,7 @@
 package codes.chriskeenan.home.client.app.shared.feature.auth
 
 import androidx.compose.runtime.Immutable
-import codes.chriskeenan.home.client.app.shared.api.users.AccessRequestStatus
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.AccessRequestStatus
 import codes.chriskeenan.home.client.app.shared.ui.model.TextFieldStateModel
 
 @Immutable
