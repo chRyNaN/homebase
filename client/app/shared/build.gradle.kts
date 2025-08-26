@@ -88,6 +88,10 @@ kotlin {
                 // SQLDelight runtime
                 implementation(libs.sqldelight.runtime)
                 implementation(libs.sqldelight.coroutines.extensions)
+
+                // Pagination
+                implementation(libs.paging.common)
+                implementation(libs.paging.compose)
             }
         }
 
@@ -119,6 +123,10 @@ kotlin {
 
                 // SQLDelight Android driver
                 implementation(libs.sqldelight.driver.android)
+
+                // Pagination
+                implementation(libs.androidx.paging.runtime)
+                implementation(libs.androidx.paging.compose)
             }
         }
 
