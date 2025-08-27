@@ -4,11 +4,13 @@ import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.staticCompositionLocalOf
 import codes.chriskeenan.home.client.app.shared.analytics.AnalyticsRecorder
 import codes.chriskeenan.home.client.app.shared.analytics.LoggerAnalyticsRecorder
+import codes.chriskeenan.home.client.app.shared.core.data.network.plugin.AuthorizationToken
+import codes.chriskeenan.home.client.app.shared.core.data.network.plugin.AuthorizationTokenProvider
 import codes.chriskeenan.home.client.app.shared.util.DefaultHostProvider
-import codes.chriskeenan.home.client.app.shared.util.DefaultKtorfitFactory
+import codes.chriskeenan.home.client.app.shared.core.data.network.DefaultKtorfitFactory
 import codes.chriskeenan.home.client.app.shared.util.HomeImageLoaderFactory
 import codes.chriskeenan.home.client.app.shared.util.HostProvider
-import codes.chriskeenan.home.client.app.shared.util.KtorfitFactory
+import codes.chriskeenan.home.client.app.shared.core.data.network.KtorfitFactory
 import codes.chriskeenan.home.client.app.shared.util.Logger
 import codes.chriskeenan.home.client.app.shared.util.info
 import coil3.SingletonImageLoader
@@ -45,7 +47,8 @@ public abstract class ApplicationComponent public constructor() : ApplicationDep
     @Provides
     @ApplicationScoped
     public fun provideHttpClient(
-        json: Json
+        json: Json,
+        authorizationTokenProvider: AuthorizationTokenProvider,
     ): HttpClient = HttpClient {
         // Installs support for content negotiation with the server. This allows us to submit and
         // receive the HTTP requests and responses in a particular format (ex: JSON).
@@ -84,6 +87,10 @@ public abstract class ApplicationComponent public constructor() : ApplicationDep
             sanitizeHeader { header ->
                 header == HttpHeaders.Authorization
             }
+        }
+
+        install(AuthorizationToken) {
+            provider = authorizationTokenProvider
         }
     }
 

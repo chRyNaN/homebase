@@ -1,5 +1,6 @@
-package codes.chriskeenan.home.client.app.shared.util
+package codes.chriskeenan.home.client.app.shared.core.data.network
 
+import codes.chriskeenan.home.client.app.shared.util.HostProvider
 import de.jensklingenberg.ktorfit.Ktorfit
 import de.jensklingenberg.ktorfit.converter.FlowConverterFactory
 import de.jensklingenberg.ktorfit.converter.ResponseConverterFactory

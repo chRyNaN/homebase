@@ -4,7 +4,7 @@ import codes.chriskeenan.home.client.app.shared.analytics.AnalyticsRecorder
 import codes.chriskeenan.home.client.app.shared.util.ApplicationContext
 import codes.chriskeenan.home.client.app.shared.util.ApplicationCoroutineScope
 import codes.chriskeenan.home.client.app.shared.util.HomeImageLoaderFactory
-import codes.chriskeenan.home.client.app.shared.util.KtorfitFactory
+import codes.chriskeenan.home.client.app.shared.core.data.network.KtorfitFactory
 import codes.chriskeenan.home.client.app.shared.util.Logger
 import codes.chriskeenan.home.client.app.shared.util.ThemeSettings
 import com.mooncloak.kodetools.storagex.keyvalue.MutableKeyValueStorage
