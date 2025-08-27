@@ -72,7 +72,7 @@ public fun ListBoardListItem(
             },
             supportingContent = {
                 Column {
-                    val description = board.description
+                    val description = board.description?.text
                     if (!description.isNullOrBlank()) {
                         Spacer(Modifier.height(if (compact) 2.dp else 4.dp))
                         Text(

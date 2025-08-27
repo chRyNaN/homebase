@@ -4,12 +4,15 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
 
 @Serializable
-public sealed class RichText
+public sealed class RichText {
+
+    public abstract val text: String
+}
 
 @Serializable
 @SerialName("annotated_text")
 public data class AnnotatedText public constructor(
     @SerialName(value = "version") public val version: String = "v1",
-    @SerialName(value = "text") public val text: String,
+    @SerialName(value = "text") public override val text: String,
     @SerialName(value = "annotations") public val annotations: List<AnnotatedTextRange<out TextAnnotation>> = emptyList()
-)
+) : RichText()
