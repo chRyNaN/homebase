@@ -8,7 +8,8 @@ ktor-server = [
     "ktor-server-content-negotiation",
     "ktor-serialization-kotlinx-json",
     "ktor-server-call-logging",
-    "ktor-server-status-pages"
+    "ktor-server-status-pages",
+    "ktor-server-di"
 ]
 
 ktor-server-extended = [
@@ -290,6 +291,8 @@ ktor-server-html-builder = { module = "io.ktor:ktor-server-html-builder", versio
 # Server docs/openapi
 ktor-server-openapi = { module = "io.ktor:ktor-server-openapi", version.ref = "ktor" }
 ktor-server-swagger = { module = "io.ktor:ktor-server-swagger", version.ref = "ktor" }
+
+ktor-server-di = { module = "io.ktor:ktor-server-di", version.ref = "ktor" }
 
 # Server testing
 ktor-server-test-host = { module = "io.ktor:ktor-server-test-host", version.ref = "ktor" }
