@@ -1,12 +1,11 @@
 package codes.chriskeenan.home.client.app.shared.core.data.network.plugin
 
-import codes.chriskeenan.home.client.app.shared.util.HostProvider
+import codes.chriskeenan.home.client.app.shared.core.data.network.HostProvider
 import io.ktor.client.plugins.api.ClientPlugin
 import io.ktor.client.plugins.api.createClientPlugin
 import io.ktor.http.Url
 import io.ktor.http.appendEncodedPathSegments
 import io.ktor.http.encodedPath
-import io.ktor.http.path
 
 public val DynamicHost: ClientPlugin<DynamicHostConfig> = createClientPlugin("DynamicHost", ::DynamicHostConfig) {
     onRequest { request, _ ->
@@ -14,7 +13,7 @@ public val DynamicHost: ClientPlugin<DynamicHostConfig> = createClientPlugin("Dy
 
         if (!currentUrl.startsWith(DYNAMIC_BASE_URL)) return@onRequest
 
-        val hostOrUrl = this@createClientPlugin.pluginConfig.hostProvider.get().trim()
+        val hostOrUrl = this@createClientPlugin.pluginConfig.provider.get().trim()
         val formattedUrl = Url(if (hostOrUrl.startsWith("http")) hostOrUrl else "https://$hostOrUrl")
 
         request.url {
@@ -40,7 +39,7 @@ public val DynamicHost: ClientPlugin<DynamicHostConfig> = createClientPlugin("Dy
 
 public class DynamicHostConfig {
 
-    public lateinit var hostProvider: HostProvider
+    public lateinit var provider: HostProvider
 }
 
 public const val DYNAMIC_BASE_URL: String = "http://replace.local"

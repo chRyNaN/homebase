@@ -3,10 +3,10 @@ package codes.chriskeenan.home.client.app.shared.di
 import codes.chriskeenan.home.client.app.shared.analytics.AnalyticsRecorder
 import codes.chriskeenan.home.client.app.shared.util.ApplicationCoroutineScope
 import codes.chriskeenan.home.client.app.shared.util.HomeImageLoaderFactory
-import codes.chriskeenan.home.client.app.shared.core.data.network.KtorfitFactory
 import codes.chriskeenan.home.client.app.shared.util.Logger
 import codes.chriskeenan.home.client.app.shared.util.ThemeSettings
 import com.mooncloak.kodetools.storagex.keyvalue.MutableKeyValueStorage
+import de.jensklingenberg.ktorfit.Ktorfit
 import io.ktor.client.HttpClient
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.modules.SerializersModule
@@ -18,7 +18,7 @@ public actual interface ApplicationDependencies {
     public actual val serializersModule: SerializersModule
     public actual val json: Json
     public actual val httpClient: HttpClient
-    public actual val ktorfitFactory: KtorfitFactory
+    public actual val ktorfit: Ktorfit
 
     @OptIn(ExperimentalTime::class)
     public actual val clock: Clock

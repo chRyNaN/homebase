@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.client.app.shared.util
+package codes.chriskeenan.home.client.app.shared.core.data.network
 
 import me.tatarka.inject.annotations.Inject
 

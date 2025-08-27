@@ -4,19 +4,22 @@ import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.staticCompositionLocalOf
 import codes.chriskeenan.home.client.app.shared.analytics.AnalyticsRecorder
 import codes.chriskeenan.home.client.app.shared.analytics.LoggerAnalyticsRecorder
+import codes.chriskeenan.home.client.app.shared.core.data.network.AuthorizationTokenProvider
 import codes.chriskeenan.home.client.app.shared.core.data.network.plugin.AuthorizationToken
-import codes.chriskeenan.home.client.app.shared.core.data.network.plugin.AuthorizationTokenProvider
-import codes.chriskeenan.home.client.app.shared.util.DefaultHostProvider
-import codes.chriskeenan.home.client.app.shared.core.data.network.DefaultKtorfitFactory
+import codes.chriskeenan.home.client.app.shared.core.data.network.DefaultHostProvider
 import codes.chriskeenan.home.client.app.shared.util.HomeImageLoaderFactory
-import codes.chriskeenan.home.client.app.shared.util.HostProvider
-import codes.chriskeenan.home.client.app.shared.core.data.network.KtorfitFactory
+import codes.chriskeenan.home.client.app.shared.core.data.network.HostProvider
+import codes.chriskeenan.home.client.app.shared.core.data.network.plugin.DYNAMIC_BASE_URL
+import codes.chriskeenan.home.client.app.shared.core.data.network.plugin.DynamicHost
 import codes.chriskeenan.home.client.app.shared.util.Logger
 import codes.chriskeenan.home.client.app.shared.util.info
 import coil3.SingletonImageLoader
 import com.mooncloak.kodetools.storagex.keyvalue.MutableKeyValueStorage
 import com.mooncloak.kodetools.storagex.keyvalue.settings.SettingsKeyValueStorage
 import com.russhwolf.settings.Settings
+import de.jensklingenberg.ktorfit.Ktorfit
+import de.jensklingenberg.ktorfit.converter.FlowConverterFactory
+import de.jensklingenberg.ktorfit.converter.ResponseConverterFactory
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.logging.LogLevel
@@ -49,6 +52,7 @@ public abstract class ApplicationComponent public constructor() : ApplicationDep
     public fun provideHttpClient(
         json: Json,
         authorizationTokenProvider: AuthorizationTokenProvider,
+        hostProvider: HostProvider,
     ): HttpClient = HttpClient {
         // Installs support for content negotiation with the server. This allows us to submit and
         // receive the HTTP requests and responses in a particular format (ex: JSON).
@@ -89,6 +93,10 @@ public abstract class ApplicationComponent public constructor() : ApplicationDep
             }
         }
 
+        install(DynamicHost) {
+            provider = hostProvider
+        }
+
         install(AuthorizationToken) {
             provider = authorizationTokenProvider
         }
@@ -101,9 +109,15 @@ public abstract class ApplicationComponent public constructor() : ApplicationDep
 
     @Provides
     @ApplicationScoped
-    public fun provideKtorfitFactory(
-        defaultKtorfitFactory: DefaultKtorfitFactory
-    ): KtorfitFactory = defaultKtorfitFactory
+    public fun provideKtorfit(): Ktorfit =
+        Ktorfit.Builder()
+            .httpClient(httpClient)
+            .baseUrl(DYNAMIC_BASE_URL)
+            .converterFactories(
+                FlowConverterFactory(),
+                ResponseConverterFactory()
+            )
+            .build()
 
     @OptIn(ExperimentalTime::class)
     @Provides
