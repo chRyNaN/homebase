@@ -10,7 +10,7 @@ import kotlinx.serialization.Serializable
 
 // Requests for paginated users listing/search
 @Serializable
-public data class ListUsersRequest(
+public data class NetworkListUsersRequest(
     @SerialName("direction") val direction: Direction = Direction.After,
     @SerialName("cursor") val cursor: Cursor? = null,
     @SerialName("count") val count: UInt = PageRequest.DEFAULT_COUNT,
@@ -19,7 +19,7 @@ public data class ListUsersRequest(
 )
 
 @Serializable
-public data class SearchUsersRequest(
+public data class NetworkSearchUsersRequest(
     @SerialName("query") val query: String,
     @SerialName("direction") val direction: Direction = Direction.After,
     @SerialName("cursor") val cursor: Cursor? = null,

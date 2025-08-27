@@ -7,14 +7,14 @@ import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.
 import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.InvitationsPage
 import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.ListAccessRequestsRequest
 import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.ListInvitationsRequest
-import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.ListUsersRequest
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkListUsersRequest
 import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkHomeUsersSummary
 import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkUser
 import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkUserAccessRequest
 import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkUserHomePresenceStatus
 import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkUserInvitation
 import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.RevokeAccessRequest
-import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.SearchUsersRequest
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkSearchUsersRequest
 import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.UpdateUserPermissionsRequest
 import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.UpdateUserRequest
 import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.UpdateUserRolesRequest
@@ -29,27 +29,24 @@ import de.jensklingenberg.ktorfit.http.Query
 
 public interface UserNetworkService {
     // Users (all under "users/")
-    @POST("users/list")
+    @POST("users")
     public suspend fun listUsers(
-        @Body body: ListUsersRequest
+        @Body body: NetworkListUsersRequest
     ): NetworkUsersPage
 
     @POST("users/search")
     public suspend fun searchUsers(
-        @Body body: SearchUsersRequest
+        @Body body: NetworkSearchUsersRequest
     ): NetworkUsersPage
 
-    @GET("users/{user_id}")
+    @GET("user/{user_id}")
     public suspend fun getUser(@Path("user_id") userId: String): NetworkUser
 
-    @PATCH("users/{user_id}")
+    @PATCH("user/{user_id}")
     public suspend fun updateUser(
         @Path("user_id") userId: String,
         @Body body: UpdateUserRequest
     ): NetworkUser
-
-    @DELETE("users/{user_id}")
-    public suspend fun deleteUser(@Path("user_id") userId: String)
 
     @POST("users/{user_id}/roles")
     public suspend fun setUserRoles(
