@@ -1,9 +1,9 @@
 package codes.chriskeenan.home.client.app.shared.feature.users.data.repository
 
-import androidx.compose.ui.text.AnnotatedString
 import app.cash.paging.PagingConfig
 import app.cash.paging.PagingData
 import codes.chriskeenan.home.client.app.shared.api.LoadingState
+import codes.chriskeenan.home.client.app.shared.api.text.RichText
 import codes.chriskeenan.home.client.app.shared.feature.users.data.model.GetUsersFilters
 import codes.chriskeenan.home.client.app.shared.feature.users.data.model.GetUsersSorting
 import codes.chriskeenan.home.client.app.shared.feature.users.data.model.HomeMembershipType
@@ -123,7 +123,7 @@ public interface UserRepository {
 
     public suspend fun updateProfile(
         tagline: String? = null,
-        bio: AnnotatedString? = null,
+        bio: RichText? = null,
         links: List<UserLink> = emptyList(),
         fields: Map<String, String> = emptyMap(),
     )

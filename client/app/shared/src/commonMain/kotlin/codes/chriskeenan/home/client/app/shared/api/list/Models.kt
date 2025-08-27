@@ -1,7 +1,7 @@
 package codes.chriskeenan.home.client.app.shared.api.list
 
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.AnnotatedString
+import codes.chriskeenan.home.client.app.shared.api.text.RichText
 import com.mooncloak.kodetools.compose.serialization.AnnotatedStringSerializer
 import com.mooncloak.kodetools.compose.serialization.ColorAsRgbaObjectSerializer
 import kotlinx.datetime.Instant
@@ -32,7 +32,7 @@ public enum class ListStyle {
 public data class ListBoard(
     @SerialName("id") val id: String,
     @SerialName("title") val title: String,
-    @SerialName("description") @Serializable(with = AnnotatedStringSerializer::class) val description: AnnotatedString? = null,
+    @SerialName("description") val description: RichText? = null,
     @SerialName("icon") val icon: String? = null,
     @SerialName("style") val style: ListStyle = ListStyle.CHECKLIST,
     @SerialName("columns") val columns: List<ListColumn> = emptyList(),
@@ -48,7 +48,7 @@ public data class ListColumn(
     @SerialName("id") val id: String,
     @SerialName("board_id") val boardId: String,
     @SerialName("name") val name: String,
-    @SerialName("description") @Serializable(with = AnnotatedStringSerializer::class) val description: AnnotatedString? = null,
+    @SerialName("description") val description: RichText? = null,
     // Jira-like lexicographic order key. Clients can compute new keys or use the move API.
     @SerialName("order_key") val orderKey: String,
     @SerialName("wip_limit") val wipLimit: Int? = null,
@@ -94,7 +94,7 @@ public data class ListItem(
     @SerialName("title") val title: String,
     @SerialName("subtitle") val subtitle: String? = null,
     // Mobile-friendly rich text description (optional).
-    @SerialName("description") @Serializable(with = AnnotatedStringSerializer::class) val description: AnnotatedString? = null,
+    @SerialName("description") val description: RichText? = null,
     @SerialName("uri") val uri: String? = null,
     @SerialName("images") val images: ListItemImages? = null,
     @SerialName("created_by") val createdById: String? = null,

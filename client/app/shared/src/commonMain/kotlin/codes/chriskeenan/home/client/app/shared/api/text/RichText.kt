@@ -1,0 +1,15 @@
+package codes.chriskeenan.home.client.app.shared.api.text
+
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerialName
+
+@Serializable
+public sealed class RichText
+
+@Serializable
+@SerialName("annotated_text")
+public data class AnnotatedText public constructor(
+    @SerialName(value = "version") public val version: String = "v1",
+    @SerialName(value = "text") public val text: String,
+    @SerialName(value = "annotations") public val annotations: List<AnnotatedTextRange<out TextAnnotation>> = emptyList()
+)
