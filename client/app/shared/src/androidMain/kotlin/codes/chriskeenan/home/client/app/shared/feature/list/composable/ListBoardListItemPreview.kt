@@ -15,6 +15,7 @@ import codes.chriskeenan.home.client.app.shared.api.list.ListBoard
 import codes.chriskeenan.home.client.app.shared.api.list.ListColumn
 import codes.chriskeenan.home.client.app.shared.api.list.ListStyle
 import codes.chriskeenan.home.client.app.shared.api.list.ListMember
+import codes.chriskeenan.home.client.app.shared.api.text.AnnotatedText
 import codes.chriskeenan.home.client.app.shared.theme.HomeTheme
 import kotlinx.datetime.Clock
 
@@ -28,7 +29,7 @@ private fun sampleBoard(
 ): ListBoard = ListBoard(
     id = id,
     title = title,
-    description = AnnotatedString(description ?: ""),
+    description = AnnotatedText(text = description ?: ""),
     style = style,
     icon = null,
     columns = (1..columns).map { idx ->

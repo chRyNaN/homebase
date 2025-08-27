@@ -1,8 +1,8 @@
 package codes.chriskeenan.home.client.app.shared.feature.users.data.local.mapper
 
+import codes.chriskeenan.home.client.app.shared.api.text.RichText
 import codes.chriskeenan.home.client.app.shared.feature.users.data.model.UserProfile
 import codes.chriskeenan.home.client.app.shared.feature.users.data.model.UserLink
-import com.mooncloak.kodetools.compose.serialization.AnnotatedStringSerializer
 import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
@@ -13,7 +13,7 @@ public fun User_profile.toUserProfile(
     json: Json = Json
 ): UserProfile = UserProfile(
     tagline = this.tagline,
-    bio = this.bio_json?.let { json.decodeFromString(AnnotatedStringSerializer, it) },
+    bio = this.bio_json?.let { json.decodeFromString(RichText.serializer(), it) },
     links = links,
     fields = this.fields_json?.let {
         runCatching {

@@ -74,16 +74,16 @@ kotlin {
                 implementation(libs.ktor.serialization.kotlinx.json)
                 implementation(libs.ktor.client.logging)
 
-                api(libs.image.coil.compose)
-
-                implementation(libs.androidx.navigation)
-
                 // Network Utils - ktorfit
-                implementation(libs.ktorfit.runtime)
+                api(libs.ktorfit.runtime)
                 implementation(libs.ktorfit.converters.flow)
                 implementation(libs.ktorfit.converters.response)
 
                 implementation(libs.di.kotlin.inject)
+
+                api(libs.image.coil.compose)
+
+                implementation(libs.androidx.navigation)
 
                 // SQLDelight runtime
                 implementation(libs.sqldelight.runtime)

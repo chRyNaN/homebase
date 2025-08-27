@@ -12,7 +12,7 @@ public sealed class RichText {
 @Serializable
 @SerialName("annotated_text")
 public data class AnnotatedText public constructor(
-    @SerialName(value = "version") public val version: String = "v1",
     @SerialName(value = "text") public override val text: String,
-    @SerialName(value = "annotations") public val annotations: List<AnnotatedTextRange<out TextAnnotation>> = emptyList()
+    @SerialName(value = "annotations") public val annotations: List<AnnotatedTextRange<out TextAnnotation>> = emptyList(),
+    @SerialName(value = "version") public val version: String = "v1",
 ) : RichText()

@@ -1,5 +1,6 @@
 package codes.chriskeenan.home.client.app.shared.core.data.network
 
+import codes.chriskeenan.home.client.app.shared.core.data.store.HostStore
 import me.tatarka.inject.annotations.Inject
 
 public fun interface HostProvider {
@@ -7,6 +8,9 @@ public fun interface HostProvider {
 }
 
 // FIXME
-public class DefaultHostProvider @Inject public constructor() : HostProvider {
-    override suspend fun get(): String = "home.chriskeenan.codes"
+public class DefaultHostProvider @Inject public constructor(
+    private val hostStore: HostStore
+) : HostProvider {
+
+    override suspend fun get(): String = hostStore.host.get() ?: error("No host provided")
 }

@@ -3,6 +3,8 @@ package codes.chriskeenan.home.client.app.android
 import android.app.Application
 import android.content.Context
 import codes.chriskeenan.home.client.app.android.di.create
+import codes.chriskeenan.home.client.app.shared.core.data.di.create
+import codes.chriskeenan.home.client.app.shared.core.data.di.DataComponent
 import codes.chriskeenan.home.client.app.shared.di.ApplicationComponent
 import coil3.ImageLoader
 import coil3.SingletonImageLoader
@@ -20,6 +22,7 @@ public class HomeApplication : Application(),
         super.onCreate()
 
         applicationComponent = ApplicationComponent.create(
+            dataDependencies = DataComponent.create(),
             applicationContext = this,
             applicationCoroutineScope = coroutineScope,
         )
