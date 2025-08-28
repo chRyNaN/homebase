@@ -1,7 +1,6 @@
 package codes.chriskeenan.home.client.app.shared.ui.component
 
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -19,11 +18,10 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import codes.chriskeenan.home.client.app.shared.api.media.MediaItem
+import codes.chriskeenan.home.client.app.shared.feature.media.data.network.model.NetworkMediaItem
 import coil3.compose.AsyncImage
 
 /**
@@ -169,7 +167,7 @@ public fun MediaShowcaseItem(
 /** Convenience overload that maps from MediaItem. */
 @Composable
 public fun MediaShowcaseItem(
-    item: MediaItem,
+    item: NetworkMediaItem,
     modifier: Modifier = Modifier,
     autoPlay: Boolean = false,
     preferredMediaSourceIndex: Int = 0,
