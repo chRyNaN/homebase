@@ -52,6 +52,8 @@ android {
         version = buildVariables.version
         versionCode = buildVariables.versionCode
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        manifestPlaceholders["appAuthRedirectScheme"] = "homebase"
     }
 
     buildFeatures {
