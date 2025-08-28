@@ -129,6 +129,9 @@ kotlin {
                 // Pagination
                 implementation(libs.androidx.paging.runtime)
                 implementation(libs.androidx.paging.compose)
+
+                // OAuth
+                implementation(libs.appauth.android)
             }
         }
 

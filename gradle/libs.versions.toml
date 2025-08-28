@@ -213,6 +213,8 @@ window-size = "0.5.0"
 
 jellyfin = "1.7.0-beta.5"
 
+app-auth = "0.11.1"
+
 [libraries]
 
 # Kotlin
@@ -356,3 +358,5 @@ androidx-paging-runtime = { module = "androidx.paging:paging-runtime", version.r
 androidx-paging-compose = { module = "androidx.paging:paging-compose", version.ref = "androidx-paging" }
 
 jellyfin = { module = "org.jellyfin.sdk:jellyfin-core", version.ref = "jellyfin" }
+
+appauth-android = { module = "net.openid:appauth", version.ref = "app-auth" }
