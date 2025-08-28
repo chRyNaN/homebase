@@ -1,6 +1,5 @@
 package codes.chriskeenan.home.client.app.shared.feature.list.composable
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -18,8 +17,6 @@ import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,13 +25,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import codes.chriskeenan.home.client.app.shared.api.list.ListItem
-import codes.chriskeenan.home.client.app.shared.api.list.ListItemPhase
-import codes.chriskeenan.home.client.app.shared.api.list.ListStyle
+import codes.chriskeenan.home.client.app.shared.feature.list.data.network.model.NetworkListItem
+import codes.chriskeenan.home.client.app.shared.feature.list.data.network.model.NetworkListItemPhase
+import codes.chriskeenan.home.client.app.shared.feature.list.data.network.model.NetworkListStyle
 
 /**
  * A flexible List Item UI that supports both TODO (checklist) and Jira/Kanban style items.
@@ -55,12 +51,12 @@ import codes.chriskeenan.home.client.app.shared.api.list.ListStyle
  */
 @Composable
 public fun ListItemCard(
-    item: ListItem,
-    style: ListStyle,
+    item: NetworkListItem,
+    style: NetworkListStyle,
     modifier: Modifier = Modifier,
     compact: Boolean = false,
-    showCheckbox: Boolean = style == ListStyle.CHECKLIST,
-    checked: Boolean = item.status.phase == ListItemPhase.COMPLETED,
+    showCheckbox: Boolean = style == NetworkListStyle.CHECKLIST,
+    checked: Boolean = item.status.phase == NetworkListItemPhase.COMPLETED,
     onCheckedChange: ((Boolean) -> Unit)? = null,
     onClick: (() -> Unit)? = null,
     trailingContent: (@Composable () -> Unit)? = null,
@@ -153,7 +149,7 @@ public fun ListItemCard(
         }
 
         // Optional banner image placeholder under content for Kanban style
-        if (!compact && style == ListStyle.KANBAN && item.images?.banner != null) {
+        if (!compact && style == NetworkListStyle.KANBAN && item.images?.banner != null) {
             Spacer(Modifier.height(4.dp))
             Box(
                 modifier = Modifier
@@ -193,17 +189,17 @@ private fun InfoBadge(text: String) {
 }
 
 private fun statusColorOrDefault(statusColor: Color?, cs: androidx.compose.material3.ColorScheme): Color =
-    statusColor ?: when (val phase = ListItemPhase.values().firstOrNull { it == ListItemPhase.IN_PROGRESS }) {
-        ListItemPhase.NOT_STARTED -> cs.primary
-        ListItemPhase.IN_PROGRESS -> cs.secondary
-        ListItemPhase.PAUSED -> cs.tertiary
-        ListItemPhase.COMPLETED -> cs.primary
+    statusColor ?: when (val phase = NetworkListItemPhase.values().firstOrNull { it == NetworkListItemPhase.IN_PROGRESS }) {
+        NetworkListItemPhase.NOT_STARTED -> cs.primary
+        NetworkListItemPhase.IN_PROGRESS -> cs.secondary
+        NetworkListItemPhase.PAUSED -> cs.tertiary
+        NetworkListItemPhase.COMPLETED -> cs.primary
         else -> cs.primary
     }
 
 private fun AnnotatedString?.plainTextOrNull(): String? = this?.text?.takeIf { it.isNotBlank() }
 
-private fun buildSecondaryLine(item: ListItem): String {
+private fun buildSecondaryLine(item: NetworkListItem): String {
     val parts = mutableListOf<String>()
     item.subtitle?.let { if (it.isNotBlank()) parts.add(it) }
     // Prefer labels if present (condensed)
@@ -216,7 +212,7 @@ private fun buildSecondaryLine(item: ListItem): String {
     return parts.joinToString(" • ")
 }
 
-private fun buildFooterBadges(item: ListItem): List<String> {
+private fun buildFooterBadges(item: NetworkListItem): List<String> {
     val out = mutableListOf<String>()
     if (item.category != null && item.category.isNotBlank()) out += item.category
     if (item.assigneeIds.isNotEmpty()) out += "${item.assigneeIds.size} assignee${if (item.assigneeIds.size == 1) "" else "s"}"

@@ -10,7 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import codes.chriskeenan.home.client.app.shared.api.list.ListStyle
+import codes.chriskeenan.home.client.app.shared.feature.list.data.network.model.NetworkListStyle
 import codes.chriskeenan.home.client.app.shared.theme.HomeTheme
 
 @Preview(name = "Create List • Light", showBackground = true, widthDp = 420)
@@ -38,7 +38,7 @@ private fun ListBoardCreateFormPreview() {
                         description = "Track renovation tasks and materials.",
                         icon = "https://example.com/icon.png",
                         uri = "https://example.com/board/renovation",
-                        style = ListStyle.KANBAN,
+                        style = NetworkListStyle.KANBAN,
                         loading = false,
                     ),
                     onStateChange = {},
@@ -51,7 +51,7 @@ private fun ListBoardCreateFormPreview() {
                     state = ListBoardCreateState(
                         title = "Groceries",
                         description = "Weekly shopping list",
-                        style = ListStyle.SHOPPING,
+                        style = NetworkListStyle.SHOPPING,
                         loading = true,
                     ),
                     onStateChange = {},

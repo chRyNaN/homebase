@@ -8,12 +8,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import codes.chriskeenan.home.client.app.shared.api.list.ListItem
-import codes.chriskeenan.home.client.app.shared.api.list.ListItemAttachment
-import codes.chriskeenan.home.client.app.shared.api.list.ListItemImages
-import codes.chriskeenan.home.client.app.shared.api.list.ListItemPhase
-import codes.chriskeenan.home.client.app.shared.api.list.ListItemStatus
-import codes.chriskeenan.home.client.app.shared.api.list.ListStyle
+import codes.chriskeenan.home.client.app.shared.feature.list.data.network.model.NetworkListItem
+import codes.chriskeenan.home.client.app.shared.feature.list.data.network.model.NetworkListItemAttachment
+import codes.chriskeenan.home.client.app.shared.feature.list.data.network.model.NetworkListItemImages
+import codes.chriskeenan.home.client.app.shared.feature.list.data.network.model.NetworkListItemPhase
+import codes.chriskeenan.home.client.app.shared.feature.list.data.network.model.NetworkListItemStatus
+import codes.chriskeenan.home.client.app.shared.feature.list.data.network.model.NetworkListStyle
 import codes.chriskeenan.home.client.app.shared.theme.HomeTheme
 import kotlinx.datetime.Clock
 
@@ -21,24 +21,24 @@ import kotlinx.datetime.Clock
 private fun SampleListItem(
     title: String = "Design onboarding flow",
     subtitle: String? = "Update copy and add illustrations",
-    style: ListStyle = ListStyle.CHECKLIST,
+    style: NetworkListStyle = NetworkListStyle.CHECKLIST,
     labels: List<String> = listOf("design", "v1", "priority-high"),
     withBanner: Boolean = false,
-): ListItem {
+): NetworkListItem {
     val now = Clock.System.now()
-    return ListItem(
+    return NetworkListItem(
         id = "item-1",
         boardId = "list-1",
         columnId = "col-1",
         orderKey = "a~",
-        status = ListItemStatus(
+        status = NetworkListItemStatus(
             key = "in_progress",
             label = "In Progress",
-            phase = ListItemPhase.IN_PROGRESS,
+            phase = NetworkListItemPhase.IN_PROGRESS,
         ),
         title = title,
         subtitle = subtitle,
-        images = ListItemImages(
+        images = NetworkListItemImages(
             icon = "https://example.com/icon.png",
             banner = if (withBanner) "https://example.com/banner.jpg" else null,
         ),
@@ -47,8 +47,8 @@ private fun SampleListItem(
         labels = labels,
         dueAt = now,
         attachments = listOf(
-            ListItemAttachment(uri = "file://doc-1", mimeType = "application/pdf", name = "Spec"),
-            ListItemAttachment(uri = "file://image-1", mimeType = "image/png", name = "Mock")
+            NetworkListItemAttachment(uri = "file://doc-1", mimeType = "application/pdf", name = "Spec"),
+            NetworkListItemAttachment(uri = "file://image-1", mimeType = "image/png", name = "Mock")
         ),
     )
 }
@@ -65,8 +65,8 @@ private fun ListItemCardChecklistPreview() {
     HomeTheme {
         Surface(modifier = Modifier.fillMaxWidth()) {
             ListItemCard(
-                item = SampleListItem(style = ListStyle.CHECKLIST),
-                style = ListStyle.CHECKLIST,
+                item = SampleListItem(style = NetworkListStyle.CHECKLIST),
+                style = NetworkListStyle.CHECKLIST,
                 compact = false,
                 onCheckedChange = {},
                 modifier = Modifier.padding(16.dp)
@@ -87,8 +87,8 @@ private fun ListItemCardKanbanPreview() {
     HomeTheme {
         Surface(modifier = Modifier.fillMaxWidth()) {
             ListItemCard(
-                item = SampleListItem(title = "Implement API integration", style = ListStyle.KANBAN, withBanner = true),
-                style = ListStyle.KANBAN,
+                item = SampleListItem(title = "Implement API integration", style = NetworkListStyle.KANBAN, withBanner = true),
+                style = NetworkListStyle.KANBAN,
                 compact = false,
                 onCheckedChange = null,
                 modifier = Modifier.padding(16.dp)

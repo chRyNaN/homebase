@@ -29,7 +29,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import codes.chriskeenan.home.client.app.shared.api.list.ListStyle
+import codes.chriskeenan.home.client.app.shared.feature.list.data.network.model.NetworkListStyle
 import home.client.app.shared.generated.resources.Res
 import home.client.app.shared.generated.resources.list_board_style_checklist
 import home.client.app.shared.generated.resources.list_board_style_kanban
@@ -211,22 +211,22 @@ public fun ListBoardCreateForm(
 
 @Composable
 private fun StyleChoicesRow(
-    selected: ListStyle,
-    onSelect: (ListStyle) -> Unit,
+    selected: NetworkListStyle,
+    onSelect: (NetworkListStyle) -> Unit,
     enabled: Boolean,
 ) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        StyleChipChoice(style = ListStyle.CHECKLIST, selected = selected == ListStyle.CHECKLIST, onSelect = onSelect, enabled = enabled)
-        StyleChipChoice(style = ListStyle.SHOPPING, selected = selected == ListStyle.SHOPPING, onSelect = onSelect, enabled = enabled)
-        StyleChipChoice(style = ListStyle.KANBAN, selected = selected == ListStyle.KANBAN, onSelect = onSelect, enabled = enabled)
+        StyleChipChoice(style = NetworkListStyle.CHECKLIST, selected = selected == NetworkListStyle.CHECKLIST, onSelect = onSelect, enabled = enabled)
+        StyleChipChoice(style = NetworkListStyle.SHOPPING, selected = selected == NetworkListStyle.SHOPPING, onSelect = onSelect, enabled = enabled)
+        StyleChipChoice(style = NetworkListStyle.KANBAN, selected = selected == NetworkListStyle.KANBAN, onSelect = onSelect, enabled = enabled)
     }
 }
 
 @Composable
 private fun StyleChipChoice(
-    style: ListStyle,
+    style: NetworkListStyle,
     selected: Boolean,
-    onSelect: (ListStyle) -> Unit,
+    onSelect: (NetworkListStyle) -> Unit,
     enabled: Boolean,
 ) {
     val container = if (selected) style.containerColor() else MaterialTheme.colorScheme.surfaceVariant
@@ -249,7 +249,7 @@ public data class ListBoardCreateState(
     val description: String = "",
     val icon: String = "",
     val uri: String = "",
-    val style: ListStyle = ListStyle.CHECKLIST,
+    val style: NetworkListStyle = NetworkListStyle.CHECKLIST,
     val loading: Boolean = false,
 )
 
@@ -273,22 +273,22 @@ public fun ListBoardCreateForm(
 
 // Local copies of helpers to avoid cross-file private access
 @Composable
-private fun ListStyle.labelText(): String = when (this) {
-    ListStyle.SHOPPING -> stringResource(Res.string.list_board_style_shopping)
-    ListStyle.CHECKLIST -> stringResource(Res.string.list_board_style_checklist)
-    ListStyle.KANBAN -> stringResource(Res.string.list_board_style_kanban)
+private fun NetworkListStyle.labelText(): String = when (this) {
+    NetworkListStyle.SHOPPING -> stringResource(Res.string.list_board_style_shopping)
+    NetworkListStyle.CHECKLIST -> stringResource(Res.string.list_board_style_checklist)
+    NetworkListStyle.KANBAN -> stringResource(Res.string.list_board_style_kanban)
 }
 
 @Composable
-private fun ListStyle.containerColor() = when (this) {
-    ListStyle.SHOPPING -> MaterialTheme.colorScheme.tertiary
-    ListStyle.CHECKLIST -> MaterialTheme.colorScheme.primary
-    ListStyle.KANBAN -> MaterialTheme.colorScheme.secondary
+private fun NetworkListStyle.containerColor() = when (this) {
+    NetworkListStyle.SHOPPING -> MaterialTheme.colorScheme.tertiary
+    NetworkListStyle.CHECKLIST -> MaterialTheme.colorScheme.primary
+    NetworkListStyle.KANBAN -> MaterialTheme.colorScheme.secondary
 }
 
 @Composable
-private fun ListStyle.contentColor() = when (this) {
-    ListStyle.SHOPPING -> MaterialTheme.colorScheme.onTertiary
-    ListStyle.CHECKLIST -> MaterialTheme.colorScheme.onPrimary
-    ListStyle.KANBAN -> MaterialTheme.colorScheme.onSecondary
+private fun NetworkListStyle.contentColor() = when (this) {
+    NetworkListStyle.SHOPPING -> MaterialTheme.colorScheme.onTertiary
+    NetworkListStyle.CHECKLIST -> MaterialTheme.colorScheme.onPrimary
+    NetworkListStyle.KANBAN -> MaterialTheme.colorScheme.onSecondary
 }

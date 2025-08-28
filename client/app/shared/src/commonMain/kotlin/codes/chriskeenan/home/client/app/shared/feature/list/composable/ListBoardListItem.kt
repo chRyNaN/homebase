@@ -24,8 +24,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import codes.chriskeenan.home.client.app.shared.api.list.ListBoard
-import codes.chriskeenan.home.client.app.shared.api.list.ListStyle
+import codes.chriskeenan.home.client.app.shared.feature.list.data.network.model.NetworkListBoard
+import codes.chriskeenan.home.client.app.shared.feature.list.data.network.model.NetworkListStyle
 import coil3.compose.AsyncImage
 import home.client.app.shared.generated.resources.Res
 import home.client.app.shared.generated.resources.list_board_style_checklist
@@ -42,7 +42,7 @@ import org.jetbrains.compose.resources.stringResource
  */
 @Composable
 public fun ListBoardListItem(
-    board: ListBoard,
+    board: NetworkListBoard,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     compact: Boolean = false,
@@ -105,7 +105,7 @@ public fun ListBoardListItem(
 
 @Composable
 private fun StyleIndicator(
-    style: ListStyle,
+    style: NetworkListStyle,
     icon: String? = null,
     size: Dp = 20.dp,
 ) {
@@ -128,7 +128,7 @@ private fun StyleIndicator(
 
 
 @Composable
-private fun StyleChip(style: ListStyle) {
+private fun StyleChip(style: NetworkListStyle) {
     AssistChip(
         onClick = {},
         label = { Text(text = style.labelText()) },
@@ -160,24 +160,24 @@ private fun InfoBadge(text: String) {
 }
 
 @Composable
-private fun ListStyle.labelText(): String = when (this) {
-    ListStyle.SHOPPING -> stringResource(Res.string.list_board_style_shopping)
-    ListStyle.CHECKLIST -> stringResource(Res.string.list_board_style_checklist)
-    ListStyle.KANBAN -> stringResource(Res.string.list_board_style_kanban)
+private fun NetworkListStyle.labelText(): String = when (this) {
+    NetworkListStyle.SHOPPING -> stringResource(Res.string.list_board_style_shopping)
+    NetworkListStyle.CHECKLIST -> stringResource(Res.string.list_board_style_checklist)
+    NetworkListStyle.KANBAN -> stringResource(Res.string.list_board_style_kanban)
 }
 
 @Composable
 @ReadOnlyComposable
-private fun ListStyle.containerColor(): Color = when (this) {
-    ListStyle.SHOPPING -> MaterialTheme.colorScheme.tertiary
-    ListStyle.CHECKLIST -> MaterialTheme.colorScheme.primary
-    ListStyle.KANBAN -> MaterialTheme.colorScheme.secondary
+private fun NetworkListStyle.containerColor(): Color = when (this) {
+    NetworkListStyle.SHOPPING -> MaterialTheme.colorScheme.tertiary
+    NetworkListStyle.CHECKLIST -> MaterialTheme.colorScheme.primary
+    NetworkListStyle.KANBAN -> MaterialTheme.colorScheme.secondary
 }
 
 @Composable
 @ReadOnlyComposable
-private fun ListStyle.contentColor(): Color = when (this) {
-    ListStyle.SHOPPING -> MaterialTheme.colorScheme.onTertiary
-    ListStyle.CHECKLIST -> MaterialTheme.colorScheme.onPrimary
-    ListStyle.KANBAN -> MaterialTheme.colorScheme.onSecondary
+private fun NetworkListStyle.contentColor(): Color = when (this) {
+    NetworkListStyle.SHOPPING -> MaterialTheme.colorScheme.onTertiary
+    NetworkListStyle.CHECKLIST -> MaterialTheme.colorScheme.onPrimary
+    NetworkListStyle.KANBAN -> MaterialTheme.colorScheme.onSecondary
 }
