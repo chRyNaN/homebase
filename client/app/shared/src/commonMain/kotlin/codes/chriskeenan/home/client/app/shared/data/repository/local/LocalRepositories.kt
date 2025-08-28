@@ -1,11 +1,11 @@
 package codes.chriskeenan.home.client.app.shared.data.repository.local
 
-import codes.chriskeenan.home.client.app.shared.api.smarthome.Area
-import codes.chriskeenan.home.client.app.shared.api.smarthome.Device
-import codes.chriskeenan.home.client.app.shared.api.smarthome.Entity
+import codes.chriskeenan.home.client.app.shared.feature.smarthome.data.network.model.NetworkSmartHomeArea
+import codes.chriskeenan.home.client.app.shared.feature.smarthome.data.network.model.NetworkSmartHomeDevice
+import codes.chriskeenan.home.client.app.shared.feature.smarthome.data.network.model.NetworkSmartHomeEntity
 import codes.chriskeenan.home.client.app.shared.api.smarthome.Home
-import codes.chriskeenan.home.client.app.shared.api.smarthome.Level
-import codes.chriskeenan.home.client.app.shared.api.smarthome.Zone
+import codes.chriskeenan.home.client.app.shared.feature.smarthome.data.network.model.NetworkSmartHomeLevel
+import codes.chriskeenan.home.client.app.shared.feature.smarthome.data.network.model.NetworkSmartHomeZone
 import codes.chriskeenan.home.client.app.shared.api.units.HomeUnits
 import codes.chriskeenan.home.client.app.shared.data.local.db.HomeDatabase
 import codes.chriskeenan.home.client.app.shared.data.repository.*
@@ -50,23 +50,23 @@ public class LocalLevelRepository(
     private val db: HomeDatabase,
     private val dispatcher: CoroutineDispatcher = Dispatchers.Default
 ) : LevelRepository {
-    private val all = MutableStateFlow<List<Level>>(emptyList())
+    private val all = MutableStateFlow<List<NetworkSmartHomeLevel>>(emptyList())
 
-    override fun observeAll(): Flow<List<Level>> = all.asStateFlow()
+    override fun observeAll(): Flow<List<NetworkSmartHomeLevel>> = all.asStateFlow()
 
-    override fun observeById(id: String): Flow<Level?> = all.map { list -> list.firstOrNull { it.id == id } }
+    override fun observeById(id: String): Flow<NetworkSmartHomeLevel?> = all.map { list -> list.firstOrNull { it.id == id } }
 
-    override suspend fun list(): List<Level> {
+    override suspend fun list(): List<NetworkSmartHomeLevel> {
         // TODO: Implement with SQLDelight queries (getLevels)
         return all.value
     }
 
-    override suspend fun get(id: String): Level? {
+    override suspend fun get(id: String): NetworkSmartHomeLevel? {
         // TODO: Implement with SQLDelight queries (getLevel)
         return all.value.firstOrNull { it.id == id }
     }
 
-    override suspend fun upsert(item: Level) {
+    override suspend fun upsert(item: NetworkSmartHomeLevel) {
         // TODO: Implement with SQLDelight queries (upsertLevel)
         val current = all.value.toMutableList().apply { removeAll { it.id == item.id }; add(item) }
         all.value = current
@@ -82,25 +82,25 @@ public class LocalAreaRepository(
     private val db: HomeDatabase,
     private val dispatcher: CoroutineDispatcher = Dispatchers.Default
 ) : AreaRepository {
-    private val all = MutableStateFlow<List<Area>>(emptyList())
+    private val all = MutableStateFlow<List<NetworkSmartHomeArea>>(emptyList())
 
-    override fun observeAll(levelId: String?): Flow<List<Area>> = all.map { list ->
+    override fun observeAll(levelId: String?): Flow<List<NetworkSmartHomeArea>> = all.map { list ->
         if (levelId == null) list else list.filter { it.levelId == levelId }
     }
 
-    override fun observeById(id: String): Flow<Area?> = all.map { list -> list.firstOrNull { it.id == id } }
+    override fun observeById(id: String): Flow<NetworkSmartHomeArea?> = all.map { list -> list.firstOrNull { it.id == id } }
 
-    override suspend fun list(levelId: String?): List<Area> {
+    override suspend fun list(levelId: String?): List<NetworkSmartHomeArea> {
         // TODO: Implement with SQLDelight queries (getAreas)
         return if (levelId == null) all.value else all.value.filter { it.levelId == levelId }
     }
 
-    override suspend fun get(id: String): Area? {
+    override suspend fun get(id: String): NetworkSmartHomeArea? {
         // TODO: Implement with SQLDelight queries (getArea)
         return all.value.firstOrNull { it.id == id }
     }
 
-    override suspend fun upsert(item: Area) {
+    override suspend fun upsert(item: NetworkSmartHomeArea) {
         // TODO: Implement with SQLDelight queries (upsertArea)
         val current = all.value.toMutableList().apply { removeAll { it.id == item.id }; add(item) }
         all.value = current
@@ -116,25 +116,25 @@ public class LocalDeviceRepository(
     private val db: HomeDatabase,
     private val dispatcher: CoroutineDispatcher = Dispatchers.Default
 ) : DeviceRepository {
-    private val all = MutableStateFlow<List<Device>>(emptyList())
+    private val all = MutableStateFlow<List<NetworkSmartHomeDevice>>(emptyList())
 
-    override fun observeAll(areaId: String?): Flow<List<Device>> = all.map { list ->
+    override fun observeAll(areaId: String?): Flow<List<NetworkSmartHomeDevice>> = all.map { list ->
         if (areaId == null) list else list.filter { it.areaId == areaId }
     }
 
-    override fun observeById(id: String): Flow<Device?> = all.map { list -> list.firstOrNull { it.id == id } }
+    override fun observeById(id: String): Flow<NetworkSmartHomeDevice?> = all.map { list -> list.firstOrNull { it.id == id } }
 
-    override suspend fun list(areaId: String?): List<Device> {
+    override suspend fun list(areaId: String?): List<NetworkSmartHomeDevice> {
         // TODO: Implement with SQLDelight queries (getDevices)
         return if (areaId == null) all.value else all.value.filter { it.areaId == areaId }
     }
 
-    override suspend fun get(id: String): Device? {
+    override suspend fun get(id: String): NetworkSmartHomeDevice? {
         // TODO: Implement with SQLDelight queries (getDevice)
         return all.value.firstOrNull { it.id == id }
     }
 
-    override suspend fun upsert(item: Device) {
+    override suspend fun upsert(item: NetworkSmartHomeDevice) {
         // TODO: Implement with SQLDelight queries (upsertDevice)
         val current = all.value.toMutableList().apply { removeAll { it.id == item.id }; add(item) }
         all.value = current
@@ -145,25 +145,25 @@ public class LocalEntityRepository(
     private val db: HomeDatabase,
     private val dispatcher: CoroutineDispatcher = Dispatchers.Default
 ) : EntityRepository {
-    private val all = MutableStateFlow<List<Entity>>(emptyList())
+    private val all = MutableStateFlow<List<NetworkSmartHomeEntity>>(emptyList())
 
-    override fun observeAll(deviceId: String?, areaId: String?): Flow<List<Entity>> = all.map { list ->
+    override fun observeAll(deviceId: String?, areaId: String?): Flow<List<NetworkSmartHomeEntity>> = all.map { list ->
         list.filter { e -> (deviceId == null || e.deviceId == deviceId) && (areaId == null || e.areaId == areaId) }
     }
 
-    override fun observeById(id: String): Flow<Entity?> = all.map { list -> list.firstOrNull { it.id == id } }
+    override fun observeById(id: String): Flow<NetworkSmartHomeEntity?> = all.map { list -> list.firstOrNull { it.id == id } }
 
-    override suspend fun list(deviceId: String?, areaId: String?): List<Entity> {
+    override suspend fun list(deviceId: String?, areaId: String?): List<NetworkSmartHomeEntity> {
         // TODO: Implement with SQLDelight queries (getEntities)
         return all.value.filter { e -> (deviceId == null || e.deviceId == deviceId) && (areaId == null || e.areaId == areaId) }
     }
 
-    override suspend fun get(id: String): Entity? {
+    override suspend fun get(id: String): NetworkSmartHomeEntity? {
         // TODO: Implement with SQLDelight queries (getEntity)
         return all.value.firstOrNull { it.id == id }
     }
 
-    override suspend fun upsert(item: Entity) {
+    override suspend fun upsert(item: NetworkSmartHomeEntity) {
         // TODO: Implement with SQLDelight queries (upsertEntity)
         val current = all.value.toMutableList().apply { removeAll { it.id == item.id }; add(item) }
         all.value = current
@@ -174,23 +174,23 @@ public class LocalZoneRepository(
     private val db: HomeDatabase,
     private val dispatcher: CoroutineDispatcher = Dispatchers.Default
 ) : ZoneRepository {
-    private val all = MutableStateFlow<List<Zone>>(emptyList())
+    private val all = MutableStateFlow<List<NetworkSmartHomeZone>>(emptyList())
 
-    override fun observeAll(): Flow<List<Zone>> = all.asStateFlow()
+    override fun observeAll(): Flow<List<NetworkSmartHomeZone>> = all.asStateFlow()
 
-    override fun observeById(id: String): Flow<Zone?> = all.map { list -> list.firstOrNull { it.id == id } }
+    override fun observeById(id: String): Flow<NetworkSmartHomeZone?> = all.map { list -> list.firstOrNull { it.id == id } }
 
-    override suspend fun list(): List<Zone> {
+    override suspend fun list(): List<NetworkSmartHomeZone> {
         // TODO: Implement with SQLDelight queries (getZones)
         return all.value
     }
 
-    override suspend fun get(id: String): Zone? {
+    override suspend fun get(id: String): NetworkSmartHomeZone? {
         // TODO: Implement with SQLDelight queries (getZone)
         return all.value.firstOrNull { it.id == id }
     }
 
-    override suspend fun upsert(item: Zone) {
+    override suspend fun upsert(item: NetworkSmartHomeZone) {
         // TODO: Implement with SQLDelight queries (upsertZone)
         val current = all.value.toMutableList().apply { removeAll { it.id == item.id }; add(item) }
         all.value = current

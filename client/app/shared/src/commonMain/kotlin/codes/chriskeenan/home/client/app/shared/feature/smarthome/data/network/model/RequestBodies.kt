@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.client.app.shared.api.smarthome
+package codes.chriskeenan.home.client.app.shared.feature.smarthome.data.network.model
 
 import codes.chriskeenan.home.client.app.shared.api.location.Address
 import codes.chriskeenan.home.client.app.shared.api.units.HomeUnits
@@ -76,17 +76,4 @@ public data class UpdateZoneRequest(
     @SerialName("icon") val icon: String? = null,
     @SerialName("color") val color: String? = null,
     @SerialName("metadata") val metadata: Map<String, String>? = null
-)
-
-@Serializable
-public data class UpdateHomeRequest(
-    @SerialName("domain") val domain: String? = null,
-    @SerialName("name") val name: String? = null,
-    @SerialName("description") val description: String? = null,
-    @SerialName("address") val address: Address? = null,
-    @SerialName("timezone") val timezone: String? = null,
-    @SerialName("locale") val locale: String? = null,
-    @SerialName("latitude") val latitude: Double? = null,
-    @SerialName("longitude") val longitude: Double? = null,
-    @SerialName("units") val units: HomeUnits? = null
 )
