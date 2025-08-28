@@ -1,6 +1,8 @@
 package codes.chriskeenan.home.client.app.shared.feature.auth.data.network.service
 
 import codes.chriskeenan.home.client.app.shared.core.data.network.annotation.AuthRequired
+import codes.chriskeenan.home.client.app.shared.feature.auth.data.network.model.NetworkAuthPasskeyRegistrationOptionsRequestBody
+import codes.chriskeenan.home.client.app.shared.feature.auth.data.network.model.NetworkAuthPasskeyRegistrationsOptionsResponseBody
 import codes.chriskeenan.home.client.app.shared.feature.auth.data.network.model.NetworkAuthResult
 import codes.chriskeenan.home.client.app.shared.feature.auth.data.network.model.NetworkAuthSession
 import codes.chriskeenan.home.client.app.shared.feature.auth.data.network.model.NetworkMagicLinkRequestResult
@@ -18,6 +20,20 @@ import de.jensklingenberg.ktorfit.http.POST
  * Authentication API supporting registration, magic link (OTP) and passkey flows.
  */
 public interface AuthNetworkService {
+
+    @POST("auth/passkey/registration/options")
+    public suspend fun beginPasskeyRegistration(
+        @Body body: NetworkAuthPasskeyRegistrationOptionsRequestBody
+    ): NetworkAuthPasskeyRegistrationsOptionsResponseBody
+
+    @POST("auth/passkey/registration/verify")
+    public suspend fun finishPasskeyRegistration()
+
+    @POST("auth/passkey/authentication/options")
+    public suspend fun beginPasskeyAuthentication()
+
+    @POST("auth/passkey/authentication/verify")
+    public suspend fun finishPasskeyAuthentication()
 
     // Registration
     @POST("auth/register")
