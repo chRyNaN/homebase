@@ -39,6 +39,8 @@ kotlin {
 
         val commonMain by getting {
             dependencies {
+                api(project(":shared"))
+
                 api(libs.kotlinx.coroutines.core)
                 api(libs.kotlinx.serialization.json)
                 implementation(libs.kotlinx.datetime)

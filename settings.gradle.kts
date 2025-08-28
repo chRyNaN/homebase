@@ -35,6 +35,8 @@ includeBuild("build-logic")
 include(":build-plugins:ksp")
 include(":build-plugins:kotlin")
 
+include(":shared")
+
 include(":client:app:shared")
 include(":client:app:android")
 
