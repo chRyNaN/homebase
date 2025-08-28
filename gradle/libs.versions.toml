@@ -211,6 +211,8 @@ google-barcode-scanner = "17.3.0"
 
 window-size = "0.5.0"
 
+jellyfin = "1.7.0-beta.5"
+
 [libraries]
 
 # Kotlin
@@ -352,3 +354,5 @@ paging-compose = { module = "app.cash.paging:paging-compose-common", version.ref
 paging-runtime-uikit = { module = "app.cash.paging:paging-runtime-uikit", version.ref = "paging" }
 androidx-paging-runtime = { module = "androidx.paging:paging-runtime", version.ref = "androidx-paging" }
 androidx-paging-compose = { module = "androidx.paging:paging-compose", version.ref = "androidx-paging" }
+
+jellyfin = { module = "org.jellyfin.sdk:jellyfin-core", version.ref = "jellyfin" }

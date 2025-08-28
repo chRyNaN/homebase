@@ -58,6 +58,9 @@ dependencies {
     // Dependency Injection - kotlin-inject
     implementation(libs.di.kotlin.inject)
     ksp(libs.di.kotlin.inject.ksp)
+
+    // Media - Jellyfin
+    implementation(libs.jellyfin)
 }
 
 tasks.withType<Jar> {
