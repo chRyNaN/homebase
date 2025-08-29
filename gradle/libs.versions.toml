@@ -58,6 +58,8 @@ di-kotlin-inject = { id = "me.tatarka.inject:kotlin-inject-compiler-ksp", versio
 
 sqldelight = { id = "app.cash.sqldelight", version.ref = "sqldelight" }
 
+ktor = { id = "io.ktor.plugin", version.ref = "ktor" }
+
 ktorfit = { id = "de.jensklingenberg.ktorfit", version.ref = "ktorfit" }
 
 # Keep refreshVersions
@@ -75,6 +77,7 @@ kotlinx-coroutines = "1.10.2"
 kotlinx-serialization = "1.9.0"
 
 ktor = "3.2.3"
+##⬆ = "3.3.0-eap-115"
 
 css-dsl = "2025.8.20"
 
@@ -225,6 +228,8 @@ jellyfin = "1.7.0-beta.5"
 
 app-auth = "0.11.1"
 
+logback = "1.5.18"
+
 [libraries]
 
 # Kotlin
@@ -373,3 +378,5 @@ androidx-paging-compose = { module = "androidx.paging:paging-compose", version.r
 jellyfin = { module = "org.jellyfin.sdk:jellyfin-core", version.ref = "jellyfin" }
 
 appauth-android = { module = "net.openid:appauth", version.ref = "app-auth" }
+
+logback = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }

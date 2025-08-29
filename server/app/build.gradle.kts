@@ -3,6 +3,7 @@ plugins {
     kotlin("jvm")
     kotlin("plugin.serialization")
     alias(libs.plugins.ksp)
+    alias(libs.plugins.ktor)
 }
 
 kotlin {
@@ -57,12 +58,22 @@ dependencies {
     implementation(libs.ktor.client.content.negotiation)
     implementation(libs.ktor.serialization.kotlinx.json)
 
+    implementation(libs.logback)
+
     // Dependency Injection - kotlin-inject
     implementation(libs.di.kotlin.inject)
     ksp(libs.di.kotlin.inject.ksp)
 
     // Media - Jellyfin
     implementation(libs.jellyfin)
+}
+
+application {
+    // Replace with your actual entry point if different
+    mainClass.set("codes.chriskeenan.home.app.server.ApplicationKt")
+
+    // Enable Ktor development mode for hot-friendly behavior and better diagnostics
+    applicationDefaultJvmArgs = listOf("-Dio.ktor.development=true")
 }
 
 tasks.withType<Jar> {
