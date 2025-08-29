@@ -9,7 +9,8 @@ import kotlinx.datetime.Clock
 import kotlinx.serialization.json.Json
 
 @ApplicationScoped
-public interface ApplicationDependencies : Dependencies {
+public interface ApplicationDependencies : Dependencies,
+    AutoCloseable {
 
     public val json: Json
     public val httpClient: HttpClient
@@ -17,6 +18,8 @@ public interface ApplicationDependencies : Dependencies {
     public val allRoutes: AllRoutes
     public val logger: Logger
     public val applicationCoroutineScope: CoroutineScope
+
+    public override fun close() {}
 
     public fun interface Factory {
         public fun create(application: Application): ApplicationDependencies

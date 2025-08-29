@@ -1,8 +1,6 @@
 package codes.chriskeenan.home.app.server.di
 
-public interface Dependencies : AutoCloseable {
-
-    public override fun close() {}
+public interface Dependencies  {
 
     public companion object
 }

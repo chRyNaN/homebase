@@ -3,7 +3,9 @@ package codes.chriskeenan.home.app.server
 import codes.chriskeenan.home.app.server.di.ApplicationComponent
 import codes.chriskeenan.home.app.server.di.ApplicationDependencies
 import codes.chriskeenan.home.app.server.di.create
+import codes.chriskeenan.home.app.server.feature.DefaultFeatureRegistryProvider
 import codes.chriskeenan.home.app.server.plugin.ApplicationDependencyInjection
+import codes.chriskeenan.home.app.server.plugin.Features
 import codes.chriskeenan.home.app.server.plugin.applicationDependencies
 import codes.chriskeenan.home.app.server.plugin.dataCreepProtectionRoutes
 import codes.chriskeenan.home.app.server.plugin.installRateLimiting
@@ -45,6 +47,10 @@ public fun Application.applicationModule(
                 coroutineScope = coroutineScope
             )
         }
+    }
+
+    install(Features) {
+        registryProvider = DefaultFeatureRegistryProvider
     }
 
     // Sets up content negotiation with JSON support.
