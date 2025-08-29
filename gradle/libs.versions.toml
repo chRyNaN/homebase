@@ -76,6 +76,8 @@ kotlinx-serialization = "1.9.0"
 
 ktor = "3.2.3"
 
+kotlinx-css = "1.0.0-pre.129-kotlin-1.9.22"
+
 sqldelight = "2.1.0"
 
 # Android
@@ -123,16 +125,19 @@ android-gradle-plugin = "8.9.1"
 ##                 ⬆ = "8.12.0-rc01"
 ##                 ⬆ = "8.12.0"
 ##                 ⬆ = "8.12.1"
+##                 ⬆ = "8.12.2"
 ##                 ⬆ = "8.13.0-alpha01"
 ##                 ⬆ = "8.13.0-alpha02"
 ##                 ⬆ = "8.13.0-alpha03"
 ##                 ⬆ = "8.13.0-alpha04"
 ##                 ⬆ = "8.13.0-rc01"
+##                 ⬆ = "8.13.0-rc02"
 ##                 ⬆ = "9.0.0-alpha01"
 ##                 ⬆ = "9.0.0-alpha02"
 
 # Compose
 compose = "1.9.0-beta03"
+##   ⬆ = "1.9.0-rc01"
 compose-compiler = "2.2.0"
 
 # AndroidX
@@ -147,10 +152,12 @@ activity = "1.10.1"
 ##    ⬆ = "1.12.0-alpha04"
 ##    ⬆ = "1.12.0-alpha05"
 ##    ⬆ = "1.12.0-alpha06"
+##    ⬆ = "1.12.0-alpha07"
 androidx-lifecycle = "2.9.2"
 androidx-lifecycle-viewmodel-compose = "2.9.2"
 
 androidx-navigation = "2.9.0-beta05"
+##               ⬆ = "2.9.0-rc01"
 
 androidx-browser = "1.9.0"
 ##            ⬆ = "1.10.0-alpha01"
@@ -169,6 +176,9 @@ androidx-camera = "1.4.2"
 androidx-core-splashscreen = "1.1.0-rc01"
 
 androidx-paging = "3.3.6"
+##           ⬆ = "3.4.0-alpha01"
+##           ⬆ = "3.4.0-alpha02"
+##           ⬆ = "3.4.0-alpha03"
 
 paging = "3.3.0-alpha02-0.5.1"
 
@@ -291,6 +301,9 @@ ktor-serialization-kotlinx-json = { module = "io.ktor:ktor-serialization-kotlinx
 
 # Server HTML/templating
 ktor-server-html-builder = { module = "io.ktor:ktor-server-html-builder", version.ref = "ktor" }
+
+# Server CSS
+css-dsl = { module = "org.jetbrains.kotlin-wrappers:kotlin-css", version.ref = "css-dsl" }
 
 # Server docs/openapi
 ktor-server-openapi = { module = "io.ktor:ktor-server-openapi", version.ref = "ktor" }
