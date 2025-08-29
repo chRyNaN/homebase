@@ -1,7 +1,10 @@
 package codes.chriskeenan.home.app.server
 
+import codes.chriskeenan.home.app.server.di.ApplicationComponent
 import codes.chriskeenan.home.app.server.di.ApplicationDependencies
-import codes.chriskeenan.home.app.server.di.installDependencies
+import codes.chriskeenan.home.app.server.di.create
+import codes.chriskeenan.home.app.server.plugin.ApplicationDependencyInjection
+import codes.chriskeenan.home.app.server.plugin.applicationDependencies
 import codes.chriskeenan.home.app.server.plugin.dataCreepProtectionRoutes
 import codes.chriskeenan.home.app.server.plugin.installRateLimiting
 import codes.chriskeenan.home.app.server.route.install
@@ -33,13 +36,21 @@ import kotlinx.coroutines.SupervisorJob
 public fun main(args: Array<String>): Unit = EngineMain.main(args)
 
 public fun Application.applicationModule(
-    coroutineScope: CoroutineScope = CoroutineScope(this.coroutineContext + SupervisorJob()),
-    dependencies: ApplicationDependencies = installDependencies(coroutineScope = coroutineScope)
+    coroutineScope: CoroutineScope = CoroutineScope(this.coroutineContext + SupervisorJob())
 ) {
+    install(ApplicationDependencyInjection) {
+        factory = ApplicationDependencies.Factory { application ->
+            ApplicationComponent.create(
+                application = application,
+                coroutineScope = coroutineScope
+            )
+        }
+    }
+
     // Sets up content negotiation with JSON support.
     // https://ktor.io/docs/serialization.html
     install(ContentNegotiation) {
-        json(dependencies.json)
+        json(this@applicationModule.applicationDependencies.json)
     }
 
     // Installs request validation which enforces the type structure of incoming requests.
@@ -104,7 +115,7 @@ public fun Application.applicationModule(
     }
 
     routing {
-        install(dependencies.allRoutes)
+        install(this@applicationModule.applicationDependencies.allRoutes)
 
         dataCreepProtectionRoutes()
     }

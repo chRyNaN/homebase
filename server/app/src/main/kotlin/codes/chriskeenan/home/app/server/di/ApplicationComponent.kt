@@ -14,7 +14,7 @@ import me.tatarka.inject.annotations.Component
 import me.tatarka.inject.annotations.Provides
 
 @Component
-@Singleton
+@ApplicationScoped
 internal abstract class ApplicationComponent internal constructor(
     private val application: Application,
     @get:Provides internal val coroutineScope: CoroutineScope
@@ -27,22 +27,22 @@ internal abstract class ApplicationComponent internal constructor(
     abstract override val logger: Logger
 
     @Provides
-    @Singleton
+    @ApplicationScoped
     internal fun provideLogger(): Logger = KtorLogger(logger = application.environment.log)
 
     @Provides
-    @Singleton
+    @ApplicationScoped
     internal fun provideClock(): Clock = Clock.System
 
     @Provides
-    @Singleton
+    @ApplicationScoped
     internal fun provideJson(): Json = Json {
         ignoreUnknownKeys = true
         //encodeDefaults = true
     }
 
     @Provides
-    @Singleton
+    @ApplicationScoped
     internal fun provideHttpClient(json: Json): HttpClient =
         HttpClient {
             install(io.ktor.client.plugins.contentnegotiation.ContentNegotiation) {
@@ -51,17 +51,17 @@ internal abstract class ApplicationComponent internal constructor(
         }
 
     @Provides
-    @Singleton
+    @ApplicationScoped
     internal fun provideApplication(): Application = application
 
     @Provides
-    @Singleton
+    @ApplicationScoped
     internal fun provideApplicationEnvironment(): ApplicationEnvironment = application.environment
 
     companion object
 }
 
-internal fun ApplicationDependencies.Companion.create(
+internal fun ApplicationComponent.Companion.create(
     application: Application,
     coroutineScope: CoroutineScope
 ): ApplicationComponent =

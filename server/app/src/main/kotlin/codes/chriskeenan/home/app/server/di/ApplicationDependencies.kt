@@ -3,12 +3,13 @@ package codes.chriskeenan.home.app.server.di
 import codes.chriskeenan.home.app.server.route.AllRoutes
 import codes.chriskeenan.home.app.server.util.Logger
 import io.ktor.client.*
-import io.ktor.server.sessions.*
+import io.ktor.server.application.Application
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.datetime.Clock
 import kotlinx.serialization.json.Json
 
-public interface ApplicationDependencies {
+@ApplicationScoped
+public interface ApplicationDependencies : Dependencies {
 
     public val json: Json
     public val httpClient: HttpClient
@@ -16,6 +17,10 @@ public interface ApplicationDependencies {
     public val allRoutes: AllRoutes
     public val logger: Logger
     public val applicationCoroutineScope: CoroutineScope
+
+    public fun interface Factory {
+        public fun create(application: Application): ApplicationDependencies
+    }
 
     public companion object
 }
