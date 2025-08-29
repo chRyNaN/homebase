@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.app.server.core.ui
+package codes.chriskeenan.home.app.server.core.ui.component
 
 import codes.chriskeenan.home.app.server.core.domain.FooterData
 import codes.chriskeenan.home.app.server.util.canonicalUrl

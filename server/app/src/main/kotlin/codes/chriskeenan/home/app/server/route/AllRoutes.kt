@@ -1,5 +1,6 @@
 package codes.chriskeenan.home.app.server.route
 
+import codes.chriskeenan.home.app.server.core.ui.route.indexPage
 import io.ktor.server.routing.Routing
 import me.tatarka.inject.annotations.Inject
 
@@ -10,6 +11,6 @@ public class AllRoutes @Inject internal constructor(
 
     override fun Routing.invoke() {
         install(assetRoutes)
-        install(usersRoutes)
+        indexPage()
     }
 }

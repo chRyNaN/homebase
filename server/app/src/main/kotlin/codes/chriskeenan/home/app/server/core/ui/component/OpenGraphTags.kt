@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.app.server.core.ui
+package codes.chriskeenan.home.app.server.core.ui.component
 
 import kotlinx.html.HEAD
 
