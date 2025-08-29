@@ -1,0 +1,170 @@
+:root {
+  --app-primary: #6D8CFF;
+  --app-primary-alt: #9B59FF;
+  --app-accent: #A5B4FC;
+
+  --app-bg: #FFFFFF;
+  --app-text: #0B1220;
+  --app-muted: #5B6475;
+  --app-surface: #F7F9FF;
+  --app-border: rgba(11, 18, 32, 0.133);
+
+  --app-danger: #B00020;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --app-bg: #0B1220;
+    --app-text: #FFFFFF;
+    --app-muted: #A3ADC2;
+    --app-surface: #111827;
+    --app-border: rgba(255, 255, 255, 0.08);
+
+    --app-danger: #FF6B6B;
+  }
+}
+
+/* Base document alignment to theme */
+html, body {
+  background-color: var(--app-bg);
+  color: var(--app-text);
+}
+
+/* Links: bias toward the purple endpoint of the brand gradient */
+a, a:visited {
+  color: var(--app-primary-alt);
+}
+a:hover {
+  color: #8b3dff; /* hover tint */
+}
+
+/* Page section that hosts the sign-in card */
+.section.signin-container {
+  min-height: 100vh;
+  /* subtle page backdrop (same as before) */
+  background-color: color-mix(in srgb, #0b0b0b 3%, transparent);
+  display: flex;
+  align-items: center;
+}
+
+/* Optional top-right toggle link (e.g., change flow) */
+.signin-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+}
+
+/* Card: keep Bulma card, but align with brand surface and radius */
+.card {
+  background-color: var(--app-surface);
+  color: var(--app-text);
+  border: 1px solid var(--app-border);
+  border-radius: 24px; /* brand rounded */
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+/* Narrower card for sign-in */
+.signin-card {
+  width: min(100%, 560px);
+  margin-inline: auto;
+}
+
+/* Headers inside the card */
+.signin-head {
+  text-align: center;
+}
+.signin-title {
+  /* Bulma already handles .title spacing; we only adjust weight/scale subtly if desired */
+  font-weight: 600;
+}
+.signin-subtitle {
+  margin-left: 6px;
+  color: var(--app-muted);
+  font-weight: 400;
+}
+
+/* Inputs: keep Bulma behavior, adjust radius and borders to match brand */
+.input {
+  border-radius: 10px;
+  background-color: var(--app-bg);
+  border-color: var(--app-border);
+  color: var(--app-text);
+  box-shadow: none;
+}
+
+.input::placeholder {
+  color: color-mix(in srgb, var(--app-text) 50%, transparent);
+}
+
+.input:focus {
+  border-color: var(--app-primary);
+  box-shadow: 0 0 0 0.125em color-mix(in srgb, var(--app-primary) 25%, transparent);
+}
+
+/* Danger state aligns to palette */
+.input.is-danger,
+.textarea.is-danger {
+  border-color: var(--app-danger);
+}
+.help {
+  color: var(--app-muted);
+}
+.help.is-danger {
+  color: var(--app-danger);
+}
+
+/* Icon color inside inputs */
+.icon.is-left, .icon.is-right {
+  color: color-mix(in srgb, var(--app-text) 65%, transparent);
+}
+
+/* Buttons: use Bulma, but apply brand radius + primary gradient */
+.button {
+  font-weight: 600;
+  border-radius: 12px;
+}
+
+/* Full-width convenience (Bulma has .is-fullwidth, kept here) */
+.button.is-fullwidth {
+  width: 100%;
+}
+
+/* Brand primary: gradient override */
+.button.is-primary {
+  background-image: linear-gradient(135deg, #6D28D9, #2563EB); /* deep purple → vivid blue */
+  background-color: var(--app-primary); /* fallback */
+  border-color: transparent;
+  color: #fff;
+}
+.button.is-primary:hover {
+  filter: brightness(1.03);
+}
+.button.is-primary:active {
+  filter: brightness(0.97);
+}
+
+/* Loading spinner color remains Bulma default; contrast is good on gradient */
+
+/* Secondary action: subtle/neutral look (override is-light for your brand) */
+.button.is-light {
+  background-color: transparent;
+  color: var(--app-text);
+  border: 1px solid var(--app-border);
+}
+.button.is-light:hover {
+  background-color: color-mix(in srgb, var(--app-surface) 60%, transparent);
+}
+
+/* Disabled state: consistent opacity cue */
+.button[disabled],
+.button.is-static {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Utility spacers (optional; keep if you still use them elsewhere) */
+.h-20 { height: 20px; }
+.h-12 { height: 12px; }
+.h-4  { height: 4px; }
