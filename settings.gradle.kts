@@ -40,4 +40,4 @@ include(":shared")
 include(":client:app:shared")
 include(":client:app:android")
 
-include(":server:app")
+include(":server:backend")
