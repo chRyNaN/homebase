@@ -90,3 +90,48 @@ java {
         languageVersion.set(JavaLanguageVersion.of(17))
     }
 }
+
+// --- Copy server:frontend WASM app into backend resources ---
+// Configure which frontend build to use: -Pfrontend.build=dev | production (default: production)
+val frontendProjectPath = ":server:frontend"
+val frontendBuildType = providers.gradleProperty("frontend.build").orElse("production")
+
+// Compose WASM distribution folders:
+// - production: build/dist/wasmJs/productionExecutable
+// - dev:        build/dist/wasmJs/developmentExecutable
+val frontendDistRel = when (frontendBuildType.get()) {
+    "dev" -> "dist/wasmJs/developmentExecutable"
+    else -> "dist/wasmJs/productionExecutable"
+}
+
+val frontendBuildTaskName = when (frontendBuildType.get()) {
+    "dev" -> "wasmJsBrowserDevelopmentWebpack"
+    else -> "wasmJsBrowserDistribution"
+}
+
+val backendAppAssetsDir = layout.projectDirectory.dir("src/main/resources/assets/app")
+
+tasks.register<Copy>("copyFrontendWasmToResources") {
+    val frontend = project(frontendProjectPath)
+    dependsOn(frontend.tasks.named(frontendBuildTaskName))
+
+    from(frontend.layout.buildDirectory.dir(frontendDistRel))
+    into(backendAppAssetsDir)
+
+    // Optional: scrub previous files to avoid stale assets
+    doFirst {
+        delete(backendAppAssetsDir)
+    }
+}
+
+tasks.named<ProcessResources>("processResources") {
+    dependsOn("copyFrontendWasmToResources")
+}
+
+tasks.register<Delete>("cleanFrontendAppResources") {
+    delete(backendAppAssetsDir)
+}
+
+tasks.named("clean") {
+    dependsOn("cleanFrontendAppResources")
+}
