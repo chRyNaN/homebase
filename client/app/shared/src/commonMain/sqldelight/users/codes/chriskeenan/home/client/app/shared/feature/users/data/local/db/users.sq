@@ -19,6 +19,7 @@ CREATE TABLE user (
 
   -- Membership
   membership_type TEXT,             -- HomeMembershipType
+  membership_residency TEXT,
   membership_starts_at INTEGER,     -- epoch millis
   membership_ends_at INTEGER,       -- epoch millis
   membership_access_state TEXT,     -- HomeAccessState
@@ -126,6 +127,7 @@ INSERT OR REPLACE INTO user(
   banner_url,
   gravatar_hash,
   membership_type,
+  membership_residency,
   membership_starts_at,
   membership_ends_at,
   membership_access_state,
@@ -137,7 +139,7 @@ INSERT OR REPLACE INTO user(
   updated_at,
   last_seen_at,
   traits_json
-) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+) VALUES(?, ?, ?, ?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
 
 -- Roles
 getUserRoles:

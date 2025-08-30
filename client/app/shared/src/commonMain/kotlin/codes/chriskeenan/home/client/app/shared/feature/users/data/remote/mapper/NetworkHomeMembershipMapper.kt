@@ -3,12 +3,15 @@ package codes.chriskeenan.home.client.app.shared.feature.users.data.remote.mappe
 import codes.chriskeenan.home.client.app.shared.feature.users.data.model.HomeAccessState
 import codes.chriskeenan.home.client.app.shared.feature.users.data.model.HomeMembership
 import codes.chriskeenan.home.client.app.shared.feature.users.data.model.HomeMembershipType
+import codes.chriskeenan.home.client.app.shared.feature.users.data.model.ResidencyStatus
 import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkHomeAccessState
 import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkHomeMembership
 import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkHomeMembershipType
+import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkResidencyStatus
 
 public fun NetworkHomeMembership.toHomeMembership(): HomeMembership = HomeMembership(
     type = this.type.toHomeMembershipType(),
+    residency = this.residency.toResidencyStatus(),
     startsAt = this.startsAt,
     endsAt = this.endsAt,
     accessState = this.accessState.toAccessState(),
@@ -31,4 +34,11 @@ public fun NetworkHomeAccessState.toAccessState(): HomeAccessState =
         NetworkHomeAccessState.PENDING_INVITATION -> HomeAccessState.PENDING_INVITATION
         NetworkHomeAccessState.PENDING_APPROVAL -> HomeAccessState.PENDING_APPROVAL
         NetworkHomeAccessState.EXPIRED -> HomeAccessState.EXPIRED
+    }
+
+public fun NetworkResidencyStatus.toResidencyStatus(): ResidencyStatus =
+    when (this) {
+        NetworkResidencyStatus.RESIDENT -> ResidencyStatus.RESIDENT
+        NetworkResidencyStatus.NON_RESIDENT -> ResidencyStatus.NON_RESIDENT
+        NetworkResidencyStatus.UNKNOWN -> ResidencyStatus.UNKNOWN
     }

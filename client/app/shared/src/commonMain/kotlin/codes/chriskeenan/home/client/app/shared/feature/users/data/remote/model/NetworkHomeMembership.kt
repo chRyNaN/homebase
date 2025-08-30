@@ -7,6 +7,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 public data class NetworkHomeMembership public constructor(
     @SerialName(value = "type") public val type: NetworkHomeMembershipType = NetworkHomeMembershipType.MEMBER,
+    @SerialName(value = "residency") public val residency: NetworkResidencyStatus = NetworkResidencyStatus.UNKNOWN,
     // For temporary or requester types
     @SerialName(value = "starts_at") public val startsAt: Instant? = null,
     @SerialName(value = "ends_at") public val endsAt: Instant? = null,

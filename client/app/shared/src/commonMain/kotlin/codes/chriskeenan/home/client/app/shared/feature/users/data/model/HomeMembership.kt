@@ -4,6 +4,7 @@ import kotlinx.datetime.Instant
 
 public data class HomeMembership public constructor(
     public val type: HomeMembershipType = HomeMembershipType.MEMBER,
+    public val residency: ResidencyStatus = ResidencyStatus.UNKNOWN,
     // For temporary or requester types
     public val startsAt: Instant? = null,
     public val endsAt: Instant? = null,
