@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkUserAccessRequestStatus
+import codes.chriskeenan.home.client.app.shared.feature.users.data.network.model.NetworkUserAccessRequestStatus
 import codes.chriskeenan.home.client.core.ui.theme.HomeTheme
 import codes.chriskeenan.home.client.core.ui.model.TextFieldStateModel
 
