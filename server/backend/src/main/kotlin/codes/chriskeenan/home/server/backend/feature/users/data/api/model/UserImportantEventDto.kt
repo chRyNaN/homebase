@@ -1,0 +1,29 @@
+package codes.chriskeenan.home.server.backend.feature.users.data.api.model
+
+import kotlinx.datetime.LocalDate
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Serializable
+public data class UserImportantEventDto public constructor(
+    @SerialName(value = "event_id") public val eventId: String,
+    @SerialName(value = "label") public val label: String,
+    @SerialName(value = "date") public val date: LocalDate,
+    @SerialName(value = "note") public val note: String? = null,
+    @SerialName(value = "visibility_level") public val visibilityLevel: UserImportantEventVisibilityLevelDto = UserImportantEventVisibilityLevelDto.HOME,
+)
+
+@Serializable
+public enum class UserImportantEventVisibilityLevelDto {
+    @SerialName("public")
+    PUBLIC,
+
+    @SerialName("home")
+    HOME,
+
+    @SerialName("admins")
+    ADMINS,
+
+    @SerialName("private")
+    PRIVATE
+}
