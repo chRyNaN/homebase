@@ -62,21 +62,6 @@ public interface AdGuardHomeNetworkService {
     public suspend fun removeClient(@Body body: RemoveClientRequestBody)
 
     /**
-     * Removes a client from AdGuardHome by its identifier (e.g., tunnel IP).
-     * Convenience wrapper around the body-based endpoint.
-     *
-     * @param [clientId] The client identifier to remove (e.g., "10.0.0.2").
-     *
-     * @return 'true' if successful, 'false' otherwise.
-     */
-    public suspend fun removeClient(clientId: String): Boolean = try {
-        removeClient(RemoveClientRequestBody(clientId))
-        true
-    } catch (e: Throwable) {
-        false
-    }
-
-    /**
      * Fetches statistics from AdGuardHome.
      * Maps to GET /control/stats
      */
@@ -103,14 +88,4 @@ public interface AdGuardHomeNetworkService {
      */
     @POST("control/protection/disable")
     public suspend fun disableProtection()
-
-    /**
-     * Removes multiple clients by their identifiers.
-     *
-     * @param [clientIds] List of client identifiers to remove.
-     *
-     * @return Map of client ID to removal success (true/false).
-     */
-    public suspend fun removeClients(clientIds: List<String>): Map<String, Boolean> =
-        clientIds.associateWith { removeClient(it) }
 }

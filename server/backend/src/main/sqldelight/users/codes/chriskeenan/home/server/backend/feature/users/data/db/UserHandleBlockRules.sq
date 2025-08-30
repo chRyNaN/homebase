@@ -1,0 +1,13 @@
+CREATE TABLE user_handle_block_rules (
+  id UUID PRIMARY KEY,
+  phrase TEXT NOT NULL,
+  match_type TEXT NOT NULL DEFAULT 'EXACT' CHECK (match_type IN ('EXACT', 'CONTAINS')),
+  case_sensitive BOOLEAN NOT NULL DEFAULT FALSE,
+  whole_word BOOLEAN NOT NULL DEFAULT TRUE,
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_by UUID NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  expires_at TIMESTAMPTZ,
+  note TEXT
+);

@@ -81,7 +81,6 @@ dependencies {
     implementation(libs.hoplite.json)
     implementation(libs.hoplite.hocon)
     implementation(libs.hoplite.toml)
-    implementation(libs.hoplite.xml)
     implementation(libs.hoplite.datetime)
 
     // Media - Jellyfin
@@ -89,6 +88,12 @@ dependencies {
 
     // Passkeys - yubico-webauthn-server
     implementation(libs.webauthn.server)
+
+    // Database - SQLDelight
+    implementation(libs.sqldelight.runtime)
+    implementation(libs.sqldelight.driver.jdbc)
+    implementation(libs.sqldelight.coroutines.extensions)
+    implementation(libs.kodetools.storagex.sqldelight.core)
 
 
     // TESTING
@@ -119,6 +124,16 @@ tasks.withType<Jar> {
 java {
     toolchain {
         languageVersion.set(JavaLanguageVersion.of(17))
+    }
+}
+
+sqldelight {
+    databases {
+        create("UsersDatabase") {
+            srcDirs("src/main/sqldelight/users")
+            packageName.set("codes.chriskeenan.home.server.backend.feature.users.data.db")
+            dialect(libs.sqldelight.postgresql.dialect)
+        }
     }
 }
 
