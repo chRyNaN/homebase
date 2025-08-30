@@ -82,7 +82,6 @@ dependencies {
     implementation(libs.hoplite.hocon)
     implementation(libs.hoplite.toml)
     implementation(libs.hoplite.xml)
-    implementation(libs.hoplite.properties)
     implementation(libs.hoplite.datetime)
 
     // Media - Jellyfin
