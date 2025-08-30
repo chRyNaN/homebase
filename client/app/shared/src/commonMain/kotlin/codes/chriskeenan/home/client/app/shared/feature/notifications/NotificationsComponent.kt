@@ -8,7 +8,6 @@ import codes.chriskeenan.home.client.app.shared.di.FeatureComponent
 import codes.chriskeenan.home.client.app.shared.di.LocalApplicationComponent
 import codes.chriskeenan.home.client.app.shared.di.LocalPresentationComponent
 import codes.chriskeenan.home.client.app.shared.di.PresentationComponent
-import codes.chriskeenan.home.client.app.shared.feature.auth.AuthViewModel
 import me.tatarka.inject.annotations.Component
 import me.tatarka.inject.annotations.Provides
 

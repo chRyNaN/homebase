@@ -345,6 +345,7 @@ di-kotlin-inject-ksp = { module = "me.tatarka.inject:kotlin-inject-compiler-ksp"
 turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
 
 # Kode Tools
+kodetools-statex-container = { module = "com.kodetools.statex:statex-container", version.ref = "kodetools-statex" }
 kodetools-statex-viewmodel = { module = "com.kodetools.statex:statex-viewmodel", version.ref = "kodetools-statex" }
 kodetools-storagex-keyvalue = { module = "com.mooncloak.kodetools.storagex:storagex-keyvalue", version.ref = "kodetools-storagex" }
 kodetools-storagex-keyvalue-cache = { module = "com.mooncloak.kodetools.storagex:storagex-keyvalue-cache", version.ref = "kodetools-storagex" }

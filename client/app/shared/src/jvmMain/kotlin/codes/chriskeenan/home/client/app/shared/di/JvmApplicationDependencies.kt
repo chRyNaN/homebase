@@ -13,7 +13,7 @@ import kotlinx.serialization.modules.SerializersModule
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 
-public actual interface ApplicationDependencies {
+public actual interface ApplicationDependencies : Dependencies {
 
     public actual val serializersModule: SerializersModule
     public actual val json: Json

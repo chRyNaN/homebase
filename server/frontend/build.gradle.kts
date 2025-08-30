@@ -42,9 +42,12 @@ kotlin {
                 api(compose.foundation)
                 api(compose.ui)
                 api(compose.material3)
+                api(compose.materialIconsExtended)
+                api(compose.components.resources)
 
                 // State Management - statex
-                api(libs.kodetools.statex.viewmodel)
+                implementation(libs.androidx.lifecycle.viewmodel.compose)
+                api(libs.kodetools.statex.container)
 
                 implementation(libs.androidx.navigation)
 

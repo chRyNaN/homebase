@@ -13,7 +13,7 @@ import kotlinx.serialization.modules.SerializersModule
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 
-public expect interface ApplicationDependencies {
+public expect interface ApplicationDependencies : Dependencies {
 
     public val serializersModule: SerializersModule
     public val json: Json
