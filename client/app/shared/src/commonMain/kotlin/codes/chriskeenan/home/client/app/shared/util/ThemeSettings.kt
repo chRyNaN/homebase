@@ -1,7 +1,7 @@
 package codes.chriskeenan.home.client.app.shared.util
 
 import codes.chriskeenan.home.client.app.shared.di.ApplicationScoped
-import codes.chriskeenan.home.client.app.shared.theme.ThemePreference
+import codes.chriskeenan.home.client.core.ui.theme.ThemePreference
 import com.mooncloak.kodetools.storagex.keyvalue.MutableKeyValueProperty
 import com.mooncloak.kodetools.storagex.keyvalue.MutableKeyValueStorage
 import com.mooncloak.kodetools.storagex.keyvalue.property

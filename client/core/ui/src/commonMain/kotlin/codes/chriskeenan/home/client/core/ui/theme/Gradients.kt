@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.client.app.shared.theme
+package codes.chriskeenan.home.client.core.ui.theme
 
 import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.ProvidableCompositionLocal
@@ -9,6 +9,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 
 public class Gradients(
@@ -80,7 +81,7 @@ public fun Modifier.ambientBrandBackground(
 }
 
 // Minimal radial helper using Brush.radialGradient over a rect
-private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawRectWithRadial(
+private fun DrawScope.drawRectWithRadial(
     topLeft: Offset,
     radius: Float,
     color: Color

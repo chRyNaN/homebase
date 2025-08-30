@@ -2,8 +2,8 @@ package codes.chriskeenan.home.client.app.shared.feature.landing
 
 import androidx.compose.runtime.Immutable
 import codes.chriskeenan.home.client.app.shared.permission.PermissionRationaleDialogStateModel
-import codes.chriskeenan.home.client.app.shared.ui.model.TextFieldStateModel
-import codes.chriskeenan.home.client.app.shared.ui.model.isValid
+import codes.chriskeenan.home.client.core.ui.model.TextFieldStateModel
+import codes.chriskeenan.home.client.core.ui.model.isValid
 
 @Immutable
 internal data class LandingStateModel(

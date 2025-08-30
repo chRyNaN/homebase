@@ -2,7 +2,7 @@ package codes.chriskeenan.home.client.app.shared.feature.root
 
 import androidx.compose.runtime.Immutable
 import codes.chriskeenan.home.client.app.shared.navigation.NavigationItemStateModel
-import codes.chriskeenan.home.client.app.shared.theme.ThemePreference
+import codes.chriskeenan.home.client.core.ui.theme.ThemePreference
 
 @Immutable
 internal data class ApplicationRootStateModel(

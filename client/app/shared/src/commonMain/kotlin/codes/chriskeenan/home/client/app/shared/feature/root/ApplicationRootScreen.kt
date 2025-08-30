@@ -8,7 +8,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import codes.chriskeenan.home.client.app.shared.navigation.AppNavHost
 import codes.chriskeenan.home.client.app.shared.navigation.AppNavigationScaffold
-import codes.chriskeenan.home.client.app.shared.theme.HomeTheme
+import codes.chriskeenan.home.client.core.ui.theme.HomeTheme
 
 @Composable
 internal fun ApplicationRootScreen(

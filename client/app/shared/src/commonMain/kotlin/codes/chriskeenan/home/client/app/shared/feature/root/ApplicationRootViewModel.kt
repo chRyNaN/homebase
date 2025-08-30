@@ -1,7 +1,7 @@
 package codes.chriskeenan.home.client.app.shared.feature.root
 
 import codes.chriskeenan.home.client.app.shared.navigation.NavigationItemProvider
-import codes.chriskeenan.home.client.app.shared.theme.ThemePreference
+import codes.chriskeenan.home.client.core.ui.theme.ThemePreference
 import codes.chriskeenan.home.client.app.shared.util.ThemeSettings
 import com.kodetools.statex.viewmodel.ViewModel
 import kotlinx.coroutines.flow.Flow

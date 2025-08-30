@@ -8,7 +8,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import codes.chriskeenan.home.client.app.shared.feature.calendar.api.CalendarDayEvent
-import codes.chriskeenan.home.client.app.shared.theme.HomeTheme
+import codes.chriskeenan.home.client.core.ui.theme.HomeTheme
 
 @Preview(name = "Calendar Day View (Light)", showBackground = true)
 @Preview(name = "Calendar Day View (Dark)", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)

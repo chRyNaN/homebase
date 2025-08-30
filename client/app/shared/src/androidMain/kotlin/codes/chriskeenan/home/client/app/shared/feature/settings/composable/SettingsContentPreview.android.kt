@@ -7,8 +7,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
-import codes.chriskeenan.home.client.app.shared.theme.HomeTheme
-import codes.chriskeenan.home.client.app.shared.theme.ThemePreference
+import codes.chriskeenan.home.client.core.ui.theme.HomeTheme
+import codes.chriskeenan.home.client.core.ui.theme.ThemePreference
 
 @Preview(name = "Settings - Light", showBackground = true)
 @Preview(name = "Settings - Dark", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)

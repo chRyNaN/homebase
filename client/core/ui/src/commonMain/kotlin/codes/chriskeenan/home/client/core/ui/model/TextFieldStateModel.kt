@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.client.app.shared.ui.model
+package codes.chriskeenan.home.client.core.ui.model
 
 import androidx.compose.material3.TextField
 import androidx.compose.ui.text.input.TextFieldValue

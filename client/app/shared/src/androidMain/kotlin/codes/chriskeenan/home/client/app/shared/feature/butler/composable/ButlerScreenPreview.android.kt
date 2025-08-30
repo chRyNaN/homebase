@@ -6,7 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.text.AnnotatedString
-import codes.chriskeenan.home.client.app.shared.theme.HomeTheme
+import codes.chriskeenan.home.client.core.ui.theme.HomeTheme
 
 @Preview(name = "Butler Screen (Light)", showBackground = true)
 @Preview(name = "Butler Screen (Dark)", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)

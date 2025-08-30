@@ -13,8 +13,7 @@ import codes.chriskeenan.home.client.app.shared.permission.PermissionRationaleDi
 import codes.chriskeenan.home.client.app.shared.permission.contains
 import codes.chriskeenan.home.client.app.shared.permission.get
 import codes.chriskeenan.home.client.app.shared.permission.request
-import codes.chriskeenan.home.client.app.shared.ui.model.TextFieldStateModel
-import codes.chriskeenan.home.client.app.shared.util.Uri
+import codes.chriskeenan.home.client.core.ui.model.TextFieldStateModel
 import codes.chriskeenan.home.client.app.shared.util.validation.isValid
 import com.kodetools.statex.viewmodel.ViewModel
 import kotlinx.coroutines.launch

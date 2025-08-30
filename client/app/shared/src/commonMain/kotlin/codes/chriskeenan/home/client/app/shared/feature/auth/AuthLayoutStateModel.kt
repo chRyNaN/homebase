@@ -2,7 +2,7 @@ package codes.chriskeenan.home.client.app.shared.feature.auth
 
 import androidx.compose.runtime.Immutable
 import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkUserAccessRequestStatus
-import codes.chriskeenan.home.client.app.shared.ui.model.TextFieldStateModel
+import codes.chriskeenan.home.client.core.ui.model.TextFieldStateModel
 
 @Immutable
 internal sealed interface AuthLayoutStateModel {

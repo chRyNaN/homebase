@@ -4,7 +4,7 @@ import androidx.compose.runtime.Immutable
 import codes.chriskeenan.home.client.app.shared.feature.search.api.result.SearchPage
 import codes.chriskeenan.home.client.app.shared.feature.search.api.result.SearchResult
 import codes.chriskeenan.home.client.app.shared.feature.search.api.suggestion.SearchSuggestion
-import codes.chriskeenan.home.client.app.shared.ui.model.TextFieldStateModel
+import codes.chriskeenan.home.client.core.ui.model.TextFieldStateModel
 
 @Immutable
 internal data class SearchStateModel(

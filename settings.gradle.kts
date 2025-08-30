@@ -37,6 +37,7 @@ include(":build-plugins:kotlin")
 
 include(":shared")
 
+include(":client:core:ui")
 include(":client:app:shared")
 include(":client:app:android")
 

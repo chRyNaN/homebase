@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.client.app.shared.theme
+package codes.chriskeenan.home.client.core.ui.theme
 
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp

@@ -37,7 +37,7 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination
 import androidx.navigation.NavHostController
-import codes.chriskeenan.home.client.app.shared.theme.DefaultHorizontalPageSpacing
+import codes.chriskeenan.home.client.core.ui.theme.DefaultHorizontalPageSpacing
 import home.client.app.shared.generated.resources.Res
 import home.client.app.shared.generated.resources.app_name
 import home.client.app.shared.generated.resources.ic_app

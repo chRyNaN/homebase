@@ -14,7 +14,7 @@ import codes.chriskeenan.home.client.app.shared.feature.list.data.network.model.
 import codes.chriskeenan.home.client.app.shared.feature.list.data.network.model.NetworkListItemPhase
 import codes.chriskeenan.home.client.app.shared.feature.list.data.network.model.NetworkListItemStatus
 import codes.chriskeenan.home.client.app.shared.feature.list.data.network.model.NetworkListStyle
-import codes.chriskeenan.home.client.app.shared.theme.HomeTheme
+import codes.chriskeenan.home.client.core.ui.theme.HomeTheme
 import kotlinx.datetime.Clock
 
 @Composable

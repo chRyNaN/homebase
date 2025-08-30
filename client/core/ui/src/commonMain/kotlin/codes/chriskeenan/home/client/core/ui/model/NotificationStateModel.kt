@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.client.app.shared.ui.model
+package codes.chriskeenan.home.client.core.ui.model
 
 import androidx.compose.runtime.Immutable
 import kotlin.uuid.ExperimentalUuidApi

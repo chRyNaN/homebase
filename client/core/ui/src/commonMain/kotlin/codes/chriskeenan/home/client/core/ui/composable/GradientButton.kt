@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.client.app.shared.ui.component
+package codes.chriskeenan.home.client.core.ui.composable
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.PaddingValues
@@ -14,7 +14,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.unit.dp
-import codes.chriskeenan.home.client.app.shared.theme.HomeTheme
+import codes.chriskeenan.home.client.core.ui.theme.HomeTheme
 
 @Composable
 public fun GradientButton(

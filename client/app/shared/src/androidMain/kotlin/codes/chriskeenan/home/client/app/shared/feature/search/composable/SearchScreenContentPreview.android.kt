@@ -8,7 +8,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import codes.chriskeenan.home.client.app.shared.feature.search.api.suggestion.DefaultSearchSuggestion
 import codes.chriskeenan.home.client.app.shared.feature.search.api.result.SearchResult
 import codes.chriskeenan.home.client.app.shared.feature.search.api.suggestion.SearchSuggestion
-import codes.chriskeenan.home.client.app.shared.theme.HomeTheme
+import codes.chriskeenan.home.client.core.ui.theme.HomeTheme
 
 @Preview(name = "Search Screen (Light)", showBackground = true)
 @Preview(name = "Search Screen (Dark)", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)

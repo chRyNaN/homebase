@@ -32,7 +32,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import codes.chriskeenan.home.client.app.shared.theme.ThemePreference
+import codes.chriskeenan.home.client.core.ui.theme.ThemePreference
 import home.client.app.shared.generated.resources.Res
 import home.client.app.shared.generated.resources.settings_action_view_details
 import home.client.app.shared.generated.resources.settings_section_appearance

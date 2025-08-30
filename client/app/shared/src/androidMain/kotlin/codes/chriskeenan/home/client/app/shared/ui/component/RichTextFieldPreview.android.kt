@@ -4,6 +4,7 @@ import android.content.res.Configuration
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -13,7 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import codes.chriskeenan.home.client.app.shared.theme.HomeTheme
+import codes.chriskeenan.home.client.core.ui.theme.HomeTheme
 
 @Preview(name = "RichTextField - Basic (Light)", showBackground = true)
 @Preview(name = "RichTextField - Basic (Dark)", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
@@ -32,8 +33,8 @@ private fun RichTextFieldPreview_Basic() {
                 value = value,
                 onValueChange = { value = it },
                 modifier = Modifier.fillMaxWidth(),
-                label = { androidx.compose.material3.Text("Description") },
-                placeholder = { androidx.compose.material3.Text("Type markdown…") }
+                label = { Text("Description") },
+                placeholder = { Text("Type markdown…") }
             )
         }
     }
@@ -50,8 +51,8 @@ private fun RichTextFieldPreview_Empty() {
                 value = value,
                 onValueChange = { value = it },
                 modifier = Modifier.fillMaxWidth(),
-                label = { androidx.compose.material3.Text("Notes") },
-                placeholder = { androidx.compose.material3.Text("Write something…") }
+                label = { Text("Notes") },
+                placeholder = { Text("Write something…") }
             )
         }
     }

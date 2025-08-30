@@ -1,11 +1,11 @@
-package codes.chriskeenan.home.client.app.shared.ui.component
+package codes.chriskeenan.home.client.core.ui.composable
 
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
-import codes.chriskeenan.home.client.app.shared.ui.model.NotificationStateModel
+import codes.chriskeenan.home.client.core.ui.model.NotificationStateModel
 
 public suspend fun SnackbarHostState.showError(
     notification: NotificationStateModel,

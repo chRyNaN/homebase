@@ -11,7 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import codes.chriskeenan.home.client.app.shared.feature.list.data.network.model.NetworkListStyle
-import codes.chriskeenan.home.client.app.shared.theme.HomeTheme
+import codes.chriskeenan.home.client.core.ui.theme.HomeTheme
 
 @Preview(name = "Create List • Light", showBackground = true, widthDp = 420)
 @Preview(

@@ -33,11 +33,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import codes.chriskeenan.home.client.app.shared.feature.users.data.remote.model.NetworkUserAccessRequestStatus
-import codes.chriskeenan.home.client.app.shared.theme.HomeTheme
-import codes.chriskeenan.home.client.app.shared.theme.ambientBrandBackground
-import codes.chriskeenan.home.client.app.shared.theme.isInDarkTheme
-import codes.chriskeenan.home.client.app.shared.ui.component.GradientButton
-import codes.chriskeenan.home.client.app.shared.ui.model.TextFieldStateModel
+import codes.chriskeenan.home.client.core.ui.theme.HomeTheme
+import codes.chriskeenan.home.client.core.ui.theme.ambientBrandBackground
+import codes.chriskeenan.home.client.core.ui.theme.isInDarkTheme
+import codes.chriskeenan.home.client.core.ui.composable.GradientButton
+import codes.chriskeenan.home.client.core.ui.model.TextFieldStateModel
 import home.client.app.shared.generated.resources.Res
 import home.client.app.shared.generated.resources.auth_access_action_refresh
 import home.client.app.shared.generated.resources.auth_access_action_request

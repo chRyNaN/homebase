@@ -35,11 +35,11 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import codes.chriskeenan.home.client.app.shared.theme.HomeTheme
-import codes.chriskeenan.home.client.app.shared.theme.ambientBrandBackground
-import codes.chriskeenan.home.client.app.shared.theme.isInDarkTheme
-import codes.chriskeenan.home.client.app.shared.ui.component.GradientButton
-import codes.chriskeenan.home.client.app.shared.ui.model.TextFieldStateModel
+import codes.chriskeenan.home.client.core.ui.theme.HomeTheme
+import codes.chriskeenan.home.client.core.ui.theme.ambientBrandBackground
+import codes.chriskeenan.home.client.core.ui.theme.isInDarkTheme
+import codes.chriskeenan.home.client.core.ui.composable.GradientButton
+import codes.chriskeenan.home.client.core.ui.model.TextFieldStateModel
 import home.client.app.shared.generated.resources.Res
 import home.client.app.shared.generated.resources.auth_otp_action_verify
 import home.client.app.shared.generated.resources.auth_otp_action_verifying

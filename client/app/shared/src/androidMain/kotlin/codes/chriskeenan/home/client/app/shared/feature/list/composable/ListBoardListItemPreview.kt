@@ -15,7 +15,7 @@ import codes.chriskeenan.home.client.app.shared.feature.list.data.network.model.
 import codes.chriskeenan.home.client.app.shared.feature.list.data.network.model.NetworkListStyle
 import codes.chriskeenan.home.client.app.shared.feature.list.data.network.model.NetworkListMember
 import codes.chriskeenan.home.client.app.shared.api.text.AnnotatedText
-import codes.chriskeenan.home.client.app.shared.theme.HomeTheme
+import codes.chriskeenan.home.client.core.ui.theme.HomeTheme
 import kotlinx.datetime.Clock
 
 private fun sampleBoard(
