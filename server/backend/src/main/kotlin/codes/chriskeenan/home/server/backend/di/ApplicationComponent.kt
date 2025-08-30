@@ -1,5 +1,7 @@
 package codes.chriskeenan.home.server.backend.di
 
+import codes.chriskeenan.home.server.backend.config.AppConfig
+import codes.chriskeenan.home.server.backend.config.DefaultAppConfigLoader
 import codes.chriskeenan.home.server.backend.route.AllRoutes
 import codes.chriskeenan.home.server.backend.util.KtorLogger
 import codes.chriskeenan.home.server.backend.util.Logger
@@ -57,6 +59,10 @@ internal abstract class ApplicationComponent internal constructor(
     @Provides
     @ApplicationScoped
     internal fun provideApplicationEnvironment(): ApplicationEnvironment = application.environment
+
+    @Provides
+    @ApplicationScoped
+    internal fun provideAppConfigLoader(loader: DefaultAppConfigLoader): AppConfig.Loader = loader
 
     companion object
 }

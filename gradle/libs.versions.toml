@@ -230,6 +230,8 @@ app-auth = "0.11.1"
 
 logback = "1.5.18"
 
+hoplite = "2.9.0"
+
 [libraries]
 
 # Kotlin
@@ -381,3 +383,13 @@ jellyfin = { module = "org.jellyfin.sdk:jellyfin-core", version.ref = "jellyfin"
 appauth-android = { module = "net.openid:appauth", version.ref = "app-auth" }
 
 logback = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
+
+# Server Config - hoplight
+hoplite-core = { module = "com.sksamuel.hoplite:hoplite-core", version.ref = "hoplite" }
+hoplite-yaml = { module = "com.sksamuel.hoplite:hoplite-yaml", version.ref = "hoplite" }
+hoplite-json = { module = "com.sksamuel.hoplite:hoplite-json", version.ref = "hoplite" }
+hoplite-hocon = { module = "com.sksamuel.hoplite:hoplite-hocon", version.ref = "hoplite" }
+hoplite-toml = { module = "com.sksamuel.hoplite:hoplite-toml", version.ref = "hoplite" }
+hoplite-xml = { module = "com.sksamuel.hoplite:hoplite-xml", version.ref = "hoplite" }
+hoplite-properties = { module = "com.sksamuel.hoplite:hoplite-properties", version.ref = "hoplite" }
+hoplite-datetime = { module = "com.sksamuel.hoplite:hoplite-datetime", version.ref = "hoplite" }

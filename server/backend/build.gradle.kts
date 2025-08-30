@@ -60,11 +60,22 @@ dependencies {
     implementation(libs.ktor.client.content.negotiation)
     implementation(libs.ktor.serialization.kotlinx.json)
 
+    // Logging
     implementation(libs.logback)
 
     // Dependency Injection - kotlin-inject
     implementation(libs.di.kotlin.inject)
     ksp(libs.di.kotlin.inject.ksp)
+
+    // Configuration
+    implementation(libs.hoplite.core)
+    implementation(libs.hoplite.yaml)
+    implementation(libs.hoplite.json)
+    implementation(libs.hoplite.hocon)
+    implementation(libs.hoplite.toml)
+    implementation(libs.hoplite.xml)
+    implementation(libs.hoplite.properties)
+    implementation(libs.hoplite.datetime)
 
     // Media - Jellyfin
     implementation(libs.jellyfin)

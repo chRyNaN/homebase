@@ -1,5 +1,6 @@
 package codes.chriskeenan.home.server.backend.di
 
+import codes.chriskeenan.home.server.backend.config.AppConfig
 import codes.chriskeenan.home.server.backend.route.AllRoutes
 import codes.chriskeenan.home.server.backend.util.Logger
 import io.ktor.client.*
@@ -18,6 +19,7 @@ public interface ApplicationDependencies : Dependencies,
     public val allRoutes: AllRoutes
     public val logger: Logger
     public val applicationCoroutineScope: CoroutineScope
+    public val appConfigLoader: AppConfig.Loader
 
     public override fun close() {}
 
