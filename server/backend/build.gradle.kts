@@ -79,6 +79,9 @@ dependencies {
 
     // Media - Jellyfin
     implementation(libs.jellyfin)
+
+    // Passkeys - yubico-webauthn-server
+    implementation(libs.webauthn.server)
 }
 
 application {

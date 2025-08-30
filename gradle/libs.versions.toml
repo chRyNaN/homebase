@@ -232,6 +232,8 @@ logback = "1.5.18"
 
 hoplite = "2.9.0"
 
+webauthn-server = "2.7.0"
+
 [libraries]
 
 # Kotlin
@@ -393,3 +395,6 @@ hoplite-toml = { module = "com.sksamuel.hoplite:hoplite-toml", version.ref = "ho
 hoplite-xml = { module = "com.sksamuel.hoplite:hoplite-xml", version.ref = "hoplite" }
 hoplite-properties = { module = "com.sksamuel.hoplite:hoplite-properties", version.ref = "hoplite" }
 hoplite-datetime = { module = "com.sksamuel.hoplite:hoplite-datetime", version.ref = "hoplite" }
+
+# Server-side Passkey Support - yubico
+webauthn-server = { module = "com.yubico:webauthn-server-core", version.ref = "webauthn-server" }
