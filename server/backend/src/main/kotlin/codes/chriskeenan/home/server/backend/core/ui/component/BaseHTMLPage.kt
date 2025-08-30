@@ -77,6 +77,11 @@ internal suspend fun ApplicationCall.respondHtml(
                 url = canonicalUrl
             )
 
+            // Favicons and PWA manifest (served from /assets)
+            link(rel = "icon", href = "/assets/image/favicon.ico") { sizes = "any" }
+            link(rel = "apple-touch-icon", href = "/assets/image/apple-touch-icon.png")
+            link(rel = "manifest", href = "/assets/manifest.webmanifest")
+
             styleLink(href = "/assets/styles.css", rel = "stylesheet")
             styleLink(href = "/assets/bulma.min.css", rel = "stylesheet")
 

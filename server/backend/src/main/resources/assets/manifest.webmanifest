@@ -1,0 +1,26 @@
+{
+  "name": "Home Base",
+  "short_name": "HomeBase",
+  "description": "Home Base is a whole-home control app to manage your smart home, to-dos, grocery lists, calendar, automations, and more from a single station.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+
+  // Brand colors
+  "theme_color": "#6D8CFF",
+  "background_color": "#0B1220",
+
+  // Optional categorization (helps some stores)
+  "categories": ["productivity", "utilities", "house-and-home", "home"],
+
+  "icons": [
+    { "src": "/assets/image/favicon.ico", "type": "image/x-icon", "sizes": "16x16 32x32" },
+    { "src": "/assets/image/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/assets/image/icon-512.png", "type": "image/png", "sizes": "512x512" },
+    { "src": "/assets/image/icon-192-maskable.png", "type": "image/png", "sizes": "192x192", "purpose": "maskable" },
+    { "src": "/assets/image/icon-512-maskable.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" },
+    { "src": "/assets/image/apple-touch-icon.png", "type": "image/png", "sizes": "180x180", "purpose": "any" }
+  ]
+}
