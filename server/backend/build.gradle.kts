@@ -4,6 +4,9 @@ plugins {
     kotlin("plugin.serialization")
     alias(libs.plugins.ksp)
     alias(libs.plugins.ktor)
+    alias(libs.plugins.ktorfit)
+    alias(libs.plugins.sqldelight)
+    id("build.plugins.gradle")
 }
 
 kotlin {
@@ -59,6 +62,11 @@ dependencies {
     implementation(libs.ktor.client.logging)
     implementation(libs.ktor.client.content.negotiation)
     implementation(libs.ktor.serialization.kotlinx.json)
+
+    // Network Utils - ktorfit
+    implementation(libs.ktorfit.runtime)
+    implementation(libs.ktorfit.converters.flow)
+    implementation(libs.ktorfit.converters.response)
 
     // Logging
     implementation(libs.logback)
