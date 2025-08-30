@@ -82,6 +82,16 @@ dependencies {
 
     // Passkeys - yubico-webauthn-server
     implementation(libs.webauthn.server)
+
+
+    // TESTING
+
+    // Kotlin Testing
+    testImplementation(libs.kotlin.test)
+
+    // Server Testing
+    testImplementation(libs.ktor.server.test.host)
+
 }
 
 application {
