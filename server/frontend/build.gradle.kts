@@ -1,7 +1,10 @@
 plugins {
     kotlin("multiplatform")
+    alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.jetbrains.compose)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ktorfit)
+    alias(libs.plugins.ksp)
 }
 
 kotlin {
@@ -31,6 +34,10 @@ kotlin {
             dependencies {
                 api(project(":client:core:ui"))
 
+                api(libs.kotlinx.coroutines.core)
+                api(libs.kotlinx.serialization.json)
+                implementation(libs.kotlinx.datetime)
+
                 api(compose.runtime)
                 api(compose.foundation)
                 api(compose.ui)
@@ -38,6 +45,23 @@ kotlin {
 
                 // State Management - statex
                 api(libs.kodetools.statex.viewmodel)
+
+                implementation(libs.androidx.navigation)
+
+                api(libs.image.coil.compose)
+
+                implementation(libs.di.kotlin.inject)
+
+                // Network Utils - ktorfit
+                api(libs.ktorfit.runtime)
+                implementation(libs.ktorfit.converters.flow)
+                implementation(libs.ktorfit.converters.response)
+
+                // HTTP Client - ktor
+                api(libs.ktor.client.core)
+                implementation(libs.ktor.client.content.negotiation)
+                implementation(libs.ktor.serialization.kotlinx.json)
+                implementation(libs.ktor.client.logging)
             }
         }
     }
@@ -46,4 +70,9 @@ kotlin {
         freeCompilerArgs.add("-Xexpect-actual-classes")
         freeCompilerArgs.add("-Xskip-prerelease-check")
     }
+}
+
+dependencies {
+    add("kspCommonMainMetadata", libs.di.kotlin.inject.ksp)
+    add("kspWasmJs", libs.di.kotlin.inject.ksp)
 }
