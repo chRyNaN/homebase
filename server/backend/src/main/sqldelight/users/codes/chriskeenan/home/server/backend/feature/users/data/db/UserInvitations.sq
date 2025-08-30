@@ -1,0 +1,66 @@
+-- dialect: postgresql
+-- User Invitations table and queries (PostgreSQL dialect)
+-- Location mirrors UserHandleBlockRules.sq
+
+CREATE TABLE user_invitations (
+  id UUID PRIMARY KEY,
+  email TEXT,
+  phone_number TEXT,
+  invited_by_user_id UUID NOT NULL,
+  roles TEXT[] NOT NULL,
+  permissions TEXT[] NOT NULL,
+  membership_type TEXT CHECK (membership_type IN ('MEMBER','TEMPORARY','REQUESTER','SERVICE')),
+  status TEXT NOT NULL DEFAULT 'PENDING' CHECK (status IN ('PENDING','ACCEPTED','DECLINED','CANCELLED','EXPIRED')),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  expires_at TIMESTAMPTZ,
+  decided_at TIMESTAMPTZ,
+  last_sent_at TIMESTAMPTZ,
+  attempt_count INTEGER NOT NULL DEFAULT 0,
+  message TEXT,
+  -- At least one contact method must be present when row is inserted
+  CHECK (email IS NOT NULL OR phone_number IS NOT NULL)
+);
+
+-- Helpful indexes for lookups
+CREATE INDEX user_invitations_email_idx ON user_invitations(email);
+CREATE INDEX user_invitations_phone_idx ON user_invitations(phone_number);
+CREATE INDEX user_invitations_created_at_idx ON user_invitations(created_at DESC);
+
+-- Queries
+getInvitationById:
+SELECT * FROM user_invitations WHERE id = :id;
+
+getInvitationsByEmail:
+SELECT *
+FROM user_invitations
+WHERE email = :email
+ORDER BY created_at DESC;
+
+getInvitationsByPhoneNumber:
+SELECT *
+FROM user_invitations
+WHERE phone_number = :phoneNumber
+ORDER BY created_at DESC;
+
+-- Pagination: generic paged list ordered by most recent first
+getInvitationsPage:
+SELECT *
+FROM user_invitations
+ORDER BY created_at DESC
+LIMIT :limit OFFSET :offset;
+
+-- Pagination with filters (optional helpers)
+getInvitationsPageByEmail:
+SELECT *
+FROM user_invitations
+WHERE email = :email
+ORDER BY created_at DESC
+LIMIT :limit OFFSET :offset;
+
+getInvitationsPageByPhoneNumber:
+SELECT *
+FROM user_invitations
+WHERE phone_number = :phoneNumber
+ORDER BY created_at DESC
+LIMIT :limit OFFSET :offset;
