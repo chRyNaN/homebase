@@ -39,6 +39,7 @@
             <option value="$PROJECT_DIR$/client/core/ui" />
             <option value="$PROJECT_DIR$/server" />
             <option value="$PROJECT_DIR$/server/backend" />
+            <option value="$PROJECT_DIR$/server/frontend" />
             <option value="$PROJECT_DIR$/shared" />
           </set>
         </option>

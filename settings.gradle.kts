@@ -42,3 +42,4 @@ include(":client:app:shared")
 include(":client:app:android")
 
 include(":server:backend")
+include(":server:frontend")
