@@ -9,6 +9,7 @@ import codes.chriskeenan.home.server.frontend.di.FrontendApplicationComponent
 import codes.chriskeenan.home.server.frontend.di.LocalFrontendApplicationComponent
 import codes.chriskeenan.home.server.frontend.feature.auth.auth
 import codes.chriskeenan.home.server.frontend.feature.landing.LandingDestination
+import codes.chriskeenan.home.server.frontend.feature.landing.landing
 import codes.chriskeenan.home.server.frontend.navigation.LocalNavController
 
 @Composable
@@ -28,6 +29,7 @@ public fun FrontendApp(
             startDestination = LandingDestination
         ) {
             auth()
+            landing()
         }
     }
 }
