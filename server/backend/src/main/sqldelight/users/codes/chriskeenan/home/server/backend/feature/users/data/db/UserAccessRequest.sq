@@ -1,0 +1,77 @@
+-- dialect: postgresql
+-- User Access Requests table and queries (PostgreSQL dialect)
+-- Mirrors style and conventions of UserInvitations.sq
+
+CREATE TABLE user_access_requests (
+  id UUID PRIMARY KEY,
+  email TEXT,
+  phone_number TEXT,
+  requested_username TEXT,
+  requested_display_name TEXT,
+  requested_membership_type TEXT NOT NULL DEFAULT 'MEMBER' CHECK (requested_membership_type IN ('MEMBER','TEMPORARY','REQUESTER','SERVICE')),
+  status TEXT NOT NULL DEFAULT 'PENDING' CHECK (status IN ('PENDING','APPROVED','DENIED','CANCELLED','EXPIRED')),
+  reason TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  decided_at TIMESTAMPTZ,
+  decided_by_user_id UUID,
+  decision_note TEXT,
+  -- At least one identifier must be present when row is inserted
+  CHECK (email IS NOT NULL OR phone_number IS NOT NULL OR requested_username IS NOT NULL)
+);
+
+-- Helpful indexes for lookups
+CREATE INDEX user_access_requests_email_idx ON user_access_requests(email);
+CREATE INDEX user_access_requests_phone_idx ON user_access_requests(phone_number);
+CREATE INDEX user_access_requests_username_idx ON user_access_requests(requested_username);
+CREATE INDEX user_access_requests_created_at_idx ON user_access_requests(created_at DESC);
+
+-- Queries
+getAccessRequestById:
+SELECT * FROM user_access_requests WHERE id = :id;
+
+getAccessRequestsByEmail:
+SELECT *
+FROM user_access_requests
+WHERE email = :email
+ORDER BY created_at DESC;
+
+getAccessRequestsByPhoneNumber:
+SELECT *
+FROM user_access_requests
+WHERE phone_number = :phoneNumber
+ORDER BY created_at DESC;
+
+getAccessRequestsByRequestedUsername:
+SELECT *
+FROM user_access_requests
+WHERE requested_username = :requestedUsername
+ORDER BY created_at DESC;
+
+-- Pagination: generic paged list ordered by most recent first
+getAccessRequestsPage:
+SELECT *
+FROM user_access_requests
+ORDER BY created_at DESC
+LIMIT :limit OFFSET :offset;
+
+-- Optional paginations with filters
+getAccessRequestsPageByEmail:
+SELECT *
+FROM user_access_requests
+WHERE email = :email
+ORDER BY created_at DESC
+LIMIT :limit OFFSET :offset;
+
+getAccessRequestsPageByPhoneNumber:
+SELECT *
+FROM user_access_requests
+WHERE phone_number = :phoneNumber
+ORDER BY created_at DESC
+LIMIT :limit OFFSET :offset;
+
+getAccessRequestsPageByRequestedUsername:
+SELECT *
+FROM user_access_requests
+WHERE requested_username = :requestedUsername
+ORDER BY created_at DESC
+LIMIT :limit OFFSET :offset;

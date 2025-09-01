@@ -44,7 +44,6 @@ kotlin {
                 api(compose.material3)
                 api(compose.materialIconsExtended)
                 api(compose.components.resources)
-                implementation(compose.uiTooling)
 
                 // State Management - statex
                 implementation(libs.androidx.lifecycle.viewmodel.compose)
