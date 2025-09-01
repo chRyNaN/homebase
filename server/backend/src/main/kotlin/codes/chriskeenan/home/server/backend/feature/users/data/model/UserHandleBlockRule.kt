@@ -12,8 +12,10 @@ public data class UserHandleBlockRule public constructor(
     public val isWholeWord: Boolean = true,
     public val isActive: Boolean = true,
     public val createdBy: String,
+    public val updatedBy: String? = null,
     public val createdAt: Instant,
     public val updatedAt: Instant,
+    public val startsAt: Instant? = null,
     public val expiresAt: Instant? = null,
     public val note: String? = null,
 )

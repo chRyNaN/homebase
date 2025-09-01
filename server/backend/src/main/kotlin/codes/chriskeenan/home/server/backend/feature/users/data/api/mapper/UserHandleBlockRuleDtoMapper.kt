@@ -16,8 +16,10 @@ public fun UserHandleBlockRuleDto.toUserHandleBlockRule(): UserHandleBlockRule =
         isWholeWord = isWholeWord,
         isActive = isActive,
         createdBy = createdBy,
+        updatedBy = updatedBy,
         createdAt = createdAt,
         updatedAt = updatedAt,
+        startsAt = startsAt,
         expiresAt = expiresAt,
         note = note,
     )
