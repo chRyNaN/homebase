@@ -10,6 +10,7 @@ kotlin {
     explicitApi()
 
     androidTarget()
+
     jvm()
 
     @Suppress("OPT_IN_USAGE")
@@ -22,6 +23,10 @@ kotlin {
 
         binaries.executable()
     }
+
+    iosX64()
+    iosArm64()
+    iosSimulatorArm64()
 
     sourceSets {
         all {
@@ -47,8 +52,8 @@ kotlin {
             dependencies {
                 api(libs.kotlinx.coroutines.android)
 
-                implementation(libs.compose.ui.tooling)
-                implementation(libs.compose.ui.tooling.preview)
+                api(libs.compose.ui.tooling)
+                api(libs.compose.ui.tooling.preview)
             }
         }
 
@@ -56,8 +61,9 @@ kotlin {
             dependencies {
                 api(libs.kotlinx.coroutines.swing)
 
-                implementation(libs.compose.ui.tooling)
-                implementation(libs.compose.ui.tooling.preview)
+                api(compose.uiTooling)
+                api(libs.compose.ui.tooling)
+                api(libs.compose.ui.tooling.preview)
             }
         }
     }

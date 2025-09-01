@@ -1,15 +1,14 @@
-package codes.chriskeenan.home.client.app.shared.feature.auth.composable
+package codes.chriskeenan.home.server.frontend.feature.auth.composable
 
-import android.content.res.Configuration
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import codes.chriskeenan.home.client.core.ui.theme.HomeTheme
 import codes.chriskeenan.home.client.core.ui.model.TextFieldStateModel
+import codes.chriskeenan.home.client.core.ui.tooling.Preview
+import codes.chriskeenan.home.server.frontend.feature.auth.ui.OtpCodeForm
 
-@Preview(name = "OtpCodeForm - Light", showBackground = true)
-@Preview(name = "OtpCodeForm - Dark", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Preview
 @Composable
 private fun OtpCodeFormPreview() {
     HomeTheme {
