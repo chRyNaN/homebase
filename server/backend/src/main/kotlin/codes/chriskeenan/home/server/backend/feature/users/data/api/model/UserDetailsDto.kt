@@ -8,4 +8,5 @@ public data class UserDetailsDto public constructor(
     @SerialName(value = "user") public val user: UserDto,
     @SerialName(value = "profile") public val profile: UserProfileDto,
     @SerialName(value = "status") public val status: UserStatusDto? = null,
+    @SerialName(value = "important_events") public val importantEvents: List<UserImportantEventDto> = emptyList(),
 )

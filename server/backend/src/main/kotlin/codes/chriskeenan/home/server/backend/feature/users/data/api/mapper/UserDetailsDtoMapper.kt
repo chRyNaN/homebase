@@ -7,4 +7,5 @@ public fun UserDetailsDto.toUserDetails(): UserDetails = UserDetails(
     user = this.user.toUser(),
     profile = this.profile.toUserProfile(),
     status = this.status?.toUserStatus(),
+    importantEvents = this.importantEvents.map { it.toUserImportantEvent() },
 )

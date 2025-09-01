@@ -21,7 +21,6 @@ public data class UserDto public constructor(
     @SerialName(value = "created_at") public val createdAt: Instant? = null,
     @SerialName(value = "updated_at") public val updatedAt: Instant? = null,
     @SerialName(value = "last_seen_at") public val lastSeenAt: Instant? = null,
-    @SerialName(value = "important_events") public val importantEvents: List<UserImportantEventDto> = emptyList(),
     // Arbitrary client/server metadata
     @SerialName(value = "traits") public val traits: Map<String, JsonElement>? = null
 )

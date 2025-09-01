@@ -18,6 +18,5 @@ public fun UserDto.toUser(): User = User(
     createdAt = this.createdAt,
     updatedAt = this.updatedAt,
     lastSeenAt = this.lastSeenAt,
-    importantEvents = this.importantEvents.map { it.toUserImportantEvent() },
     traits = this.traits
 )

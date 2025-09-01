@@ -18,7 +18,6 @@ public data class User public constructor(
     public val createdAt: Instant? = null,
     public val updatedAt: Instant? = null,
     public val lastSeenAt: Instant? = null,
-    public val importantEvents: List<UserImportantEvent> = emptyList(),
     // Arbitrary client/server metadata
     public val traits: Map<String, JsonElement>? = null
 )
