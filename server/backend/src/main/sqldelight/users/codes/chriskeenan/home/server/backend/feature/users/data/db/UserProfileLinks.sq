@@ -2,7 +2,7 @@
 -- User profile links (one-to-many)
 
 CREATE TABLE user_profile_links (
-  user_id TEXT NOT NULL,
+  user_id UUID NOT NULL,
   uri TEXT NOT NULL,
   title TEXT,
   description TEXT,

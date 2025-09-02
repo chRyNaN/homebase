@@ -3,7 +3,7 @@
 -- Follows conventions used in UserInvitations.sq (timestamps, enums via CHECK)
 
 CREATE TABLE users (
-  id TEXT PRIMARY KEY,
+  id UUID PRIMARY KEY,
   did TEXT,
   username TEXT NOT NULL UNIQUE,
   display_name TEXT,

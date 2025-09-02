@@ -2,8 +2,8 @@
 -- User important events table
 
 CREATE TABLE user_important_events (
-  user_id TEXT NOT NULL,
-  event_id TEXT NOT NULL,
+  user_id UUID NOT NULL,
+  event_id UUID NOT NULL,
   label TEXT NOT NULL,
   date TEXT NOT NULL,
   note TEXT,

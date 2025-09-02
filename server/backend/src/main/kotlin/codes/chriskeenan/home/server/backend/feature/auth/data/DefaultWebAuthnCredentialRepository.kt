@@ -10,26 +10,26 @@ import java.util.Optional
 internal class DefaultWebAuthnCredentialRepository @Inject internal constructor(
 
 ) : CredentialRepository {
-    override fun getCredentialIdsForUsername(p0: String?): Set<PublicKeyCredentialDescriptor?>? {
+    override fun getCredentialIdsForUsername(username: String): Set<PublicKeyCredentialDescriptor> {
         TODO("Not yet implemented")
     }
 
-    override fun getUserHandleForUsername(p0: String?): Optional<ByteArray?> {
+    override fun getUserHandleForUsername(username: String): Optional<ByteArray> {
         TODO("Not yet implemented")
     }
 
-    override fun getUsernameForUserHandle(p0: ByteArray?): Optional<String?> {
+    override fun getUsernameForUserHandle(userHandle: ByteArray): Optional<String> {
         TODO("Not yet implemented")
     }
 
     override fun lookup(
-        p0: ByteArray?,
-        p1: ByteArray?
-    ): Optional<RegisteredCredential?>? {
+        credentialId: ByteArray,
+        userHandle: ByteArray
+    ): Optional<RegisteredCredential> {
         TODO("Not yet implemented")
     }
 
-    override fun lookupAll(p0: ByteArray?): Set<RegisteredCredential?> {
+    override fun lookupAll(credentialId: ByteArray): Set<RegisteredCredential> {
         TODO("Not yet implemented")
     }
 }
