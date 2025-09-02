@@ -18,5 +18,8 @@ public fun NetworkUser.toUser(): User = User(
     createdAt = this.createdAt,
     updatedAt = this.updatedAt,
     lastSeenAt = this.lastSeenAt,
-    traits = this.traits
+    traits = this.traits,
+    profile = this.profile?.toUserProfile(),
+    status = this.status?.toUserStatus(),
+    importantEvents = this.importantEvents?.map { it.toUserImportantEvent() },
 )

@@ -12,7 +12,6 @@ import codes.chriskeenan.home.client.app.shared.feature.users.data.model.SearchU
 import codes.chriskeenan.home.client.app.shared.feature.users.data.model.SearchUsersSorting
 import codes.chriskeenan.home.client.app.shared.feature.users.data.model.User
 import codes.chriskeenan.home.client.app.shared.feature.users.data.model.UserAccessRequest
-import codes.chriskeenan.home.client.app.shared.feature.users.data.model.UserDetails
 import codes.chriskeenan.home.client.app.shared.feature.users.data.model.UserHomePresenceStatus
 import codes.chriskeenan.home.client.app.shared.feature.users.data.model.UserInvitation
 import codes.chriskeenan.home.client.app.shared.feature.users.data.model.UserLink
@@ -40,8 +39,6 @@ public interface UserRepository {
     ): Flow<PagingData<User>>
 
     public fun getUser(id: String): Flow<User?>
-
-    public fun getUserDetails(id: String): Flow<UserDetails?>
 
     public suspend fun updateUsername(
         userId: String,
