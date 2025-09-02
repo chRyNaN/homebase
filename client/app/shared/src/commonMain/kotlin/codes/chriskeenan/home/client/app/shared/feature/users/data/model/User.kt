@@ -8,6 +8,8 @@ public data class User public constructor(
     public val did: String? = null,
     public val username: String,
     public val displayName: String? = null,
+    public val email: String? = null,
+    public val phoneNumber: String? = null,
     public val contact: UserContactDetails? = null,
     public val images: UserImages? = null,
     public val roles: List<UserRole> = listOf(UserRole.MEMBER),

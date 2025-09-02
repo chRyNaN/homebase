@@ -11,6 +11,8 @@ public data class NetworkUser public constructor(
     @SerialName(value = "did") public val did: String? = null,
     @SerialName(value = "username") public val username: String,
     @SerialName(value = "display_name") public val displayName: String? = null,
+    @SerialName(value = "email") public val email: String? = null,
+    @SerialName(value = "phone_number") public val phoneNumber: String? = null,
     @SerialName(value = "contact") public val contact: NetworkUserContactDetails? = null,
     @SerialName(value = "images") public val images: NetworkUserImages? = null,
     @SerialName(value = "roles") public val roles: List<NetworkUserRole> = listOf(NetworkUserRole.MEMBER),
