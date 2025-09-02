@@ -1,0 +1,11 @@
+-- dialect: postgresql
+-- User roles mapping (many-to-one) for Users
+
+CREATE TABLE user_roles (
+  user_id TEXT NOT NULL,
+  role TEXT NOT NULL,
+  PRIMARY KEY(user_id, role),
+  FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE INDEX user_roles_user_idx ON user_roles(user_id);

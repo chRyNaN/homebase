@@ -1,0 +1,14 @@
+-- dialect: postgresql
+-- User relationships table (user -> other user)
+
+CREATE TABLE user_relationships (
+  user_id TEXT NOT NULL,
+  to_id TEXT NOT NULL,
+  value TEXT NOT NULL,
+  details TEXT,
+  PRIMARY KEY(user_id, to_id, value),
+  FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY(to_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE INDEX user_relationships_user_idx ON user_relationships(user_id);

@@ -1,0 +1,14 @@
+-- dialect: postgresql
+-- User profile links (one-to-many)
+
+CREATE TABLE user_profile_links (
+  user_id TEXT NOT NULL,
+  uri TEXT NOT NULL,
+  title TEXT,
+  description TEXT,
+  icon TEXT,
+  PRIMARY KEY(user_id, uri),
+  FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE INDEX user_profile_links_user_idx ON user_profile_links(user_id);
