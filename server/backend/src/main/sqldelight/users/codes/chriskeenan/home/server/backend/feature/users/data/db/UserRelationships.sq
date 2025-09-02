@@ -6,6 +6,7 @@ CREATE TABLE user_relationships (
   to_id TEXT NOT NULL,
   value TEXT NOT NULL,
   details TEXT,
+  visibility_level TEXT NOT NULL,
   PRIMARY KEY(user_id, to_id, value),
   FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE,
   FOREIGN KEY(to_id) REFERENCES users(id) ON DELETE CASCADE
