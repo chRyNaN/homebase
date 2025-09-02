@@ -56,3 +56,9 @@ SELECT * FROM users WHERE did = :did;
 
 getUsersPage:
 SELECT * FROM users ORDER BY username ASC LIMIT :limit OFFSET :offset;
+
+getUserIdByUsername:
+SELECT id FROM users WHERE username = :username;
+
+getUsernameById:
+SELECT username FROM users WHERE id = :id;
