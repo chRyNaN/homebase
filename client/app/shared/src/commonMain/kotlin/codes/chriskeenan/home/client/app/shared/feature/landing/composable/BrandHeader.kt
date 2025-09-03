@@ -15,7 +15,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import codes.chriskeenan.home.client.core.ui.theme.HomeTheme
+import codes.chriskeenan.home.client.core.ui.theme.HomeBaseTheme
 import home.client.app.shared.generated.resources.Res
 import home.client.app.shared.generated.resources.app_name
 import home.client.app.shared.generated.resources.ic_app
@@ -43,7 +43,7 @@ internal fun BrandHeader(
             text = buildAnnotatedString {
                 withStyle(
                     SpanStyle(
-                        brush = HomeTheme.gradients.secondary,
+                        brush = HomeBaseTheme.gradients.secondary,
                         fontWeight = FontWeight.Bold
                     )
                 ) { append(brandLabel) }

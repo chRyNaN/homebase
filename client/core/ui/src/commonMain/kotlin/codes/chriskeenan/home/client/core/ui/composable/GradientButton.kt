@@ -15,7 +15,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.unit.dp
-import codes.chriskeenan.home.client.core.ui.theme.HomeTheme
+import codes.chriskeenan.home.client.core.ui.theme.HomeBaseTheme
 
 @Composable
 public fun GradientButton(
@@ -30,7 +30,7 @@ public fun GradientButton(
         if (LocalInspectionMode.current) {
             Brush.linearGradient(listOf(Color(0xFF6D8CFF), Color(0xFF9B59FF)))
         } else {
-            HomeTheme.gradients.primary
+            HomeBaseTheme.gradients.primary
         }
 
     Button(

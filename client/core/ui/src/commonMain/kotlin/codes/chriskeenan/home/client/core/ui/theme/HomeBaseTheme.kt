@@ -8,7 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 
-public object HomeTheme {
+public object HomeBaseTheme {
     /**
      * Retrieves the current [ColorScheme] at the call site's position in the hierarchy.
      *
@@ -66,7 +66,7 @@ public object HomeTheme {
 
 @Suppress("NOTHING_TO_INLINE")
 @Composable
-public inline fun HomeTheme.isInDarkTheme(): Boolean =
+public inline fun HomeBaseTheme.isInDarkTheme(): Boolean =
     preference.isInDarkTheme()
 
 /**

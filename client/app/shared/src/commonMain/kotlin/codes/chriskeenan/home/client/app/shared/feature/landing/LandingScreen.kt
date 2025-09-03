@@ -50,7 +50,7 @@ import androidx.compose.ui.unit.sp
 import codes.chriskeenan.home.client.app.shared.feature.landing.composable.BrandHeader
 import codes.chriskeenan.home.client.app.shared.permission.PermissionRationaleDialog
 import codes.chriskeenan.home.client.core.ui.composable.GradientButton
-import codes.chriskeenan.home.client.core.ui.theme.HomeTheme
+import codes.chriskeenan.home.client.core.ui.theme.HomeBaseTheme
 import codes.chriskeenan.home.client.core.ui.theme.ambientBrandBackground
 import codes.chriskeenan.home.client.core.ui.theme.isInDarkTheme
 import codes.chriskeenan.home.client.core.ui.composable.NotificationSnackbar
@@ -78,7 +78,7 @@ internal fun LandingScreen(
 
     Box(
         modifier = modifier.background(MaterialTheme.colorScheme.background)
-            .ambientBrandBackground(darkTheme = HomeTheme.preference.isInDarkTheme()),
+            .ambientBrandBackground(darkTheme = HomeBaseTheme.preference.isInDarkTheme()),
         contentAlignment = Alignment.Center,
     ) {
         Column(

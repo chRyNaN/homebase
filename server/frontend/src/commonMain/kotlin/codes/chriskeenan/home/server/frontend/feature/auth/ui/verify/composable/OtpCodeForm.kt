@@ -35,7 +35,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import codes.chriskeenan.home.client.core.ui.theme.HomeTheme
+import codes.chriskeenan.home.client.core.ui.theme.HomeBaseTheme
 import codes.chriskeenan.home.client.core.ui.theme.ambientBrandBackground
 import codes.chriskeenan.home.client.core.ui.theme.isInDarkTheme
 import codes.chriskeenan.home.client.core.ui.composable.GradientButton
@@ -70,7 +70,7 @@ public fun OtpCodeForm(
     Box(
         modifier = modifier
             .background(cs.background)
-            .ambientBrandBackground(darkTheme = HomeTheme.isInDarkTheme()),
+            .ambientBrandBackground(darkTheme = HomeBaseTheme.isInDarkTheme()),
         contentAlignment = Alignment.Center
     ) {
         val scroll = rememberScrollState()

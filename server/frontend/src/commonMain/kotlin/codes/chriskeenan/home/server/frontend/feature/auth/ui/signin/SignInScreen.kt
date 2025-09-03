@@ -48,7 +48,7 @@ import androidx.compose.ui.unit.dp
 import codes.chriskeenan.home.client.core.ui.composable.GradientButton
 import codes.chriskeenan.home.client.core.ui.composable.NotificationSnackbar
 import codes.chriskeenan.home.client.core.ui.composable.showError
-import codes.chriskeenan.home.client.core.ui.theme.HomeTheme
+import codes.chriskeenan.home.client.core.ui.theme.HomeBaseTheme
 import codes.chriskeenan.home.client.core.ui.theme.ambientBrandBackground
 import codes.chriskeenan.home.client.core.ui.theme.isInDarkTheme
 import home.server.frontend.generated.resources.Res
@@ -80,7 +80,7 @@ internal fun SignInScreen(
     val snackbarHostState = remember { SnackbarHostState() }
 
     Scaffold(
-        modifier = modifier.ambientBrandBackground(darkTheme = HomeTheme.isInDarkTheme()),
+        modifier = modifier.ambientBrandBackground(darkTheme = HomeBaseTheme.isInDarkTheme()),
         containerColor = colorScheme.background,
         contentColor = colorScheme.onBackground,
         topBar = {
