@@ -28,4 +28,7 @@ public interface WebAuthnCredentialRepository {
         newSignatureCount: Long,
         rpId: String? = null
     ): Boolean
+
+    public suspend fun getUserIdByUsername(username: String): String?
+    public suspend fun getUsernameByUserId(userId: String): String?
 }

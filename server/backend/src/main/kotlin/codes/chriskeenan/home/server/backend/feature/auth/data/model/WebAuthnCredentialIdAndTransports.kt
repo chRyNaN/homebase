@@ -2,7 +2,7 @@ package codes.chriskeenan.home.server.backend.feature.auth.data.model
 
 public data class WebAuthnCredentialIdAndTransports public constructor(
     public val credentialId: ByteArray,
-    public val transports: List<String> = emptyList(),
+    public val transports: Set<String> = emptySet(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
