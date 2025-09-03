@@ -25,25 +25,34 @@ public data class TextFieldStateModel public constructor(
     public val supporting: String? = null,
     public val isError: Boolean = true,
     public val isEnabled: Boolean = true,
+    public val isTouched: Boolean = false,
 ) {
 
     public constructor(
         text: String,
         supporting: String? = null,
-        isError: Boolean
+        isError: Boolean,
+        isEnabled: Boolean = true,
+        isTouched: Boolean = false,
     ) : this(
         value = TextFieldValue(text = text),
         supporting = supporting,
-        isError = isError
+        isError = isError,
+        isEnabled = isEnabled,
+        isTouched = isTouched,
     )
 
     public constructor(
         text: String,
-        error: String? = null
+        error: String? = null,
+        isEnabled: Boolean = true,
+        isTouched: Boolean = false,
     ) : this(
         value = TextFieldValue(text = text),
         supporting = error,
-        isError = true
+        isError = true,
+        isEnabled = isEnabled,
+        isTouched = isTouched,
     )
 }
 
@@ -51,7 +60,7 @@ public data class TextFieldStateModel public constructor(
  * Retrieves the [TextFieldStateModel.supporting] if the [TextFieldStateModel.isError] is `true`, otherwise `null`.
  */
 public val TextFieldStateModel.error: String?
-    inline get() = if (this.isError) supporting else null
+    inline get() = if (this.isTouched && this.isError) supporting else null
 
 /**
  * Determines if the associated [TextFieldStateModel.supporting] value is `null` or blank when in an error state.
@@ -59,4 +68,4 @@ public val TextFieldStateModel.error: String?
  * is `true`, `false` otherwise.
  */
 public val TextFieldStateModel.isValid: Boolean
-    inline get() = !this.isError && this.supporting.isNullOrBlank()
+    inline get() = !this.isError

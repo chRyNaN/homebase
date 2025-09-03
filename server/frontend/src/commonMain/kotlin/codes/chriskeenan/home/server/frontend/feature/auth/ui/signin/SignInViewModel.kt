@@ -23,6 +23,7 @@ internal class SignInViewModel internal constructor() : ViewModel<SignInStateMod
                         value = value,
                         supporting = errorMessage,
                         isError = errorMessage != null,
+                        isTouched = true,
                     )
                 )
             }

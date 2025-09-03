@@ -211,7 +211,7 @@ internal fun SignInScreen(
                             supportingText = state.identifier.supporting?.let { supportingText ->
                                 @Composable { Text(supportingText) }
                             },
-                            isError = state.identifier.isError,
+                            isError = state.identifier.isError && state.identifier.isTouched,
                             singleLine = true,
                             enabled = state.isIdentifierEnabled,
                             keyboardOptions = KeyboardOptions(
