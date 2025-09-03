@@ -17,6 +17,9 @@ internal fun ConsentRoute(
 
     ConsentScreen(
         state = state,
-        modifier = modifier
+        modifier = modifier,
+        onNavigateToHome = {
+
+        }
     )
 }

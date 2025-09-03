@@ -17,6 +17,9 @@ internal fun VerifyRoute(
 
     VerifyScreen(
         state = state,
-        modifier = modifier
+        modifier = modifier,
+        onNavigateToHome = {
+
+        }
     )
 }

@@ -17,6 +17,7 @@ internal fun SignUpRoute(
 
     SignUpScreen(
         state = state,
-        modifier = modifier
+        modifier = modifier,
+        onNavigateToHome = {}
     )
 }
