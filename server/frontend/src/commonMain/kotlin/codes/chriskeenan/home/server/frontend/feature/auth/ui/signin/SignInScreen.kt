@@ -4,12 +4,15 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -22,6 +25,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -31,6 +35,9 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TooltipBox
+import androidx.compose.material3.TooltipDefaults
+import androidx.compose.material3.TooltipState
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -38,6 +45,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.input.ImeAction
@@ -58,9 +66,14 @@ import home.server.frontend.generated.resources.auth_signin_action_signup
 import home.server.frontend.generated.resources.auth_signin_action_use_passkey
 import home.server.frontend.generated.resources.auth_signin_action_using_passkey
 import home.server.frontend.generated.resources.auth_signin_label_identifier
+import home.server.frontend.generated.resources.auth_signin_label_no_account
 import home.server.frontend.generated.resources.auth_signin_placeholder_identifier
 import home.server.frontend.generated.resources.auth_signin_subtitle
 import home.server.frontend.generated.resources.auth_signin_title
+import home.server.frontend.generated.resources.auth_signin_toolbar_title
+import home.server.frontend.generated.resources.cd_auth_signin_navigate_home
+import home.server.frontend.generated.resources.ic_app
+import org.jetbrains.compose.resources.imageResource
 import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -71,7 +84,9 @@ internal fun SignInScreen(
     onUsePasskey: () -> Unit,
     onSendCode: () -> Unit,
     onNavigateToSignUp: () -> Unit,
+    onNavigateToHome: () -> Unit,
     modifier: Modifier = Modifier,
+    identifierFocusRequester: FocusRequester = remember { FocusRequester() },
 ) {
     val colorScheme = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(24.dp)
@@ -79,18 +94,50 @@ internal fun SignInScreen(
     val scrollState = rememberScrollState()
     val snackbarHostState = remember { SnackbarHostState() }
 
+    LaunchedEffect(Unit) {
+        identifierFocusRequester.requestFocus()
+    }
+
     Scaffold(
         modifier = modifier.ambientBrandBackground(darkTheme = HomeBaseTheme.isInDarkTheme()),
         containerColor = colorScheme.background,
         contentColor = colorScheme.onBackground,
         topBar = {
             TopAppBar(
-                title = {},
+                navigationIcon = {
+                    TooltipBox(
+                        positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+                        state = remember { TooltipState() },
+                        tooltip = {
+                            Text(
+                                text = stringResource(Res.string.cd_auth_signin_navigate_home),
+                            )
+                        }
+                    ) {
+                        Image(
+                            modifier = Modifier.padding(horizontal = 16.dp)
+                                .sizeIn(maxWidth = 36.dp, maxHeight = 36.dp)
+                                .clip(RoundedCornerShape(5.dp))
+                                .pointerHoverIcon(PointerIcon.Default)
+                                .clickable(enabled = state.isNavigationEnabled) {
+                                    onNavigateToHome()
+                                }
+                                .pointerHoverIcon(PointerIcon.Hand),
+                            bitmap = imageResource(Res.drawable.ic_app),
+                            contentDescription = stringResource(Res.string.cd_auth_signin_navigate_home),
+                        )
+                    }
+                },
+                title = {
+                    Text(
+                        text = stringResource(Res.string.auth_signin_toolbar_title)
+                    )
+                },
                 actions = {
                     TextButton(
                         modifier = Modifier.pointerHoverIcon(PointerIcon.Hand),
                         onClick = onNavigateToSignUp,
-                        enabled = !state.isLoading,
+                        enabled = state.isNavigationEnabled,
                     ) {
                         Text(text = stringResource(Res.string.auth_signin_action_signup))
                     }
@@ -155,7 +202,7 @@ internal fun SignInScreen(
 
                         OutlinedTextField(
                             modifier = Modifier.fillMaxWidth()
-                                .padding(top = 20.dp),
+                                .padding(top = 32.dp),
                             value = state.identifier.value,
                             onValueChange = onIdentifierChange,
                             leadingIcon = { Icon(Icons.Default.AlternateEmail, contentDescription = null) },
@@ -213,13 +260,31 @@ internal fun SignInScreen(
                             )
                         }
 
-                        Text(
+                        HorizontalDivider(
                             modifier = Modifier.fillMaxWidth()
-                                .padding(top = 4.dp),
-                            text = "", // TODO: What was this for?
-                            style = MaterialTheme.typography.bodySmall,
-                            color = colorScheme.onSurfaceVariant
+                                .padding(top = 32.dp)
                         )
+
+                        Column(
+                            modifier = Modifier.fillMaxWidth()
+                                .padding(top = 32.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                text = stringResource(Res.string.auth_signin_label_no_account),
+                                style = MaterialTheme.typography.bodyMedium,
+                                textAlign = TextAlign.Center
+                            )
+
+                            TextButton(
+                                modifier = Modifier.padding(top = 8.dp)
+                                    .pointerHoverIcon(PointerIcon.Hand),
+                                enabled = state.isNavigationEnabled,
+                                onClick = onNavigateToSignUp,
+                            ) {
+                                Text(text = stringResource(Res.string.auth_signin_action_signup))
+                            }
+                        }
                     }
                 }
             }

@@ -8,6 +8,8 @@ import codes.chriskeenan.home.server.frontend.viewmodel.featureViewModel
 
 @Composable
 internal fun SignInRoute(
+    onNavigateToSignUp: () -> Unit,
+    onNavigateToHome: () -> Unit,
     viewModel: SignInViewModel = featureViewModel<SignInViewModel, SignInViewModel.Factory> { factory ->
         factory.create()
     },
@@ -21,6 +23,7 @@ internal fun SignInRoute(
         onIdentifierChange = viewModel::updateIdentifier,
         onUsePasskey = { },
         onSendCode = {},
-        onNavigateToSignUp = {}
+        onNavigateToSignUp = onNavigateToSignUp,
+        onNavigateToHome = onNavigateToHome,
     )
 }

@@ -67,6 +67,7 @@
     <string name="auth_access_label_message_optional">Message to admins (optional)</string>
 
     <!-- Auth / Sign In -->
+    <string name="auth_signin_toolbar_title">Sign-in to HomeBase</string>
     <string name="auth_signin_title">Welcome back</string>
     <string name="auth_signin_subtitle">Sign in with a passkey or receive a one-time code by email.</string>
     <string name="auth_signin_label_identifier">Email or username</string>
@@ -76,6 +77,9 @@
     <string name="auth_signin_action_send_code">Send sign-in code</string>
     <string name="auth_signin_action_sending_code">Sending code…</string>
     <string name="auth_signin_action_signup">Sign Up</string>
+    <string name="auth_signin_label_no_account">Don't have an account?</string>
+
+    <string name="cd_auth_signin_navigate_home">Home</string>
 
     <!-- Member List -->
     <string name="member_list_title">Members</string>

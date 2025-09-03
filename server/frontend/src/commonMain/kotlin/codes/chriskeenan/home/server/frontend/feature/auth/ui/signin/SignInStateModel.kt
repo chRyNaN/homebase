@@ -17,3 +17,6 @@ internal val SignInStateModel.isIdentifierEnabled: Boolean
 
 internal val SignInStateModel.isSubmitEnabled: Boolean
     inline get() = !isLoading && !isSigningIn && identifier.isValid
+
+internal val SignInStateModel.isNavigationEnabled: Boolean
+    inline get() = !isLoading && !isSigningIn

@@ -18,7 +18,9 @@ internal fun NavGraphBuilder.signIn() {
 
         CompositionLocalProvider(LocalFrontendFeatureComponent provides featureComponent) {
             SignInRoute(
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize(),
+                onNavigateToSignUp = {},
+                onNavigateToHome = {},
             )
         }
     }
