@@ -8,6 +8,8 @@ import codes.chriskeenan.home.server.frontend.viewmodel.featureViewModel
 
 @Composable
 internal fun LandingRoute(
+    onSignIn: () -> Unit,
+    onSignUp: () -> Unit,
     viewModel: LandingViewModel = featureViewModel<LandingViewModel, LandingViewModel.Factory> { factory ->
         factory.create()
     },
@@ -17,6 +19,8 @@ internal fun LandingRoute(
 
     LandingScreen(
         state = state,
-        modifier = modifier
+        modifier = modifier,
+        onSignIn = onSignIn,
+        onSignUp = onSignUp,
     )
 }

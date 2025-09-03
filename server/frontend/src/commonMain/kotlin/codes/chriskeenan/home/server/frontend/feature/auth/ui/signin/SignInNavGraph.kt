@@ -7,6 +7,8 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import codes.chriskeenan.home.server.frontend.di.LocalFrontendFeatureComponent
 import codes.chriskeenan.home.server.frontend.feature.auth.SignInDestination
+import codes.chriskeenan.home.server.frontend.feature.auth.SignUpDestination
+import codes.chriskeenan.home.server.frontend.feature.landing.LandingDestination
 import codes.chriskeenan.home.server.frontend.navigation.LocalNavController
 
 internal fun NavGraphBuilder.signIn() {
@@ -19,8 +21,16 @@ internal fun NavGraphBuilder.signIn() {
         CompositionLocalProvider(LocalFrontendFeatureComponent provides featureComponent) {
             SignInRoute(
                 modifier = Modifier.fillMaxSize(),
-                onNavigateToSignUp = {},
-                onNavigateToHome = {},
+                onNavigateToSignUp = {
+                    navController.navigate(SignUpDestination)
+                },
+                onNavigateToHome = {
+                    navController.navigate(LandingDestination) {
+                        popUpTo(LandingDestination) {
+                            inclusive = true
+                        }
+                    }
+                },
             )
         }
     }

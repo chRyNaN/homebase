@@ -8,6 +8,7 @@ import codes.chriskeenan.home.server.frontend.viewmodel.featureViewModel
 
 @Composable
 internal fun ConsentRoute(
+    onNavigateToHome: () -> Unit,
     viewModel: ConsentViewModel = featureViewModel<ConsentViewModel, ConsentViewModel.Factory> { factory ->
         factory.create()
     },
@@ -18,8 +19,6 @@ internal fun ConsentRoute(
     ConsentScreen(
         state = state,
         modifier = modifier,
-        onNavigateToHome = {
-
-        }
+        onNavigateToHome = onNavigateToHome,
     )
 }

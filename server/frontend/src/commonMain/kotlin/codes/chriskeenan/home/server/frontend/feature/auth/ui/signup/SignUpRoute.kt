@@ -8,6 +8,7 @@ import codes.chriskeenan.home.server.frontend.viewmodel.featureViewModel
 
 @Composable
 internal fun SignUpRoute(
+    onNavigateToHome: () -> Unit,
     viewModel: SignUpViewModel = featureViewModel<SignUpViewModel, SignUpViewModel.Factory> { factory ->
         factory.create()
     },
@@ -18,6 +19,6 @@ internal fun SignUpRoute(
     SignUpScreen(
         state = state,
         modifier = modifier,
-        onNavigateToHome = {}
+        onNavigateToHome = onNavigateToHome,
     )
 }

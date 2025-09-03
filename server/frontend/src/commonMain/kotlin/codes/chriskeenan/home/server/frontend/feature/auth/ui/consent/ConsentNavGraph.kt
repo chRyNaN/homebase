@@ -7,6 +7,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import codes.chriskeenan.home.server.frontend.di.LocalFrontendFeatureComponent
 import codes.chriskeenan.home.server.frontend.feature.auth.ConsentDestination
+import codes.chriskeenan.home.server.frontend.feature.landing.LandingDestination
 import codes.chriskeenan.home.server.frontend.navigation.LocalNavController
 
 internal fun NavGraphBuilder.consent() {
@@ -18,7 +19,14 @@ internal fun NavGraphBuilder.consent() {
 
         CompositionLocalProvider(LocalFrontendFeatureComponent provides featureComponent) {
             ConsentRoute(
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize(),
+                onNavigateToHome = {
+                    navController.navigate(LandingDestination) {
+                        popUpTo(LandingDestination) {
+                            inclusive = true
+                        }
+                    }
+                },
             )
         }
     }

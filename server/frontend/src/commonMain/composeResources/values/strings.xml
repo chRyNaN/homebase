@@ -3,16 +3,13 @@
 
     <string name="app_name">Home Base</string>
 
-    <string name="landing_header">Welcome Home.</string>
-    <string name="landing_subtitle">Your private smart home hub — securely connect to your services and control your
-        home from anywhere.
-    </string>
-    <string name="landing_host_label">Enter Home Domain</string>
-    <string name="landing_host_placeholder">home.example.com</string>
-    <string name="landing_action_login">Log in</string>
+    <string name="landing_header">Welcome to </string>
+    <string name="landing_subtitle">Your private smart home hub and home management — securely connect to your services and control your home from anywhere.</string>
+    <string name="landing_action_signin">Sign in</string>
+    <string name="landing_action_signup">Sign up</string>
 
     <!-- Auth / Sign Up -->
-    <string name="auth_signup_toolbar_title">Sign Up</string>
+    <string name="auth_signup_toolbar_title">Sign up</string>
     <string name="auth_signup_label_email">Email</string>
     <string name="auth_signup_label_username">Username</string>
     <string name="auth_signup_label_display_name_optional">Display name (optional)</string>
@@ -50,7 +47,7 @@
 
 
     <!-- Auth / Sign In -->
-    <string name="auth_signin_toolbar_title">Sign-in to HomeBase</string>
+    <string name="auth_signin_toolbar_title">Sign in to Home Base</string>
     <string name="auth_signin_title">Welcome back</string>
     <string name="auth_signin_subtitle">Sign in with a passkey or receive a one-time code by email.</string>
     <string name="auth_signin_label_identifier">Email or username</string>

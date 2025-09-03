@@ -6,6 +6,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import codes.chriskeenan.home.server.frontend.di.LocalFrontendFeatureComponent
+import codes.chriskeenan.home.server.frontend.feature.auth.SignInDestination
 import codes.chriskeenan.home.server.frontend.navigation.LocalNavController
 
 public fun NavGraphBuilder.landing() {
@@ -17,7 +18,13 @@ public fun NavGraphBuilder.landing() {
 
         CompositionLocalProvider(LocalFrontendFeatureComponent provides featureComponent) {
             LandingRoute(
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize(),
+                onSignIn = {
+                    navController.navigate(SignInDestination)
+                },
+                onSignUp = {
+                    navController.navigate(SignInDestination)
+                },
             )
         }
     }
