@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.server.frontend.feature.auth.ui
+package codes.chriskeenan.home.server.frontend.feature.auth.ui.signin.composable
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -19,13 +19,15 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.AlternateEmail
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,29 +42,38 @@ import codes.chriskeenan.home.client.core.ui.theme.ambientBrandBackground
 import codes.chriskeenan.home.client.core.ui.theme.isInDarkTheme
 import codes.chriskeenan.home.client.core.ui.composable.GradientButton
 import codes.chriskeenan.home.client.core.ui.model.TextFieldStateModel
+import home.server.frontend.generated.resources.auth_signin_action_send_code
+import home.server.frontend.generated.resources.auth_signin_action_sending_code
+import home.server.frontend.generated.resources.auth_signin_action_use_passkey
+import home.server.frontend.generated.resources.auth_signin_action_using_passkey
+import home.server.frontend.generated.resources.auth_signin_label_identifier
+import home.server.frontend.generated.resources.auth_signin_placeholder_identifier
 import home.server.frontend.generated.resources.Res
-import home.server.frontend.generated.resources.auth_otp_action_verify
-import home.server.frontend.generated.resources.auth_otp_action_verifying
-import home.server.frontend.generated.resources.auth_otp_hint_code_digits
-import home.server.frontend.generated.resources.auth_otp_label_code
+import home.server.frontend.generated.resources.auth_signin_subtitle
+import home.server.frontend.generated.resources.auth_signin_title
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * A self-contained OTP code verification form.
+ * A self-contained Sign-In form composable.
  *
- * Stateless regarding field values; the caller owns state and validation.
+ * Stateless: caller provides the identifier state, and controls button enablement and loading flags.
+ * Recommended: set passkey as the primary action and provide "send code" as a clear fallback.
  */
 @Composable
-public fun OtpCodeForm(
-    code: TextFieldStateModel,
-    onCodeChange: (TextFieldValue) -> Unit,
-    onSubmit: () -> Unit,
+public fun SignInForm(
+    identifier: TextFieldStateModel,
+    onIdentifierChange: (TextFieldValue) -> Unit,
+    onUsePasskey: () -> Unit,
+    onSendCode: () -> Unit,
     modifier: Modifier = Modifier,
-    isLoading: Boolean = false,
-    isSubmitEnabled: Boolean = true,
-    title: String = "Verify your email",
-    maxCount: Int = 6,
-    subtitle: String? = null,
+    isPasskeyAvailable: Boolean = true,
+    isLoadingPasskey: Boolean = false,
+    isLoadingSendCode: Boolean = false,
+    isSendCodeEnabled: Boolean = true,
+    title: String = stringResource(Res.string.auth_signin_title),
+    subtitle: String? = stringResource(Res.string.auth_signin_subtitle),
+    toggleLinkLabel: String? = null,
+    onToggleClick: (() -> Unit)? = null,
 ) {
     val cs = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(24.dp)
@@ -73,6 +84,18 @@ public fun OtpCodeForm(
             .ambientBrandBackground(darkTheme = HomeTheme.isInDarkTheme()),
         contentAlignment = Alignment.Center
     ) {
+        // Optional toggle action (e.g., switch to Sign Up)
+        if (!toggleLinkLabel.isNullOrBlank() && onToggleClick != null) {
+            TextButton(
+                onClick = onToggleClick,
+                enabled = !(isLoadingPasskey || isLoadingSendCode),
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(16.dp)
+            ) {
+                Text(text = toggleLinkLabel)
+            }
+        }
         val scroll = rememberScrollState()
 
         AnimatedVisibility(
@@ -119,44 +142,59 @@ public fun OtpCodeForm(
 
                     Spacer(Modifier.height(20.dp))
 
-                    // OTP Code
+                    // Identifier: email or username
                     OutlinedTextField(
                         modifier = Modifier.fillMaxWidth(),
-                        value = code.value,
-                        onValueChange = { newValue ->
-                            // Allow only digits, up to a sensible max (e.g., 6)
-                            val filtered = newValue.text.filter { it.isDigit() }.take(maxCount)
-                            val adjusted = if (filtered == newValue.text) newValue else newValue.copy(text = filtered)
-                            onCodeChange(adjusted)
-                        },
-                        leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null) },
-                        label = { Text(stringResource(Res.string.auth_otp_label_code)) },
-                        placeholder = { Text(stringResource(Res.string.auth_otp_hint_code_digits)) },
-                        supportingText = code.supporting?.let { supportingText ->
+                        value = identifier.value,
+                        onValueChange = onIdentifierChange,
+                        leadingIcon = { Icon(Icons.Default.AlternateEmail, contentDescription = null) },
+                        label = { Text(stringResource(Res.string.auth_signin_label_identifier)) },
+                        placeholder = { Text(stringResource(Res.string.auth_signin_placeholder_identifier)) },
+                        supportingText = identifier.supporting?.let { supportingText ->
                             @Composable { Text(supportingText) }
                         },
-                        isError = code.isError,
+                        isError = identifier.isError,
                         singleLine = true,
-                        enabled = !isLoading,
+                        enabled = !(isLoadingPasskey || isLoadingSendCode),
                         keyboardOptions = KeyboardOptions(
-                            keyboardType = KeyboardType.NumberPassword,
+                            keyboardType = KeyboardType.Email,
                             imeAction = ImeAction.Done
                         ),
-                        keyboardActions = KeyboardActions(onDone = { if (isSubmitEnabled && !isLoading) onSubmit() })
+                        keyboardActions = KeyboardActions(
+                            onDone = {
+                                if (isPasskeyAvailable && !isLoadingPasskey && !isLoadingSendCode) onUsePasskey()
+                            }
+                        )
                     )
 
                     Spacer(Modifier.height(20.dp))
 
+                    // Primary: Use passkey
                     GradientButton(
-                        onClick = onSubmit,
-                        enabled = isSubmitEnabled && !isLoading,
+                        onClick = onUsePasskey,
+                        enabled = isPasskeyAvailable && !isLoadingPasskey && !isLoadingSendCode,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = 4.dp)
                     ) {
                         Text(
-                            text = if (isLoading) stringResource(Res.string.auth_otp_action_verifying)
-                            else stringResource(Res.string.auth_otp_action_verify)
+                            text = if (isLoadingPasskey) stringResource(Res.string.auth_signin_action_using_passkey)
+                            else stringResource(Res.string.auth_signin_action_use_passkey)
+                        )
+                    }
+
+                    Spacer(Modifier.height(12.dp))
+
+                    // Secondary: Send one-time code via email
+                    OutlinedButton(
+                        onClick = onSendCode,
+                        enabled = isSendCodeEnabled && !isLoadingSendCode && !isLoadingPasskey,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                    ) {
+                        Text(
+                            text = if (isLoadingSendCode) stringResource(Res.string.auth_signin_action_sending_code)
+                            else stringResource(Res.string.auth_signin_action_send_code)
                         )
                     }
 

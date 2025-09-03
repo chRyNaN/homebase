@@ -6,7 +6,7 @@ import androidx.compose.ui.Modifier
 import codes.chriskeenan.home.client.core.ui.theme.HomeTheme
 import codes.chriskeenan.home.client.core.ui.model.TextFieldStateModel
 import codes.chriskeenan.home.client.core.ui.tooling.Preview
-import codes.chriskeenan.home.server.frontend.feature.auth.ui.OtpCodeForm
+import codes.chriskeenan.home.server.frontend.feature.auth.ui.verify.composable.OtpCodeForm
 
 @Preview
 @Composable

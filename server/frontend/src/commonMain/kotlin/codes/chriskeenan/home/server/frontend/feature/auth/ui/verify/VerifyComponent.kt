@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.server.frontend.feature.auth
+package codes.chriskeenan.home.server.frontend.feature.auth.ui.verify
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -12,27 +12,27 @@ import me.tatarka.inject.annotations.Provides
 
 @Component
 @FrontendFeatureScoped
-internal abstract class AuthComponent internal constructor(
+internal abstract class VerifyComponent internal constructor(
     @Component val applicationComponent: FrontendApplicationComponent,
     @get:Provides val navController: NavHostController
-) : FrontendFeatureComponent<AuthViewModel.Factory>() {
+) : FrontendFeatureComponent<VerifyViewModel.Factory>() {
 
     companion object
 }
 
-internal expect fun AuthComponent.Companion.create(
+internal expect fun VerifyComponent.Companion.create(
     applicationComponent: FrontendApplicationComponent,
     navController: NavHostController
-): AuthComponent
+): VerifyComponent
 
 @Composable
-internal fun rememberAuthComponent(
+internal fun rememberVerifyComponent(
     navController: NavHostController,
-): AuthComponent {
+): VerifyComponent {
     val applicationComponent = LocalFrontendApplicationComponent.current
 
     return remember(applicationComponent, navController) {
-        AuthComponent.create(
+        VerifyComponent.create(
             applicationComponent = applicationComponent,
             navController = navController,
         )

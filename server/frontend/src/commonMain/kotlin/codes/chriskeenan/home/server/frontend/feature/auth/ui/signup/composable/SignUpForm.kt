@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.server.frontend.feature.auth.ui
+package codes.chriskeenan.home.server.frontend.feature.auth.ui.signup.composable
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -20,11 +20,12 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AlternateEmail
+import androidx.compose.material.icons.filled.Badge
+import androidx.compose.material.icons.filled.Email
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -42,39 +43,39 @@ import codes.chriskeenan.home.client.core.ui.theme.ambientBrandBackground
 import codes.chriskeenan.home.client.core.ui.theme.isInDarkTheme
 import codes.chriskeenan.home.client.core.ui.composable.GradientButton
 import codes.chriskeenan.home.client.core.ui.model.TextFieldStateModel
-import home.server.frontend.generated.resources.auth_signin_action_send_code
-import home.server.frontend.generated.resources.auth_signin_action_sending_code
-import home.server.frontend.generated.resources.auth_signin_action_use_passkey
-import home.server.frontend.generated.resources.auth_signin_action_using_passkey
-import home.server.frontend.generated.resources.auth_signin_label_identifier
-import home.server.frontend.generated.resources.auth_signin_placeholder_identifier
 import home.server.frontend.generated.resources.Res
-import home.server.frontend.generated.resources.auth_signin_subtitle
-import home.server.frontend.generated.resources.auth_signin_title
+import home.server.frontend.generated.resources.auth_signup_label_display_name_optional
+import home.server.frontend.generated.resources.auth_signup_label_email
+import home.server.frontend.generated.resources.auth_signup_label_username
+import home.server.frontend.generated.resources.auth_signup_action_signing_up
+import home.server.frontend.generated.resources.auth_signup_action_sign_up
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * A self-contained Sign-In form composable.
+ * A self-contained Sign-Up form composable.
  *
- * Stateless: caller provides the identifier state, and controls button enablement and loading flags.
- * Recommended: set passkey as the primary action and provide "send code" as a clear fallback.
+ * Stateless regarding the actual field values; caller owns state and validation.
+ * No automatic defaulting is performed; username suggestions or defaults should be
+ * handled by the caller (e.g., ViewModel) if desired.
  */
 @Composable
-public fun SignInForm(
-    identifier: TextFieldStateModel,
-    onIdentifierChange: (TextFieldValue) -> Unit,
-    onUsePasskey: () -> Unit,
-    onSendCode: () -> Unit,
+public fun SignUpForm(
+    email: TextFieldStateModel,
+    username: TextFieldStateModel,
+    displayName: TextFieldStateModel,
+    onEmailChange: (TextFieldValue) -> Unit,
+    onUsernameChange: (TextFieldValue) -> Unit,
+    onDisplayNameChange: (TextFieldValue) -> Unit,
+    onSignUp: () -> Unit,
     modifier: Modifier = Modifier,
-    isPasskeyAvailable: Boolean = true,
-    isLoadingPasskey: Boolean = false,
-    isLoadingSendCode: Boolean = false,
-    isSendCodeEnabled: Boolean = true,
-    title: String = stringResource(Res.string.auth_signin_title),
-    subtitle: String? = stringResource(Res.string.auth_signin_subtitle),
+    isLoading: Boolean = false,
+    isSignUpEnabled: Boolean = true,
+    title: String = "Create your account",
+    subtitle: String? = null,
     toggleLinkLabel: String? = null,
     onToggleClick: (() -> Unit)? = null,
 ) {
+
     val cs = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(24.dp)
 
@@ -84,11 +85,11 @@ public fun SignInForm(
             .ambientBrandBackground(darkTheme = HomeTheme.isInDarkTheme()),
         contentAlignment = Alignment.Center
     ) {
-        // Optional toggle action (e.g., switch to Sign Up)
+        // Optional toggle action (e.g., switch to Sign In)
         if (!toggleLinkLabel.isNullOrBlank() && onToggleClick != null) {
             TextButton(
                 onClick = onToggleClick,
-                enabled = !(isLoadingPasskey || isLoadingSendCode),
+                enabled = !isLoading,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .padding(16.dp)
@@ -142,65 +143,90 @@ public fun SignInForm(
 
                     Spacer(Modifier.height(20.dp))
 
-                    // Identifier: email or username
+                    // Email
                     OutlinedTextField(
                         modifier = Modifier.fillMaxWidth(),
-                        value = identifier.value,
-                        onValueChange = onIdentifierChange,
-                        leadingIcon = { Icon(Icons.Default.AlternateEmail, contentDescription = null) },
-                        label = { Text(stringResource(Res.string.auth_signin_label_identifier)) },
-                        placeholder = { Text(stringResource(Res.string.auth_signin_placeholder_identifier)) },
-                        supportingText = identifier.supporting?.let { supportingText ->
+                        value = email.value,
+                        onValueChange = onEmailChange,
+                        leadingIcon = { Icon(Icons.Default.Email, contentDescription = null) },
+                        label = { Text(stringResource(Res.string.auth_signup_label_email)) },
+                        supportingText = email.supporting?.let { supportingText ->
                             @Composable { Text(supportingText) }
                         },
-                        isError = identifier.isError,
+                        isError = email.isError,
                         singleLine = true,
-                        enabled = !(isLoadingPasskey || isLoadingSendCode),
+                        enabled = !isLoading,
                         keyboardOptions = KeyboardOptions(
                             keyboardType = KeyboardType.Email,
+                            imeAction = ImeAction.Next
+                        ),
+                        keyboardActions = KeyboardActions(onNext = { /* move focus via default */ })
+                    )
+
+                    Spacer(Modifier.height(12.dp))
+
+                    // Username
+                    OutlinedTextField(
+                        modifier = Modifier.fillMaxWidth(),
+                        value = username.value,
+                        onValueChange = onUsernameChange,
+                        leadingIcon = { Icon(Icons.Default.AlternateEmail, contentDescription = null) },
+                        label = { Text(stringResource(Res.string.auth_signup_label_username)) },
+                        supportingText = username.supporting?.let { supportingText ->
+                            @Composable { Text(supportingText) }
+                        },
+                        isError = username.isError,
+                        singleLine = true,
+                        enabled = !isLoading,
+                        keyboardOptions = KeyboardOptions(
+                            keyboardType = KeyboardType.Ascii,
+                            imeAction = ImeAction.Next
+                        ),
+                        keyboardActions = KeyboardActions(onNext = { /* move focus via default */ })
+                    )
+
+                    Spacer(Modifier.height(12.dp))
+
+                    // Display name (optional)
+                    OutlinedTextField(
+                        modifier = Modifier.fillMaxWidth(),
+                        value = displayName.value,
+                        onValueChange = onDisplayNameChange,
+                        leadingIcon = { Icon(Icons.Default.Badge, contentDescription = null) },
+                        label = { Text(stringResource(Res.string.auth_signup_label_display_name_optional)) },
+                        supportingText = displayName.supporting?.let { supportingText ->
+                            @Composable { Text(supportingText) }
+                        },
+                        isError = displayName.isError,
+                        singleLine = true,
+                        enabled = !isLoading,
+                        keyboardOptions = KeyboardOptions(
+                            keyboardType = KeyboardType.Text,
                             imeAction = ImeAction.Done
                         ),
-                        keyboardActions = KeyboardActions(
-                            onDone = {
-                                if (isPasskeyAvailable && !isLoadingPasskey && !isLoadingSendCode) onUsePasskey()
-                            }
-                        )
+                        keyboardActions = KeyboardActions(onDone = { if (isSignUpEnabled && !isLoading) onSignUp() })
                     )
 
                     Spacer(Modifier.height(20.dp))
 
-                    // Primary: Use passkey
                     GradientButton(
-                        onClick = onUsePasskey,
-                        enabled = isPasskeyAvailable && !isLoadingPasskey && !isLoadingSendCode,
+                        onClick = onSignUp,
+                        enabled = isSignUpEnabled && !isLoading,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = 4.dp)
                     ) {
                         Text(
-                            text = if (isLoadingPasskey) stringResource(Res.string.auth_signin_action_using_passkey)
-                            else stringResource(Res.string.auth_signin_action_use_passkey)
-                        )
-                    }
-
-                    Spacer(Modifier.height(12.dp))
-
-                    // Secondary: Send one-time code via email
-                    OutlinedButton(
-                        onClick = onSendCode,
-                        enabled = isSendCodeEnabled && !isLoadingSendCode && !isLoadingPasskey,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                    ) {
-                        Text(
-                            text = if (isLoadingSendCode) stringResource(Res.string.auth_signin_action_sending_code)
-                            else stringResource(Res.string.auth_signin_action_send_code)
+                            text = if (isLoading) stringResource(Res.string.auth_signup_action_signing_up)
+                            else stringResource(Res.string.auth_signup_action_sign_up)
                         )
                     }
 
                     Spacer(Modifier.height(4.dp))
 
-                    // Reserved space for helper/validation messages from caller
+                    // TODO:
+                    // Subtle helper text area (left to caller for validation messaging)
+                    // This space keeps layout stable across platforms.
                     Text(
                         text = "",
                         style = MaterialTheme.typography.bodySmall,

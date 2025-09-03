@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.server.frontend.feature.auth
+package codes.chriskeenan.home.server.frontend.feature.auth.ui.verify
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -7,15 +7,15 @@ import androidx.compose.ui.Modifier
 import codes.chriskeenan.home.server.frontend.viewmodel.featureViewModel
 
 @Composable
-internal fun AuthRoute(
-    viewModel: AuthViewModel = featureViewModel<AuthViewModel, AuthViewModel.Factory> { factory ->
+internal fun VerifyRoute(
+    viewModel: VerifyViewModel = featureViewModel<VerifyViewModel, VerifyViewModel.Factory> { factory ->
         factory.create()
     },
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.uiState.current.collectAsState()
 
-    AuthScreen(
+    VerifyScreen(
         state = state,
         modifier = modifier
     )

@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.server.frontend.feature.auth.ui
+package codes.chriskeenan.home.server.frontend.feature.auth.ui.verify.composable
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -19,16 +19,13 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AlternateEmail
-import androidx.compose.material.icons.filled.Badge
-import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -44,38 +41,29 @@ import codes.chriskeenan.home.client.core.ui.theme.isInDarkTheme
 import codes.chriskeenan.home.client.core.ui.composable.GradientButton
 import codes.chriskeenan.home.client.core.ui.model.TextFieldStateModel
 import home.server.frontend.generated.resources.Res
-import home.server.frontend.generated.resources.auth_signup_label_display_name_optional
-import home.server.frontend.generated.resources.auth_signup_label_email
-import home.server.frontend.generated.resources.auth_signup_label_username
-import home.server.frontend.generated.resources.auth_signup_action_signing_up
-import home.server.frontend.generated.resources.auth_signup_action_sign_up
+import home.server.frontend.generated.resources.auth_otp_action_verify
+import home.server.frontend.generated.resources.auth_otp_action_verifying
+import home.server.frontend.generated.resources.auth_otp_hint_code_digits
+import home.server.frontend.generated.resources.auth_otp_label_code
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * A self-contained Sign-Up form composable.
+ * A self-contained OTP code verification form.
  *
- * Stateless regarding the actual field values; caller owns state and validation.
- * No automatic defaulting is performed; username suggestions or defaults should be
- * handled by the caller (e.g., ViewModel) if desired.
+ * Stateless regarding field values; the caller owns state and validation.
  */
 @Composable
-public fun SignUpForm(
-    email: TextFieldStateModel,
-    username: TextFieldStateModel,
-    displayName: TextFieldStateModel,
-    onEmailChange: (TextFieldValue) -> Unit,
-    onUsernameChange: (TextFieldValue) -> Unit,
-    onDisplayNameChange: (TextFieldValue) -> Unit,
-    onSignUp: () -> Unit,
+public fun OtpCodeForm(
+    code: TextFieldStateModel,
+    onCodeChange: (TextFieldValue) -> Unit,
+    onSubmit: () -> Unit,
     modifier: Modifier = Modifier,
     isLoading: Boolean = false,
-    isSignUpEnabled: Boolean = true,
-    title: String = "Create your account",
+    isSubmitEnabled: Boolean = true,
+    title: String = "Verify your email",
+    maxCount: Int = 6,
     subtitle: String? = null,
-    toggleLinkLabel: String? = null,
-    onToggleClick: (() -> Unit)? = null,
 ) {
-
     val cs = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(24.dp)
 
@@ -85,18 +73,6 @@ public fun SignUpForm(
             .ambientBrandBackground(darkTheme = HomeTheme.isInDarkTheme()),
         contentAlignment = Alignment.Center
     ) {
-        // Optional toggle action (e.g., switch to Sign In)
-        if (!toggleLinkLabel.isNullOrBlank() && onToggleClick != null) {
-            TextButton(
-                onClick = onToggleClick,
-                enabled = !isLoading,
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(16.dp)
-            ) {
-                Text(text = toggleLinkLabel)
-            }
-        }
         val scroll = rememberScrollState()
 
         AnimatedVisibility(
@@ -143,90 +119,50 @@ public fun SignUpForm(
 
                     Spacer(Modifier.height(20.dp))
 
-                    // Email
+                    // OTP Code
                     OutlinedTextField(
                         modifier = Modifier.fillMaxWidth(),
-                        value = email.value,
-                        onValueChange = onEmailChange,
-                        leadingIcon = { Icon(Icons.Default.Email, contentDescription = null) },
-                        label = { Text(stringResource(Res.string.auth_signup_label_email)) },
-                        supportingText = email.supporting?.let { supportingText ->
+                        value = code.value,
+                        onValueChange = { newValue ->
+                            // Allow only digits, up to a sensible max (e.g., 6)
+                            val filtered = newValue.text.filter { it.isDigit() }.take(maxCount)
+                            val adjusted = if (filtered == newValue.text) newValue else newValue.copy(text = filtered)
+                            onCodeChange(adjusted)
+                        },
+                        leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null) },
+                        label = { Text(stringResource(Res.string.auth_otp_label_code)) },
+                        placeholder = { Text(stringResource(Res.string.auth_otp_hint_code_digits)) },
+                        supportingText = code.supporting?.let { supportingText ->
                             @Composable { Text(supportingText) }
                         },
-                        isError = email.isError,
+                        isError = code.isError,
                         singleLine = true,
                         enabled = !isLoading,
                         keyboardOptions = KeyboardOptions(
-                            keyboardType = KeyboardType.Email,
-                            imeAction = ImeAction.Next
-                        ),
-                        keyboardActions = KeyboardActions(onNext = { /* move focus via default */ })
-                    )
-
-                    Spacer(Modifier.height(12.dp))
-
-                    // Username
-                    OutlinedTextField(
-                        modifier = Modifier.fillMaxWidth(),
-                        value = username.value,
-                        onValueChange = onUsernameChange,
-                        leadingIcon = { Icon(Icons.Default.AlternateEmail, contentDescription = null) },
-                        label = { Text(stringResource(Res.string.auth_signup_label_username)) },
-                        supportingText = username.supporting?.let { supportingText ->
-                            @Composable { Text(supportingText) }
-                        },
-                        isError = username.isError,
-                        singleLine = true,
-                        enabled = !isLoading,
-                        keyboardOptions = KeyboardOptions(
-                            keyboardType = KeyboardType.Ascii,
-                            imeAction = ImeAction.Next
-                        ),
-                        keyboardActions = KeyboardActions(onNext = { /* move focus via default */ })
-                    )
-
-                    Spacer(Modifier.height(12.dp))
-
-                    // Display name (optional)
-                    OutlinedTextField(
-                        modifier = Modifier.fillMaxWidth(),
-                        value = displayName.value,
-                        onValueChange = onDisplayNameChange,
-                        leadingIcon = { Icon(Icons.Default.Badge, contentDescription = null) },
-                        label = { Text(stringResource(Res.string.auth_signup_label_display_name_optional)) },
-                        supportingText = displayName.supporting?.let { supportingText ->
-                            @Composable { Text(supportingText) }
-                        },
-                        isError = displayName.isError,
-                        singleLine = true,
-                        enabled = !isLoading,
-                        keyboardOptions = KeyboardOptions(
-                            keyboardType = KeyboardType.Text,
+                            keyboardType = KeyboardType.NumberPassword,
                             imeAction = ImeAction.Done
                         ),
-                        keyboardActions = KeyboardActions(onDone = { if (isSignUpEnabled && !isLoading) onSignUp() })
+                        keyboardActions = KeyboardActions(onDone = { if (isSubmitEnabled && !isLoading) onSubmit() })
                     )
 
                     Spacer(Modifier.height(20.dp))
 
                     GradientButton(
-                        onClick = onSignUp,
-                        enabled = isSignUpEnabled && !isLoading,
+                        onClick = onSubmit,
+                        enabled = isSubmitEnabled && !isLoading,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = 4.dp)
                     ) {
                         Text(
-                            text = if (isLoading) stringResource(Res.string.auth_signup_action_signing_up)
-                            else stringResource(Res.string.auth_signup_action_sign_up)
+                            text = if (isLoading) stringResource(Res.string.auth_otp_action_verifying)
+                            else stringResource(Res.string.auth_otp_action_verify)
                         )
                     }
 
                     Spacer(Modifier.height(4.dp))
 
-                    // TODO:
-                    // Subtle helper text area (left to caller for validation messaging)
-                    // This space keeps layout stable across platforms.
+                    // Reserved space for helper/validation messages from caller
                     Text(
                         text = "",
                         style = MaterialTheme.typography.bodySmall,

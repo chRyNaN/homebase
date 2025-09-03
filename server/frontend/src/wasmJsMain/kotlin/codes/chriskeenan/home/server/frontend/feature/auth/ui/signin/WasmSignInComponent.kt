@@ -1,12 +1,12 @@
-package codes.chriskeenan.home.server.frontend.feature.auth
+package codes.chriskeenan.home.server.frontend.feature.auth.ui.signin
 
 import androidx.navigation.NavHostController
 import codes.chriskeenan.home.server.frontend.di.FrontendApplicationComponent
 
-internal actual fun AuthComponent.Companion.create(
+internal actual fun SignInComponent.Companion.create(
     applicationComponent: FrontendApplicationComponent,
     navController: NavHostController
-): AuthComponent = AuthComponent::class.create(
+): SignInComponent = SignInComponent::class.create(
     applicationComponent = applicationComponent,
     navController = navController,
 )

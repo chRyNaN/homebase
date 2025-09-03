@@ -1,11 +1,11 @@
-package codes.chriskeenan.home.server.frontend.feature.auth
+package codes.chriskeenan.home.server.frontend.feature.auth.ui.verify
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
 @Composable
-internal fun AuthScreen(
-    state: AuthStateModel,
+internal fun VerifyScreen(
+    state: VerifyStateModel,
     modifier: Modifier = Modifier,
 ) {
 
