@@ -18,3 +18,6 @@ public data object SignUpDestination : AuthDestination()
 
 @Serializable
 public data object VerifyDestination : AuthDestination()
+
+@Serializable
+public data object ConsentDestination : AuthDestination()
