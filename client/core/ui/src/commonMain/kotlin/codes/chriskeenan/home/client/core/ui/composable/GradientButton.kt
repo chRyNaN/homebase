@@ -12,6 +12,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.unit.dp
 import codes.chriskeenan.home.client.core.ui.theme.HomeTheme
@@ -20,11 +21,10 @@ import codes.chriskeenan.home.client.core.ui.theme.HomeTheme
 public fun GradientButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    cornerRadius: Int = 14,
+    shape: Shape = RoundedCornerShape(12.dp),
     enabled: Boolean = true,
     content: @Composable RowScope.() -> Unit = {}
 ) {
-    val shape = RoundedCornerShape(cornerRadius.dp)
     val brush: Brush =
         // In preview, ensure we still paint a visible gradient
         if (LocalInspectionMode.current) {

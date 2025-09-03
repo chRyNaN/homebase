@@ -5,10 +5,11 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
+import codes.chriskeenan.home.client.core.ui.theme.HomeTheme
 import codes.chriskeenan.home.server.frontend.di.FrontendApplicationComponent
 import codes.chriskeenan.home.server.frontend.di.LocalFrontendApplicationComponent
+import codes.chriskeenan.home.server.frontend.feature.auth.AuthDestination
 import codes.chriskeenan.home.server.frontend.feature.auth.auth
-import codes.chriskeenan.home.server.frontend.feature.landing.LandingDestination
 import codes.chriskeenan.home.server.frontend.feature.landing.landing
 import codes.chriskeenan.home.server.frontend.navigation.LocalNavController
 
@@ -23,13 +24,15 @@ public fun FrontendApp(
         LocalFrontendApplicationComponent provides applicationComponent,
         LocalNavController provides navController,
     ) {
-        NavHost(
-            modifier = modifier,
-            navController = navController,
-            startDestination = LandingDestination
-        ) {
-            auth()
-            landing()
+        HomeTheme {
+            NavHost(
+                modifier = modifier,
+                navController = navController,
+                startDestination = AuthDestination.Graph
+            ) {
+                auth()
+                landing()
+            }
         }
     }
 }

@@ -17,6 +17,10 @@ internal fun SignInRoute(
 
     SignInScreen(
         state = state,
-        modifier = modifier
+        modifier = modifier,
+        onIdentifierChange = viewModel::updateIdentifier,
+        onUsePasskey = { },
+        onSendCode = {},
+        onNavigateToSignUp = {}
     )
 }

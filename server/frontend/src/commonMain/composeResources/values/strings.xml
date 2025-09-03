@@ -15,7 +15,9 @@
     <string name="theme_preference_system">System</string>
 
     <string name="landing_header">Welcome Home.</string>
-    <string name="landing_subtitle">Your private smart home hub — securely connect to your services and control your home from anywhere.</string>
+    <string name="landing_subtitle">Your private smart home hub — securely connect to your services and control your
+        home from anywhere.
+    </string>
     <string name="landing_host_label">Enter Home Domain</string>
     <string name="landing_host_placeholder">home.example.com</string>
     <string name="landing_action_login">Log in</string>
@@ -23,7 +25,9 @@
     <string name="permission_rationale_action_dismiss">Not now</string>
     <string name="permission_rationale_action_confirm_open_settings">Open Settings</string>
     <string name="permission_rationale_action_confirm_allow">Allow</string>
-    <string name="permission_rationale_settings_label_denied">Permission was denied with “Don’t ask again”. You can enable it anytime in Settings.</string>
+    <string name="permission_rationale_settings_label_denied">Permission was denied with “Don’t ask again”. You can
+        enable it anytime in Settings.
+    </string>
     <string name="permission_rationale_settings_label">You can change this decision anytime in Settings.</string>
 
     <!-- Auth / Sign Up -->
@@ -33,29 +37,35 @@
     <string name="auth_signup_action_sign_up">Sign up</string>
     <string name="auth_signup_action_signing_up">Signing up…</string>
 
-    
+
     <!-- Auth / OTP Verification -->
     <string name="auth_otp_label_code">Verification code</string>
     <string name="auth_otp_action_verify">Verify</string>
     <string name="auth_otp_action_verifying">Verifying…</string>
     <string name="auth_otp_hint_code_digits">6-digit code</string>
 
-    
+
     <!-- Auth / Access Request -->
     <string name="auth_access_title_request">Request access</string>
-    <string name="auth_access_subtitle_request">This home is private. If you weren’t invited by an admin, you can request access. An admin will review your request.</string>
+    <string name="auth_access_subtitle_request">This home is private. If you weren’t invited by an admin, you can
+        request access. An admin will review your request.
+    </string>
     <string name="auth_access_action_request">Request access</string>
     <string name="auth_access_action_requesting">Requesting…</string>
 
     <string name="auth_access_title_pending">Waiting for approval</string>
-    <string name="auth_access_subtitle_pending">Your request has been sent. You’ll be notified when an admin approves or denies it.</string>
+    <string name="auth_access_subtitle_pending">Your request has been sent. You’ll be notified when an admin approves or
+        denies it.
+    </string>
     <string name="auth_access_action_refresh">Refresh status</string>
 
     <string name="auth_access_title_denied">Request denied</string>
-    <string name="auth_access_subtitle_denied">Your access request was denied. You can contact a home admin if you believe this is a mistake or try sending a new request.</string>
+    <string name="auth_access_subtitle_denied">Your access request was denied. You can contact a home admin if you
+        believe this is a mistake or try sending a new request.
+    </string>
     <string name="auth_access_action_try_again">Send a new request</string>
     <string name="auth_access_label_message_optional">Message to admins (optional)</string>
- 
+
     <!-- Auth / Sign In -->
     <string name="auth_signin_title">Welcome back</string>
     <string name="auth_signin_subtitle">Sign in with a passkey or receive a one-time code by email.</string>
@@ -65,8 +75,8 @@
     <string name="auth_signin_action_using_passkey">Waiting for passkey…</string>
     <string name="auth_signin_action_send_code">Send sign-in code</string>
     <string name="auth_signin_action_sending_code">Sending code…</string>
+    <string name="auth_signin_action_signup">Sign Up</string>
 
-    
     <!-- Member List -->
     <string name="member_list_title">Members</string>
     <string name="member_list_action_invite">Invite</string>
@@ -97,7 +107,7 @@
     <string name="member_list_confirm_body_revoke">Are you sure you want to revoke this invitation?</string>
 
     <string name="member_list_invited_timestamp">Invited • %1$s</string>
-    
+
     <!-- Settings -->
     <string name="settings_title">Settings</string>
     <string name="settings_section_home">Home</string>
@@ -109,7 +119,9 @@
     <string name="search_title">Searching…</string>
     <string name="search_hint_query">Search home, devices, people, and more</string>
     <string name="search_empty_title">Find anything</string>
-    <string name="search_empty_subtitle">Start typing to see suggestions, or search for devices, members, and settings.</string>
+    <string name="search_empty_subtitle">Start typing to see suggestions, or search for devices, members, and
+        settings.
+    </string>
     <string name="search_section_suggestions">Suggestions</string>
     <string name="search_section_results">Results</string>
     <string name="search_cd_back">Back</string>
@@ -119,7 +131,7 @@
     <string name="list_board_style_shopping">Shopping</string>
     <string name="list_board_style_checklist">Checklist</string>
     <string name="list_board_style_kanban">Kanban</string>
-    
+
     <!-- Lists / Create Board -->
     <string name="list_create_title">Create list</string>
     <string name="list_create_label_title">Title</string>
