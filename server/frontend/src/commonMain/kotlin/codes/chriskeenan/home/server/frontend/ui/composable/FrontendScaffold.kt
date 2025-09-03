@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.server.frontend.feature.auth.ui.composable
+package codes.chriskeenan.home.server.frontend.ui.composable
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.ScrollState

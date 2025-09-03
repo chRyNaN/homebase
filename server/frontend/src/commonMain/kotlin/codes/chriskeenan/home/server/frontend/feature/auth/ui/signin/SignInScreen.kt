@@ -45,7 +45,7 @@ import codes.chriskeenan.home.client.core.ui.composable.showError
 import codes.chriskeenan.home.client.core.ui.theme.HomeBaseTheme
 import codes.chriskeenan.home.client.core.ui.theme.ambientBrandBackground
 import codes.chriskeenan.home.client.core.ui.theme.isInDarkTheme
-import codes.chriskeenan.home.server.frontend.feature.auth.ui.composable.FrontendScaffold
+import codes.chriskeenan.home.server.frontend.ui.composable.FrontendScaffold
 import home.server.frontend.generated.resources.Res
 import home.server.frontend.generated.resources.auth_signin_action_send_code
 import home.server.frontend.generated.resources.auth_signin_action_sending_code
