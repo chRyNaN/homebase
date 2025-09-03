@@ -1,3 +1,5 @@
+import kotlinx.serialization.json.JsonElement;
+
 -- dialect: postgresql
 -- User profile (one-to-one)
 
@@ -5,6 +7,6 @@ CREATE TABLE user_profiles (
   user_id UUID NOT NULL PRIMARY KEY,
   tagline TEXT,
   bio_json TEXT,
-  fields_json TEXT,
+  fields_json TEXT AS JsonElement,
   FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
 );

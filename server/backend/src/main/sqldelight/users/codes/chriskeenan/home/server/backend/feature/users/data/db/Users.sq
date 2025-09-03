@@ -1,3 +1,5 @@
+import kotlinx.serialization.json.JsonElement;
+
 -- dialect: postgresql
 -- Core Users table (PostgreSQL dialect)
 -- Follows conventions used in UserInvitations.sq (timestamps, enums via CHECK)
@@ -33,12 +35,12 @@ CREATE TABLE users (
   presence_hint TEXT,
 
   -- Timestamps
-  created_at TEXT NOT NULL,
-  updated_at TEXT NOT NULL,
-  last_seen_at TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  last_seen_at TIMESTAMPTZ,
 
   -- Arbitrary traits stored as JSON text
-  traits_json TEXT
+  traits_json TEXT AS JsonElement
 );
 
 CREATE INDEX users_did_idx ON users(did);

@@ -1,0 +1,33 @@
+-- User aliases per protocol and domain (public identities distinct from local username)
+-- Compose presentation format at the app edge:
+--   - ActivityPub/Mastodon: localpart@domain
+--   - Matrix: @localpart:domain
+--   - ATProto: localpart.domain
+CREATE TABLE user_aliases (
+  id UUID PRIMARY KEY,
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  protocol TEXT NOT NULL CHECK (protocol IN ('LOCAL','MATRIX','MASTODON','ATPROTO','ACTIVITYPUB','CUSTOM')),
+  domain_id UUID,
+  localpart TEXT NOT NULL,
+  -- Protocol-specific identifier (e.g., ATProto DID, Matrix MXID, ActivityPub actor IRI)
+  external_id TEXT,
+  display_name TEXT,
+  avatar_url TEXT,
+  banner_url TEXT,
+  -- Preferred alias per protocol for the user
+  is_primary BOOLEAN NOT NULL DEFAULT FALSE,
+  -- Controls discoverability
+  visibility TEXT NOT NULL DEFAULT 'PUBLIC' CHECK (visibility IN ('PUBLIC','UNLISTED','PRIVATE')),
+  -- Verification flags (e.g., proof post, DNS check)
+  verified_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL,
+  note TEXT,
+  -- Prevent collisions on the same protocol/domain
+  UNIQUE (protocol, domain_id, localpart)
+);
+
+CREATE INDEX user_aliases_user_idx ON user_aliases(user_id);
+CREATE INDEX user_aliases_protocol_idx ON user_aliases(protocol);
+CREATE INDEX user_aliases_domain_idx ON user_aliases(domain_id);
+CREATE INDEX user_aliases_external_idx ON user_aliases(external_id);
