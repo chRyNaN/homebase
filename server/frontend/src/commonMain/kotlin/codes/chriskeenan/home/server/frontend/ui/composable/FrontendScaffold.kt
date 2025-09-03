@@ -74,7 +74,6 @@ internal fun FrontendScaffold(
                                 modifier = Modifier.padding(horizontal = 16.dp)
                                     .sizeIn(maxWidth = 36.dp, maxHeight = 36.dp)
                                     .clip(RoundedCornerShape(5.dp))
-                                    .pointerHoverIcon(PointerIcon.Default)
                                     .clickable(enabled = homeNavigationEnabled) {
                                         onNavigateToHome()
                                     }

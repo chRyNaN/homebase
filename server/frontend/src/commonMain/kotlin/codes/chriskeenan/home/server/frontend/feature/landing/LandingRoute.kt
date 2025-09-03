@@ -20,7 +20,7 @@ internal fun LandingRoute(
     LandingScreen(
         state = state,
         modifier = modifier,
-        onSignIn = onSignIn,
-        onSignUp = onSignUp,
+        onNavigateToSignIn = onSignIn,
+        onNavigateToSignUp = onSignUp,
     )
 }

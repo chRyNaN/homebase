@@ -67,6 +67,12 @@ kotlin {
                 implementation(libs.ktor.client.logging)
             }
         }
+
+        val wasmJsMain by getting {
+            dependencies {
+                implementation(libs.ui.qrcode.qrose)
+            }
+        }
     }
 
     compilerOptions {

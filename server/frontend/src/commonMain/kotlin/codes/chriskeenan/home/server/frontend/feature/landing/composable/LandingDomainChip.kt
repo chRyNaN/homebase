@@ -23,7 +23,10 @@ internal fun LandingDomainChip(
         modifier = modifier.pointerHoverIcon(PointerIcon.Hand),
         onClick = onClick,
         label = {
-            Text(domain, maxLines = 1)
+            Text(
+                text = domain,
+                maxLines = 1
+            )
         },
         leadingIcon = {
             Icon(

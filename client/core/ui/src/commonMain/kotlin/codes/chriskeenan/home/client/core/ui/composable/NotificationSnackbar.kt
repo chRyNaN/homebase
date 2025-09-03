@@ -91,14 +91,14 @@ public fun NotificationSnackbar(
     val containerColor = rememberUpdatedState(
         when (snackbarData.visuals) {
             is NotificationVisuals.Error -> MaterialTheme.colorScheme.errorContainer
-            is NotificationVisuals.Success -> MaterialTheme.colorScheme.tertiaryContainer
+            is NotificationVisuals.Success -> MaterialTheme.colorScheme.primaryContainer
             else -> SnackbarDefaults.color
         }
     )
     val contentColor = rememberUpdatedState(
         when (snackbarData.visuals) {
             is NotificationVisuals.Error -> MaterialTheme.colorScheme.onErrorContainer
-            is NotificationVisuals.Success -> MaterialTheme.colorScheme.onTertiaryContainer
+            is NotificationVisuals.Success -> MaterialTheme.colorScheme.onPrimaryContainer
             else -> SnackbarDefaults.contentColor
         }
     )

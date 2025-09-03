@@ -7,6 +7,10 @@
     <string name="landing_subtitle">Your private smart home hub and home management — securely connect to your services and control your home from anywhere.</string>
     <string name="landing_action_signin">Sign in</string>
     <string name="landing_action_signup">Sign up</string>
+    <string name="landing_notification_copied_to_clipboard">Copied to clipboard!</string>
+    <string name="landing_notification_downloaded">Downloaded</string>
+    <string name="landing_qrcode_title">Connect from the mobile app</string>
+    <string name="landing_qrcode_description">Scan this code to connect with this server from the mobile app.</string>
 
     <!-- Auth / Sign Up -->
     <string name="auth_signup_toolbar_title">Sign up</string>

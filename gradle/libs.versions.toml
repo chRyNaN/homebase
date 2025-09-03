@@ -234,6 +234,8 @@ hoplite = "2.9.0"
 
 webauthn-server = "2.7.0"
 
+ui-qrcode-qrose = "1.0.1"
+
 [libraries]
 
 # Kotlin
@@ -398,3 +400,6 @@ hoplite-datetime = { module = "com.sksamuel.hoplite:hoplite-datetime", version.r
 
 # Server-side Passkey Support - yubico
 webauthn-server = { module = "com.yubico:webauthn-server-core", version.ref = "webauthn-server" }
+
+# UI - QR Code
+ui-qrcode-qrose = { module = "io.github.alexzhirkevich:qrose", version.ref = "ui-qrcode-qrose" }
