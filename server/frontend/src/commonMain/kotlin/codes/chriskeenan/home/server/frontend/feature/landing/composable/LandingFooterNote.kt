@@ -10,10 +10,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import home.server.frontend.generated.resources.Res
+import home.server.frontend.generated.resources.landing_footer
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun LandingFooterNote(
-    text: String = "This is a private system. Unauthorized access is prohibited.",
+    text: String = stringResource(Res.string.landing_footer),
     modifier: Modifier = Modifier
 ) {
     Text(

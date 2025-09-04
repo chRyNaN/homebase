@@ -11,6 +11,7 @@
     <string name="landing_notification_downloaded">Downloaded</string>
     <string name="landing_qrcode_title">Connect from the mobile app</string>
     <string name="landing_qrcode_description">Scan this code to connect with this server from the mobile app.</string>
+    <string name="landing_footer">This is a private system. Unauthorized access is prohibited.</string>
 
     <!-- Auth / Sign Up -->
     <string name="auth_signup_toolbar_title">Sign up</string>
