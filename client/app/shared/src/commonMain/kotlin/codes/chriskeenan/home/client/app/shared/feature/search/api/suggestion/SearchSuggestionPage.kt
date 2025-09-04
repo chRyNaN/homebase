@@ -1,7 +1,7 @@
 package codes.chriskeenan.home.client.app.shared.feature.search.api.suggestion
 
-import codes.chriskeenan.home.client.app.shared.api.pagination.Page
-import codes.chriskeenan.home.client.app.shared.api.pagination.PageInfo
+import codes.chriskeenan.home.client.core.data.pagination.Page
+import codes.chriskeenan.home.client.core.data.pagination.PageInfo
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

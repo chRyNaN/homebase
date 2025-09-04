@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.client.app.shared.api.pagination
+package codes.chriskeenan.home.client.core.data.pagination
 
 /**
  * Represents a request to a paginated data source.

@@ -1,8 +1,8 @@
 package codes.chriskeenan.home.client.app.shared.feature.search.api.result
 
-import codes.chriskeenan.home.client.app.shared.api.pagination.Cursor
-import codes.chriskeenan.home.client.app.shared.api.pagination.Direction
-import codes.chriskeenan.home.client.app.shared.api.pagination.PageRequest
+import codes.chriskeenan.home.client.core.data.pagination.Cursor
+import codes.chriskeenan.home.client.core.data.pagination.Direction
+import codes.chriskeenan.home.client.core.data.pagination.PageRequest
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

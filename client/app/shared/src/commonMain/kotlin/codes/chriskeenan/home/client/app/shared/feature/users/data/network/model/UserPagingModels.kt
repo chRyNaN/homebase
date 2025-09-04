@@ -1,10 +1,11 @@
 package codes.chriskeenan.home.client.app.shared.feature.users.data.network.model
 
-import codes.chriskeenan.home.client.app.shared.api.pagination.Cursor
-import codes.chriskeenan.home.client.app.shared.api.pagination.Direction
-import codes.chriskeenan.home.client.app.shared.api.pagination.Page
-import codes.chriskeenan.home.client.app.shared.api.pagination.PageInfo
-import codes.chriskeenan.home.client.app.shared.api.pagination.PageRequest
+import codes.chriskeenan.home.client.core.data.pagination.Cursor
+import codes.chriskeenan.home.client.core.data.pagination.Direction
+import codes.chriskeenan.home.client.core.data.pagination.Page
+import codes.chriskeenan.home.client.core.data.pagination.PageInfo
+import codes.chriskeenan.home.client.core.data.pagination.PageRequest
+import codes.chriskeenan.home.client.core.data.pagination.SortOrder
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -48,7 +49,7 @@ public data class UsersFilters(
 @Serializable
 public data class UsersSortOptions(
     @SerialName("sort_by") val sortBy: UsersSortBy = UsersSortBy.USERNAME,
-    @SerialName("order") val order: codes.chriskeenan.home.client.app.shared.api.pagination.SortOrder = codes.chriskeenan.home.client.app.shared.api.pagination.SortOrder.DESC,
+    @SerialName("order") val order: SortOrder = SortOrder.DESC,
 )
 
 @Serializable
@@ -75,7 +76,7 @@ public data class UsersSearchFilters(
 @Serializable
 public data class UsersSearchSortOptions(
     @SerialName("sort_by") val sortBy: UsersSearchSortBy = UsersSearchSortBy.RELEVANCE,
-    @SerialName("order") val order: codes.chriskeenan.home.client.app.shared.api.pagination.SortOrder = codes.chriskeenan.home.client.app.shared.api.pagination.SortOrder.DESC,
+    @SerialName("order") val order: SortOrder = SortOrder.DESC,
 )
 
 @Serializable
