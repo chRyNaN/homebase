@@ -1,11 +1,10 @@
-package codes.chriskeenan.home.client.app.shared.core.data.store
+package codes.chriskeenan.home.client.core.data.store
 
 import com.mooncloak.kodetools.storagex.keyvalue.MutableKeyValueStorage
 import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.KSerializer
-import me.tatarka.inject.annotations.Inject
 
-public class DefaultDataStore @Inject public constructor(
+public class DefaultDataStore public constructor(
     private val keyValueStorage: MutableKeyValueStorage<String>
 ) : DataStore {
 

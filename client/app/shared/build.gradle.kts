@@ -40,6 +40,7 @@ kotlin {
         val commonMain by getting {
             dependencies {
                 api(project(":shared"))
+                api(project(":client:core:data"))
                 api(project(":client:core:ui"))
 
                 api(libs.kotlinx.coroutines.core)

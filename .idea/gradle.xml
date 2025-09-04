@@ -36,6 +36,7 @@
             <option value="$PROJECT_DIR$/client/app/android" />
             <option value="$PROJECT_DIR$/client/app/shared" />
             <option value="$PROJECT_DIR$/client/core" />
+            <option value="$PROJECT_DIR$/client/core/data" />
             <option value="$PROJECT_DIR$/client/core/ui" />
             <option value="$PROJECT_DIR$/server" />
             <option value="$PROJECT_DIR$/server/backend" />

@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.client.app.shared.core.data.store
+package codes.chriskeenan.home.client.core.data.store
 
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.serializer

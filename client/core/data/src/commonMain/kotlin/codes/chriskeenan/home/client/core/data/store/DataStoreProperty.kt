@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.client.app.shared.core.data.store
+package codes.chriskeenan.home.client.core.data.store
 
 import kotlinx.coroutines.flow.Flow
 
@@ -19,7 +19,7 @@ public interface DataStoreProperty<Value : Any> {
     public suspend fun get(): Value?
 
     /**
-     * Retrieves a [Flow] of the underlying value changes.
+     * Retrieves a [kotlinx.coroutines.flow.Flow] of the underlying value changes.
      */
     public fun flow(): Flow<Value?>
 
