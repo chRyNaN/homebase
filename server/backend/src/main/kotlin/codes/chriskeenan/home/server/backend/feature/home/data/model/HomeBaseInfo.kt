@@ -5,6 +5,7 @@ public data class HomeBaseInfo public constructor(
     public val version: String,
     public val host: String, // home.example.com
     public val base: String, // https://home.example.com:8080/
+    public val appUri: String? = null,
     public val name: String,
     public val description: String? = null,
     public val features: List<HomeBaseFeature> = emptyList(),

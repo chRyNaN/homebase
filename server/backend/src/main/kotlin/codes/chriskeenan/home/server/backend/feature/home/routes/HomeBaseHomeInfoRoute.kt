@@ -25,6 +25,7 @@ internal class HomeBaseHomeInfoRoute @Inject internal constructor(
                 version = serverAppInfoProvider.version,
                 host = host,
                 base = if (host.startsWith("http")) host else "https://$host",
+                appUri = "https://play.google.com/store/apps/details?id=${serverAppInfoProvider.id}&hl=en_US",
                 name = serverAppInfoProvider.name,
                 description = serverAppInfoProvider.description,
                 features = listOf(),
