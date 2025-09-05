@@ -9,14 +9,21 @@ import io.ktor.server.routing.routing
 
 public val Features: ApplicationPlugin<FeaturePluginConfig> =
     createApplicationPlugin("Features", ::FeaturePluginConfig) {
-        val features = pluginConfig.registryProvider.provide(application)
+        val provider = pluginConfig.registryProvider ?: (application.applicationDependencies.featureRegistryProvider)
+        val features = provider.provide(application)
 
         application.routing {
+            features.forEach { feature ->
+                feature.apply {
+                    installRoot()
+                }
+            }
+
             apiRoutes(features)
             uiRoutes(features)
         }
     }
 
 public class FeaturePluginConfig {
-    public lateinit var registryProvider: Feature.RegistryProvider
+    public var registryProvider: Feature.RegistryProvider? = null
 }

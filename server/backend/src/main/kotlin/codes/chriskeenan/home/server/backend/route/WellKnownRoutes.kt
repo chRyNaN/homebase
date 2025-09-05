@@ -1,14 +1,22 @@
 package codes.chriskeenan.home.server.backend.route
 
+import codes.chriskeenan.home.server.backend.feature.Feature
 import codes.chriskeenan.home.server.backend.feature.nodeinfo.routes.NodeInfoRoute
 import io.ktor.server.routing.Route
 import me.tatarka.inject.annotations.Inject
 
 internal class WellKnownRoutes @Inject internal constructor(
+    private val featureProvider: Feature.Registry,
     private val nodeInfoRoute: NodeInfoRoute,
 ) : RouteProvider {
 
     override fun Route.invoke() {
         install(nodeInfoRoute)
+
+        featureProvider.get().forEach { feature ->
+            feature.apply {
+                installWellKnown()
+            }
+        }
     }
 }

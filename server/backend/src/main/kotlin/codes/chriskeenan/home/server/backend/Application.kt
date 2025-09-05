@@ -3,7 +3,6 @@ package codes.chriskeenan.home.server.backend
 import codes.chriskeenan.home.server.backend.di.ApplicationComponent
 import codes.chriskeenan.home.server.backend.di.ApplicationDependencies
 import codes.chriskeenan.home.server.backend.di.create
-import codes.chriskeenan.home.server.backend.feature.DefaultFeatureRegistryProvider
 import codes.chriskeenan.home.server.backend.plugin.ApplicationDependencyInjection
 import codes.chriskeenan.home.server.backend.plugin.Features
 import codes.chriskeenan.home.server.backend.plugin.applicationDependencies
@@ -49,10 +48,7 @@ public fun Application.applicationModule(
         }
     }
 
-    install(Features) {
-        registryProvider =
-            DefaultFeatureRegistryProvider
-    }
+    install(Features)
 
     // Sets up content negotiation with JSON support.
     // https://ktor.io/docs/serialization.html

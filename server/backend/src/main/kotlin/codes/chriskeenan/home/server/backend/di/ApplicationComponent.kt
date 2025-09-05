@@ -6,6 +6,9 @@ import codes.chriskeenan.home.server.backend.core.data.DefaultHostProvider
 import codes.chriskeenan.home.server.backend.core.data.DefaultServerAppInfoProvider
 import codes.chriskeenan.home.server.backend.core.data.HostProvider
 import codes.chriskeenan.home.server.backend.core.data.ServerAppInfoProvider
+import codes.chriskeenan.home.server.backend.feature.DefaultFeatureRegistry
+import codes.chriskeenan.home.server.backend.feature.DefaultFeatureRegistryProvider
+import codes.chriskeenan.home.server.backend.feature.Feature
 import codes.chriskeenan.home.server.backend.route.AllRoutes
 import codes.chriskeenan.home.server.backend.util.KtorLogger
 import codes.chriskeenan.home.server.backend.util.Logger
@@ -22,7 +25,7 @@ import me.tatarka.inject.annotations.Provides
 @Component
 @ApplicationScoped
 internal abstract class ApplicationComponent internal constructor(
-    private val application: Application,
+    override val application: Application,
     @get:Provides internal val coroutineScope: CoroutineScope
 ) : ApplicationDependencies {
 
@@ -75,6 +78,15 @@ internal abstract class ApplicationComponent internal constructor(
     @Provides
     @ApplicationScoped
     internal fun provideServerAppInfoProvider(provider: DefaultServerAppInfoProvider): ServerAppInfoProvider = provider
+
+    @Provides
+    @ApplicationScoped
+    internal fun provideFeatureRegistryProvider(provider: DefaultFeatureRegistryProvider): Feature.RegistryProvider =
+        provider
+
+    @Provides
+    @ApplicationScoped
+    internal fun provideFeatureRegistry(registry: DefaultFeatureRegistry): Feature.Registry = registry
 
     companion object
 }
