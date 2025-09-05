@@ -2,6 +2,10 @@ package codes.chriskeenan.home.server.backend.di
 
 import codes.chriskeenan.home.server.backend.config.AppConfig
 import codes.chriskeenan.home.server.backend.config.DefaultAppConfigLoader
+import codes.chriskeenan.home.server.backend.core.data.DefaultHostProvider
+import codes.chriskeenan.home.server.backend.core.data.DefaultServerAppInfoProvider
+import codes.chriskeenan.home.server.backend.core.data.HostProvider
+import codes.chriskeenan.home.server.backend.core.data.ServerAppInfoProvider
 import codes.chriskeenan.home.server.backend.route.AllRoutes
 import codes.chriskeenan.home.server.backend.util.KtorLogger
 import codes.chriskeenan.home.server.backend.util.Logger
@@ -63,6 +67,14 @@ internal abstract class ApplicationComponent internal constructor(
     @Provides
     @ApplicationScoped
     internal fun provideAppConfigLoader(loader: DefaultAppConfigLoader): AppConfig.Loader = loader
+
+    @Provides
+    @ApplicationScoped
+    internal fun provideHostProvider(provider: DefaultHostProvider): HostProvider = provider
+
+    @Provides
+    @ApplicationScoped
+    internal fun provideServerAppInfoProvider(provider: DefaultServerAppInfoProvider): ServerAppInfoProvider = provider
 
     companion object
 }
