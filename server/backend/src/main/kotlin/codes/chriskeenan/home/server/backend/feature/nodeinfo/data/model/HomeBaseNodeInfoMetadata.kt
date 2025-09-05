@@ -6,11 +6,12 @@ import kotlinx.serialization.Serializable
 @Serializable
 public data class HomeBaseNodeInfoMetadata public constructor(
     @SerialName(value = "base") public val base: String,
-    @SerialName(value = "endpoints") public val endpoints: HomeBaseNodeInfoMetadataEndpoints,
+    @SerialName(value = "endpoints") public val endpoints: List<HomeBaseNodeInfoMetadataEndpoint> = emptyList(),
     @SerialName(value = "version") public val version: String,
 )
 
 @Serializable
-public data class HomeBaseNodeInfoMetadataEndpoints public constructor(
-    @SerialName(value = "info") public val info: String,
+public data class HomeBaseNodeInfoMetadataEndpoint public constructor(
+    @SerialName(value = "value") public val value: String,
+    @SerialName(value = "name") public val name: String? = null,
 )

@@ -8,6 +8,8 @@ public interface ServerAppInfoProvider {
 
     public val name: String
 
+    public val description: String? get() = null
+
     public val version: String
 
     public val protocol: String

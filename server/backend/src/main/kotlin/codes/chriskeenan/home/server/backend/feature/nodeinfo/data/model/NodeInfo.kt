@@ -2,7 +2,6 @@ package codes.chriskeenan.home.server.backend.feature.nodeinfo.data.model
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.JsonElement
 
 /**
  * Represents metadata and status information about a server or node, adhering to the NodeInfo schema.

@@ -3,7 +3,7 @@ package codes.chriskeenan.home.server.backend.feature.nodeinfo.routes
 import codes.chriskeenan.home.server.backend.core.data.HostProvider
 import codes.chriskeenan.home.server.backend.core.data.ServerAppInfoProvider
 import codes.chriskeenan.home.server.backend.feature.nodeinfo.data.model.HomeBaseNodeInfoMetadata
-import codes.chriskeenan.home.server.backend.feature.nodeinfo.data.model.HomeBaseNodeInfoMetadataEndpoints
+import codes.chriskeenan.home.server.backend.feature.nodeinfo.data.model.HomeBaseNodeInfoMetadataEndpoint
 import codes.chriskeenan.home.server.backend.feature.nodeinfo.data.model.NodeInfo
 import codes.chriskeenan.home.server.backend.feature.nodeinfo.data.model.NodeInfoLink
 import codes.chriskeenan.home.server.backend.feature.nodeinfo.data.model.NodeInfoLinks
@@ -67,8 +67,11 @@ internal class NodeInfoRoute @Inject internal constructor(
                 usage = null,
                 metadata = HomeBaseNodeInfoMetadata(
                     base = base,
-                    endpoints = HomeBaseNodeInfoMetadataEndpoints(
-                        info = "$base/api/home/info",
+                    endpoints = listOf(
+                        HomeBaseNodeInfoMetadataEndpoint(
+                            name = "info",
+                            value = "$base/api/home/info",
+                        )
                     ),
                     version = serverAppInfoProvider.version
                 )
