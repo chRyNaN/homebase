@@ -13,7 +13,7 @@ public data class UserAlias public constructor(
     public val externalId: String? = null,
     public val displayName: String? = null,
     public val isPrimary: Boolean = false,
-    public val visibility: UserAliasVisibility = UserAliasVisibility.PUBLIC,
+    public val visibility: UserVisibility = UserVisibility.PUBLIC,
     public val verifiedAt: Instant? = null,
     public val createdAt: Instant,
     public val updatedAt: Instant,
@@ -28,10 +28,4 @@ public enum class UserAliasProtocol {
     ATPROTO,
     ACTIVITYPUB,
     CUSTOM
-}
-
-public enum class UserAliasVisibility {
-    PUBLIC,
-    UNLISTED,
-    PRIVATE
 }

@@ -11,3 +11,12 @@ public fun UserRoleDto.toUserRole(): UserRole = when (this) {
     UserRoleDto.GUEST -> UserRole.GUEST
     UserRoleDto.SERVICE -> UserRole.SERVICE
 }
+
+public fun UserRole.toUserRoleDto(): UserRoleDto = when (this) {
+    UserRole.OWNER -> UserRoleDto.OWNER
+    UserRole.ADMIN -> UserRoleDto.ADMIN
+    UserRole.MEMBER -> UserRoleDto.MEMBER
+    UserRole.VIEWER -> UserRoleDto.VIEWER
+    UserRole.GUEST -> UserRoleDto.GUEST
+    UserRole.SERVICE -> UserRoleDto.SERVICE
+}

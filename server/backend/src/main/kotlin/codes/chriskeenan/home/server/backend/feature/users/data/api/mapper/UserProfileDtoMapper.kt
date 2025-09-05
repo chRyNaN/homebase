@@ -9,3 +9,10 @@ public fun UserProfileDto.toUserProfile(): UserProfile = UserProfile(
     links = this.links.map { it.toUserLink() },
     fields = this.fields
 )
+
+public fun UserProfile.toUserProfileDto(): UserProfileDto = UserProfileDto(
+    tagline = this.tagline,
+    bio = this.bio,
+    links = this.links.map { it.UserLinkDto() },
+    fields = this.fields
+)

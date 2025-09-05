@@ -8,3 +8,9 @@ public fun UserImagesDto.toUserImages(): UserImages = UserImages(
     bannerUrl = this.bannerUrl,
     gravatarHash = this.gravatarHash
 )
+
+public fun UserImages.toUserImagesDto(): UserImagesDto = UserImagesDto(
+    avatarUrl = this.avatarUrl,
+    bannerUrl = this.bannerUrl,
+    gravatarHash = this.gravatarHash,
+)

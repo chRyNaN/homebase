@@ -5,5 +5,10 @@ import codes.chriskeenan.home.server.backend.feature.users.data.model.UserContac
 
 public fun UserContactDetailsDto.toUserContactDetails(): UserContactDetails = UserContactDetails(
     email = this.email,
-    phoneNumber = this.phoneNumber
+    phoneNumber = this.phoneNumber,
+)
+
+public fun UserContactDetails.toUserContactDetailsDto(): UserContactDetailsDto = UserContactDetailsDto(
+    email = this.email,
+    phoneNumber = this.phoneNumber,
 )

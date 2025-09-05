@@ -16,7 +16,7 @@ public data class UserAliasDto public constructor(
     @SerialName(value = "external_id") public val externalId: String? = null,
     @SerialName(value = "display_name") public val displayName: String? = null,
     @SerialName(value = "primary") public val isPrimary: Boolean = false,
-    @SerialName(value = "visibility") public val visibility: UserAliasVisibilityDto = UserAliasVisibilityDto.PUBLIC,
+    @SerialName(value = "visibility") public val visibility: UserVisibilityDto = UserVisibilityDto.PUBLIC,
     @SerialName(value = "verified_at") public val verifiedAt: Instant? = null,
     @SerialName(value = "created_at") public val createdAt: Instant,
     @SerialName(value = "updated_at") public val updatedAt: Instant,
@@ -43,17 +43,5 @@ public enum class UserAliasProtocolDto {
     ACTIVITYPUB,
 
     @SerialName(value = "custom")
-    CUSTOM
-}
-
-@Serializable
-public enum class UserAliasVisibilityDto {
-    @SerialName(value = "public")
-    PUBLIC,
-
-    @SerialName(value = "unlisted")
-    UNLISTED,
-
-    @SerialName(value = "private")
-    PRIVATE
+    CUSTOM,
 }

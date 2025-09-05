@@ -18,12 +18,29 @@ public fun HomeMembershipDto.toHomeMembership(): HomeMembership = HomeMembership
     note = this.note
 )
 
+public fun HomeMembership.toHomeMembershipDto(): HomeMembershipDto = HomeMembershipDto(
+    type = this.type.toHomeMembershipTypeDto(),
+    residency = this.residency.toResidencyStatusDto(),
+    startsAt = this.startsAt,
+    endsAt = this.endsAt,
+    accessState = this.accessState.toHomeAccessStateDto(),
+    note = this.note
+)
+
 public fun HomeMembershipTypeDto.toHomeMembershipType(): HomeMembershipType =
     when (this) {
         HomeMembershipTypeDto.MEMBER -> HomeMembershipType.MEMBER
         HomeMembershipTypeDto.TEMPORARY -> HomeMembershipType.TEMPORARY
         HomeMembershipTypeDto.REQUESTER -> HomeMembershipType.REQUESTER
         HomeMembershipTypeDto.SERVICE -> HomeMembershipType.SERVICE
+    }
+
+public fun HomeMembershipType.toHomeMembershipTypeDto(): HomeMembershipTypeDto =
+    when (this) {
+        HomeMembershipType.MEMBER -> HomeMembershipTypeDto.MEMBER
+        HomeMembershipType.TEMPORARY -> HomeMembershipTypeDto.TEMPORARY
+        HomeMembershipType.REQUESTER -> HomeMembershipTypeDto.REQUESTER
+        HomeMembershipType.SERVICE -> HomeMembershipTypeDto.SERVICE
     }
 
 public fun HomeAccessStateDto.toAccessState(): HomeAccessState =
@@ -36,9 +53,26 @@ public fun HomeAccessStateDto.toAccessState(): HomeAccessState =
         HomeAccessStateDto.EXPIRED -> HomeAccessState.EXPIRED
     }
 
+public fun HomeAccessState.toHomeAccessStateDto(): HomeAccessStateDto =
+    when (this) {
+        HomeAccessState.ACTIVE -> HomeAccessStateDto.ACTIVE
+        HomeAccessState.SUSPENDED -> HomeAccessStateDto.SUSPENDED
+        HomeAccessState.REVOKED -> HomeAccessStateDto.REVOKED
+        HomeAccessState.PENDING_INVITATION -> HomeAccessStateDto.PENDING_INVITATION
+        HomeAccessState.PENDING_APPROVAL -> HomeAccessStateDto.PENDING_APPROVAL
+        HomeAccessState.EXPIRED -> HomeAccessStateDto.EXPIRED
+    }
+
 public fun ResidencyStatusDto.toResidencyStatus(): ResidencyStatus =
     when (this) {
         ResidencyStatusDto.RESIDENT -> ResidencyStatus.RESIDENT
         ResidencyStatusDto.NON_RESIDENT -> ResidencyStatus.NON_RESIDENT
         ResidencyStatusDto.UNKNOWN -> ResidencyStatus.UNKNOWN
+    }
+
+public fun ResidencyStatus.toResidencyStatusDto(): ResidencyStatusDto =
+    when (this) {
+        ResidencyStatus.RESIDENT -> ResidencyStatusDto.RESIDENT
+        ResidencyStatus.NON_RESIDENT -> ResidencyStatusDto.NON_RESIDENT
+        ResidencyStatus.UNKNOWN -> ResidencyStatusDto.UNKNOWN
     }

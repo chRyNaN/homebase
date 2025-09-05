@@ -6,3 +6,7 @@ import codes.chriskeenan.home.server.backend.feature.users.data.model.UserPermis
 public fun UserPermissionDto.toUserPermission(): UserPermission = UserPermission(
     value = this.value
 )
+
+public fun UserPermission.toUserPermissionDto(): UserPermissionDto = UserPermissionDto(
+    value = this.value
+)

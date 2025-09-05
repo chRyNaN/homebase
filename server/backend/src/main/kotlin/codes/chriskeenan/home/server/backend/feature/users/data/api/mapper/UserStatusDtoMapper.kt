@@ -12,3 +12,12 @@ public fun UserStatusDto.toUserStatus(): UserStatus = UserStatus(
     startsAt = this.startsAt,
     endsAt = this.endsAt
 )
+
+@OptIn(ExperimentalTime::class)
+public fun UserStatus.toUserStatusDto(): UserStatusDto = UserStatusDto(
+    status = this.status,
+    emoji = this.emoji,
+    updatedAt = this.updatedAt,
+    startsAt = this.startsAt,
+    endsAt = this.endsAt,
+)
