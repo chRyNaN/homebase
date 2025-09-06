@@ -1,0 +1,25 @@
+package codes.chriskeenan.home.server.backend.feature.users
+
+import codes.chriskeenan.home.server.backend.di.ApplicationDependencies
+import codes.chriskeenan.home.server.backend.di.FeatureComponent
+import codes.chriskeenan.home.server.backend.di.FeatureScoped
+import codes.chriskeenan.home.server.backend.plugin.applicationDependencies
+import io.ktor.server.application.Application
+import me.tatarka.inject.annotations.Component
+
+@Component
+@FeatureScoped
+internal abstract class UsersFeatureComponent internal constructor(
+    @Component internal val applicationDependencies: ApplicationDependencies
+) : FeatureComponent<UsersFeature>() {
+
+    abstract override val feature: UsersFeature
+
+    internal companion object
+}
+
+internal fun UsersFeatureComponent.Companion.create(
+    application: Application
+): UsersFeatureComponent = UsersFeatureComponent::class.create(
+    applicationDependencies = application.applicationDependencies,
+)
