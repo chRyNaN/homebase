@@ -1,10 +1,10 @@
 package codes.chriskeenan.home.server.backend.feature.home
 
-import codes.chriskeenan.home.server.backend.di.ApplicationDependencies
-import codes.chriskeenan.home.server.backend.di.FeatureComponent
-import codes.chriskeenan.home.server.backend.di.FeatureScoped
+import codes.chriskeenan.home.server.backend.app.di.ApplicationDependencies
+import codes.chriskeenan.home.server.backend.app.di.FeatureComponent
+import codes.chriskeenan.home.server.backend.app.di.FeatureScoped
 import codes.chriskeenan.home.server.backend.feature.auth.create
-import codes.chriskeenan.home.server.backend.plugin.applicationDependencies
+import codes.chriskeenan.home.server.backend.app.plugin.applicationDependencies
 import io.ktor.server.application.Application
 import me.tatarka.inject.annotations.Component
 

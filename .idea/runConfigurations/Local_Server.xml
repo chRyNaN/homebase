@@ -1,11 +1,11 @@
 <component name="ProjectRunConfigurationManager">
-    <configuration default="false" name="Local Server" type="JetRunConfigurationType">
-        <option name="MAIN_CLASS_NAME" value="codes.chriskeenan.home.server.backend.ApplicationKt" />
-        <module name="home.server.backend.main" />
-        <shortenClasspath name="NONE" />
-        <option name="VM_PARAMETERS" value="-Dio.ktor.development=true " />
-        <method v="2">
-            <option name="Make" enabled="true" />
-        </method>
-    </configuration>
+  <configuration default="false" name="Local Server" type="JetRunConfigurationType">
+    <option name="MAIN_CLASS_NAME" value="codes.chriskeenan.home.server.backend.app.ApplicationKt" />
+    <module name="home.server.backend.main" />
+    <shortenClasspath name="NONE" />
+    <option name="VM_PARAMETERS" value="-Dio.ktor.development=true " />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
 </component>

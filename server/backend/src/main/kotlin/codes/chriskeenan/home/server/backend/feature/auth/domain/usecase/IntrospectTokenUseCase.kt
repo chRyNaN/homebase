@@ -1,7 +1,7 @@
 package codes.chriskeenan.home.server.backend.feature.auth.domain.usecase
 
 import codes.chriskeenan.home.server.backend.feature.auth.data.model.IntrospectedToken
-import codes.chriskeenan.home.server.backend.feature.auth.data.service.OAuthApiService
+import codes.chriskeenan.home.server.backend.integration.oauth.service.OAuthApiService
 import me.tatarka.inject.annotations.Inject
 
 internal class IntrospectTokenUseCase @Inject internal constructor(

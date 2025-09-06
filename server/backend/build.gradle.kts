@@ -113,7 +113,7 @@ dependencies {
 
 application {
     // Replace with your actual entry point if different
-    mainClass.set("codes.chriskeenan.home.server.backend.ApplicationKt")
+    mainClass.set("codes.chriskeenan.home.server.backend.app.ApplicationKt")
 
     // Enable Ktor development mode for hot-friendly behavior and better diagnostics
     // TODO: Disable this before releasing
@@ -122,7 +122,7 @@ application {
 
 tasks.withType<Jar> {
     manifest {
-        attributes["Main-Class"] = "codes.chriskeenan.home.server.backend.ApplicationKt"
+        attributes["Main-Class"] = "codes.chriskeenan.home.server.backend.app.ApplicationKt"
     }
 }
 

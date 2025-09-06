@@ -1,0 +1,86 @@
+package codes.chriskeenan.home.server.backend.integration.adguard.data.service
+
+import de.jensklingenberg.ktorfit.http.Body
+import de.jensklingenberg.ktorfit.http.GET
+import de.jensklingenberg.ktorfit.http.POST
+import de.jensklingenberg.ktorfit.http.Query
+
+public interface AdGuardHomeNetworkService {
+
+    /**
+     * Fetches query logs with optional filters supported by AdGuardHome.
+     * Maps to GET /control/querylog
+     *
+     * @param [limit] Maximum number of entries to return (default: 1000).
+     * @param [olderThan] Fetch entries older than this ISO 8601 timestamp (optional). Mapped to `older_than`.
+     * @param [client] Filter by client IP or name using the `search` parameter (optional).
+     * @param [responseStatus] Filter by result type (e.g., "filtered", "not_filtered", "all"). Mapped to `response_status`.
+     *
+     * @return QueryLogResponse containing the filtered log entries.
+     */
+    @GET("control/querylog")
+    public suspend fun getQueryLog(
+        @Query("limit") limit: Int = 1000,
+        @Query("older_than") olderThan: String? = null,
+        @Query("search") client: String? = null,
+        @Query("response_status") responseStatus: String? = null
+    ): codes.chriskeenan.home.server.backend.integration.adguard.data.model.QueryLogResponse
+
+    /**
+     * Fetches the list of current clients in AdGuardHome.
+     * Maps to GET /control/clients
+     *
+     * @return Clients containing all registered clients.
+     */
+    @GET("control/clients")
+    public suspend fun getClients(): codes.chriskeenan.home.server.backend.integration.adguard.data.model.Clients
+
+    /**
+     * Adds a client in AdGuardHome.
+     * Maps to POST /control/clients/add
+     */
+    @POST("control/clients/add")
+    public suspend fun addClient(@Body client: codes.chriskeenan.home.server.backend.integration.adguard.data.model.Client)
+
+    /**
+     * Updates a client in AdGuardHome.
+     * Maps to POST /control/clients/update
+     */
+    @POST("control/clients/update")
+    public suspend fun updateClient(@Body client: codes.chriskeenan.home.server.backend.integration.adguard.data.model.Client)
+
+    /**
+     * Removes a client from AdGuardHome using request body.
+     * Maps to POST /control/clients/delete
+     */
+    @POST("control/clients/delete")
+    public suspend fun removeClient(@Body body: codes.chriskeenan.home.server.backend.integration.adguard.data.model.RemoveClientRequestBody)
+
+    /**
+     * Fetches statistics from AdGuardHome.
+     * Maps to GET /control/stats
+     */
+    @GET("control/stats")
+    public suspend fun getStats(): codes.chriskeenan.home.server.backend.integration.adguard.data.model.StatsResponse
+
+    /**
+     * Clears the query log.
+     * Maps to POST /control/querylog/clear
+     */
+    @POST("control/querylog/clear")
+    public suspend fun clearQueryLog()
+
+    /**
+     * Enables AdGuardHome protection.
+     * Maps to POST /control/protection/enable
+     */
+    @POST("control/protection/enable")
+    public suspend fun enableProtection()
+
+    /**
+     * Disables AdGuardHome protection.
+     * Maps to POST /control/protection/disable
+     */
+    @POST("control/protection/disable")
+    public suspend fun disableProtection()
+}

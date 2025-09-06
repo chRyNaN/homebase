@@ -3,4 +3,4 @@ ktor:
     port: 8080
   application:
     modules:
-      - codes.chriskeenan.home.server.backend.ApplicationKt.applicationModule
+      - codes.chriskeenan.home.server.backend.app.ApplicationKt.applicationModule

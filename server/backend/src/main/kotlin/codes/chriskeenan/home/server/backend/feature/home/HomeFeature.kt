@@ -1,8 +1,8 @@
 package codes.chriskeenan.home.server.backend.feature.home
 
 import codes.chriskeenan.home.server.backend.feature.Feature
-import codes.chriskeenan.home.server.backend.feature.home.routes.HomeBaseHomeInfoRoute
-import codes.chriskeenan.home.server.backend.route.install
+import codes.chriskeenan.home.server.backend.feature.home.api.route.HomeBaseHomeInfoRoute
+import codes.chriskeenan.home.server.backend.core.api.route.install
 import codes.chriskeenan.home.server.backend.util.ApiVersion
 import io.ktor.server.routing.Routing
 import io.ktor.server.routing.route
