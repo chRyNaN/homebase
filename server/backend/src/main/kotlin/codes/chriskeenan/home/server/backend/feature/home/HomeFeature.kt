@@ -5,6 +5,7 @@ import codes.chriskeenan.home.server.backend.feature.home.routes.HomeBaseHomeInf
 import codes.chriskeenan.home.server.backend.route.install
 import codes.chriskeenan.home.server.backend.util.ApiVersion
 import io.ktor.server.routing.Routing
+import io.ktor.server.routing.route
 import me.tatarka.inject.annotations.Inject
 
 internal class HomeFeature @Inject internal constructor(
@@ -13,10 +14,12 @@ internal class HomeFeature @Inject internal constructor(
 
     override val name: String = "Home"
 
-    override val path: String = "home"
+    override val baseApiPath: String = "home"
 
     override fun Routing.installApi(version: ApiVersion) {
-        install(homeInfoRoute)
+        route("/home") {
+            install(homeInfoRoute)
+        }
     }
 
     override fun Routing.installUi() {

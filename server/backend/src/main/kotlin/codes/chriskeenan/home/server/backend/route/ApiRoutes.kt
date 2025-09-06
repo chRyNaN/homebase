@@ -37,23 +37,31 @@ internal fun Routing.apiRoutes(
         ApiVersion.entries.forEach { version ->
             if (version.path.isBlank()) {
                 features.forEach { feature ->
-                    route("/${feature.path.removePrefix("/")}") {
-                        feature.apply {
-                            installApi(version)
-                        }
-                    }
+                    feature.handleApiInstallation(version)
                 }
             } else {
                 route(version.path) {
                     features.forEach { feature ->
-                        route("/${feature.path.removePrefix("/")}") {
-                            feature.apply {
-                                installApi(version)
-                            }
-                        }
+                        feature.handleApiInstallation(version)
                     }
                 }
             }
+        }
+    }
+}
+
+@Suppress("CONTEXT_RECEIVERS_DEPRECATED")
+context(routing: Routing)
+private fun Feature.handleApiInstallation(version: ApiVersion) {
+    if (this.baseApiPath.isNotBlank()) {
+        routing.apply {
+            route(baseApiPath) {
+                installApi(version)
+            }
+        }
+    } else {
+        routing.apply {
+            installApi(version)
         }
     }
 }

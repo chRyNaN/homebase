@@ -9,7 +9,7 @@ public interface Feature {
 
     public val name: String
 
-    public val path: String
+    public val baseApiPath: String get() = ""
 
     public val description: String? get() = null
 

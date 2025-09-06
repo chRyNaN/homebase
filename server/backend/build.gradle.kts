@@ -17,6 +17,11 @@ kotlin {
             languageSettings.optIn("kotlin.RequiresOptIn")
         }
     }
+
+    compilerOptions {
+        freeCompilerArgs.add("-Xexpect-actual-classes")
+        freeCompilerArgs.add("-Xcontext-parameters")
+    }
 }
 
 dependencies {
