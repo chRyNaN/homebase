@@ -9,9 +9,11 @@ import codes.chriskeenan.home.client.core.ui.theme.HomeTheme
 import codes.chriskeenan.home.server.frontend.di.FrontendApplicationComponent
 import codes.chriskeenan.home.server.frontend.di.LocalFrontendApplicationComponent
 import codes.chriskeenan.home.server.frontend.feature.auth.auth
-import codes.chriskeenan.home.server.frontend.feature.landing.LandingDestination
 import codes.chriskeenan.home.server.frontend.feature.landing.landing
+import codes.chriskeenan.home.server.frontend.navigation.FrontendDestination
 import codes.chriskeenan.home.server.frontend.navigation.LocalNavController
+import codes.chriskeenan.home.server.frontend.navigation.ObserveDestinationChangesForPlatform
+import codes.chriskeenan.home.server.frontend.navigation.startDestination
 
 @Composable
 public fun FrontendApp(
@@ -19,6 +21,10 @@ public fun FrontendApp(
     modifier: Modifier = Modifier
 ) {
     val navController = rememberNavController()
+
+    ObserveDestinationChangesForPlatform(
+        navController = navController
+    )
 
     CompositionLocalProvider(
         LocalFrontendApplicationComponent provides applicationComponent,
@@ -28,7 +34,7 @@ public fun FrontendApp(
             NavHost(
                 modifier = modifier,
                 navController = navController,
-                startDestination = LandingDestination
+                startDestination = FrontendDestination.startDestination(),
             ) {
                 auth()
                 landing()
