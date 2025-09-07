@@ -1,6 +1,6 @@
 package codes.chriskeenan.home.server.backend.feature.users.api.route
 
-import codes.chriskeenan.home.server.backend.core.api.route.RouteProvider
+import codes.chriskeenan.home.server.backend.core.route.RouteProvider
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.response.respond
 import io.ktor.server.routing.Route

@@ -9,7 +9,7 @@ import codes.chriskeenan.home.server.backend.feature.home.data.model.HomeBaseInf
 import codes.chriskeenan.home.server.backend.feature.home.data.model.HomeBaseInfoAndroidAppLinks
 import codes.chriskeenan.home.server.backend.feature.home.data.model.HomeBaseInfoAppLinks
 import codes.chriskeenan.home.server.backend.feature.home.data.model.HomeBaseOAuthLinks
-import codes.chriskeenan.home.server.backend.core.api.route.RouteProvider
+import codes.chriskeenan.home.server.backend.core.route.RouteProvider
 import io.ktor.server.routing.Route
 import io.ktor.server.routing.get
 import me.tatarka.inject.annotations.Inject

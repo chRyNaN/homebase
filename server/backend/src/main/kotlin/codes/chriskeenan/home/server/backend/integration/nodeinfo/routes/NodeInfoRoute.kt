@@ -9,7 +9,7 @@ import codes.chriskeenan.home.server.backend.integration.nodeinfo.data.model.Nod
 import codes.chriskeenan.home.server.backend.integration.nodeinfo.data.model.NodeInfoLinks
 import codes.chriskeenan.home.server.backend.integration.nodeinfo.data.model.Services
 import codes.chriskeenan.home.server.backend.integration.nodeinfo.data.model.Software
-import codes.chriskeenan.home.server.backend.core.api.route.RouteProvider
+import codes.chriskeenan.home.server.backend.core.route.RouteProvider
 import io.ktor.server.response.respond
 import io.ktor.server.routing.Route
 import io.ktor.server.routing.get

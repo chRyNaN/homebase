@@ -8,7 +8,7 @@ import codes.chriskeenan.home.server.backend.app.plugin.Features
 import codes.chriskeenan.home.server.backend.app.plugin.applicationDependencies
 import codes.chriskeenan.home.server.backend.app.plugin.dataCreepProtectionRoutes
 import codes.chriskeenan.home.server.backend.app.plugin.installRateLimiting
-import codes.chriskeenan.home.server.backend.core.api.route.install
+import codes.chriskeenan.home.server.backend.core.route.install
 import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.application.Application

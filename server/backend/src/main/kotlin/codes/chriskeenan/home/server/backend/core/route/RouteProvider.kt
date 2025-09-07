@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.server.backend.core.api.route
+package codes.chriskeenan.home.server.backend.core.route
 
 import io.ktor.server.routing.*
 

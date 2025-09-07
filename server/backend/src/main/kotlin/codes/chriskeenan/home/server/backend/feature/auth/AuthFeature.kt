@@ -1,6 +1,6 @@
 package codes.chriskeenan.home.server.backend.feature.auth
 
-import codes.chriskeenan.home.server.backend.core.api.route.install
+import codes.chriskeenan.home.server.backend.core.route.install
 import codes.chriskeenan.home.server.backend.core.ui.component.respondHtml
 import codes.chriskeenan.home.server.backend.feature.Feature
 import codes.chriskeenan.home.server.backend.feature.auth.api.route.AuthApiRoutes

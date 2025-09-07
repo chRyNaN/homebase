@@ -6,7 +6,7 @@ import codes.chriskeenan.home.server.backend.integration.webfinger.data.JrdDto
 import codes.chriskeenan.home.server.backend.integration.webfinger.data.JrdLinkDto
 import codes.chriskeenan.home.server.backend.integration.webfinger.domain.model.ResolveWebFingerResourceResult
 import codes.chriskeenan.home.server.backend.integration.webfinger.domain.usecase.ResolveWebFingerResourceUseCase
-import codes.chriskeenan.home.server.backend.core.api.route.RouteProvider
+import codes.chriskeenan.home.server.backend.core.route.RouteProvider
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.response.respond
 import io.ktor.server.routing.Route

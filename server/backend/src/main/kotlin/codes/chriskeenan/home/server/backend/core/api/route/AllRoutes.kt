@@ -1,5 +1,7 @@
 package codes.chriskeenan.home.server.backend.core.api.route
 
+import codes.chriskeenan.home.server.backend.core.route.RootRouteProvider
+import codes.chriskeenan.home.server.backend.core.route.install
 import codes.chriskeenan.home.server.backend.core.ui.route.indexPage
 import io.ktor.server.routing.Routing
 import me.tatarka.inject.annotations.Inject

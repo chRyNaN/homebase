@@ -1,5 +1,7 @@
 package codes.chriskeenan.home.server.backend.core.api.route
 
+import codes.chriskeenan.home.server.backend.core.route.RouteProvider
+import codes.chriskeenan.home.server.backend.core.route.install
 import codes.chriskeenan.home.server.backend.feature.Feature
 import codes.chriskeenan.home.server.backend.integration.nodeinfo.routes.NodeInfoRoute
 import codes.chriskeenan.home.server.backend.integration.webfinger.route.WebFingerRoute
