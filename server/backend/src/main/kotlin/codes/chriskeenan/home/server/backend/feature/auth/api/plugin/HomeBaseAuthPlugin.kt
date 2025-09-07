@@ -1,16 +1,26 @@
 package codes.chriskeenan.home.server.backend.feature.auth.api.plugin
 
+import codes.chriskeenan.home.server.backend.integration.oauth.OAuthService
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.auth.HttpAuthHeader
+import io.ktor.server.auth.AuthenticationConfig
 import io.ktor.server.auth.AuthenticationContext
 import io.ktor.server.auth.AuthenticationFailedCause
 import io.ktor.server.auth.AuthenticationProvider
+import io.ktor.server.auth.authenticate
 import io.ktor.server.auth.parseAuthorizationHeader
 import io.ktor.server.response.respond
+import io.ktor.server.routing.Route
+import kotlin.time.Clock
+import kotlin.time.ExperimentalTime
+import kotlin.time.Instant
 
+@OptIn(ExperimentalTime::class)
 public class HomeBaseAuthPlugin public constructor(
-    private val config: HomeBaseAuthConfig = HomeBaseAuthConfig()
+    config: HomeBaseAuthConfig = HomeBaseAuthConfig(),
+    private val oAuthService: OAuthService,
+    private val clock: Clock = Clock.System,
 ) : AuthenticationProvider(
     config = config,
 ) {
@@ -33,6 +43,34 @@ public class HomeBaseAuthPlugin public constructor(
             )
         }
 
+        val introspectedToken = try {
+            oAuthService.introspectToken(token = token)
+        } catch (e: Exception) {
+            return context.challengeUnauthorized(
+                cause = AuthenticationFailedCause.Error(message = e.message ?: "Unknown error"),
+            )
+        }
+
+        if (!introspectedToken.active) {
+            return context.challengeUnauthorized(
+                cause = AuthenticationFailedCause.InvalidCredentials,
+            )
+        }
+
+        if (introspectedToken.expiresAt != null && introspectedToken.expiresAt < clock.now()) {
+            return context.challengeUnauthorized(
+                cause = AuthenticationFailedCause.InvalidCredentials,
+            )
+        }
+
+        val principal = HomeBasePrincipal(
+            token = introspectedToken.token,
+            userId = introspectedToken.userId,
+            expiresAt = introspectedToken.expiresAt,
+            scopes = introspectedToken.scopes,
+        )
+
+        context.principal("homebase", principal)
     }
 
     private fun AuthenticationContext.challengeUnauthorized(
@@ -52,3 +90,38 @@ public class HomeBaseAuthPlugin public constructor(
 }
 
 public class HomeBaseAuthConfig : AuthenticationProvider.Config(name = "homebase-auth")
+
+@OptIn(ExperimentalTime::class)
+public data class HomeBasePrincipal public constructor(
+    public val token: String,
+    public val userId: String? = null,
+    public val expiresAt: Instant? = null,
+    public val scopes: List<String> = emptyList(),
+)
+
+@OptIn(ExperimentalTime::class)
+public fun AuthenticationConfig.homeBase(
+    oAuthService: OAuthService,
+    clock: Clock = Clock.System,
+    configure: HomeBaseAuthConfig.() -> Unit = {}
+) {
+    val config = HomeBaseAuthConfig().apply(configure)
+    val provider = HomeBaseAuthPlugin(
+        config = config,
+        oAuthService = oAuthService,
+        clock = clock
+    )
+
+    register(provider)
+}
+
+public fun Route.requireHomeBaseAuth(
+    optional: Boolean = false,
+    build: Route.() -> Unit
+) {
+    authenticate(
+        "homebase-auth",
+        optional = optional,
+        build = build,
+    )
+}

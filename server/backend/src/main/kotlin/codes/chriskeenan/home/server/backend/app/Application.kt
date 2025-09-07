@@ -9,10 +9,12 @@ import codes.chriskeenan.home.server.backend.app.plugin.applicationDependencies
 import codes.chriskeenan.home.server.backend.app.plugin.dataCreepProtectionRoutes
 import codes.chriskeenan.home.server.backend.app.plugin.installRateLimiting
 import codes.chriskeenan.home.server.backend.core.route.install
+import codes.chriskeenan.home.server.backend.feature.auth.api.plugin.homeBase
 import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.application.Application
 import io.ktor.server.application.install
+import io.ktor.server.auth.Authentication
 import io.ktor.server.netty.EngineMain
 import io.ktor.server.plugins.cachingheaders.CachingHeaders
 import io.ktor.server.plugins.compression.Compression
@@ -33,9 +35,11 @@ import io.ktor.server.routing.routing
 import io.netty.handler.codec.compression.StandardCompressionOptions.deflate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
+import kotlin.time.ExperimentalTime
 
 public fun main(args: Array<String>): Unit = EngineMain.main(args)
 
+@OptIn(ExperimentalTime::class)
 public fun Application.applicationModule(
     coroutineScope: CoroutineScope = CoroutineScope(this.coroutineContext + SupervisorJob())
 ) {
@@ -49,6 +53,13 @@ public fun Application.applicationModule(
     }
 
     install(Features)
+
+    install(Authentication) {
+        homeBase(
+            oAuthService = this@applicationModule.applicationDependencies.oAuthService,
+            clock = this@applicationModule.applicationDependencies.clock,
+        )
+    }
 
     // Sets up content negotiation with JSON support.
     // https://ktor.io/docs/serialization.html

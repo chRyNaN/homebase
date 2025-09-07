@@ -2,7 +2,6 @@ package codes.chriskeenan.home.server.backend.app.di
 
 import codes.chriskeenan.home.server.backend.app.config.AppConfig
 import codes.chriskeenan.home.server.backend.app.config.DefaultAppConfigLoader
-import codes.chriskeenan.home.server.backend.app.di.qualifier.OAuthKtorFit
 import codes.chriskeenan.home.server.backend.core.data.DefaultHostProvider
 import codes.chriskeenan.home.server.backend.core.data.DefaultServerAppInfoProvider
 import codes.chriskeenan.home.server.backend.core.data.HostProvider
@@ -15,9 +14,6 @@ import codes.chriskeenan.home.server.backend.di.create
 import codes.chriskeenan.home.server.backend.integration.oauth.di.OAuthIntegrationDependencies
 import codes.chriskeenan.home.server.backend.util.KtorLogger
 import codes.chriskeenan.home.server.backend.util.Logger
-import de.jensklingenberg.ktorfit.Ktorfit
-import de.jensklingenberg.ktorfit.converter.FlowConverterFactory
-import de.jensklingenberg.ktorfit.converter.ResponseConverterFactory
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.serialization.kotlinx.json.json
