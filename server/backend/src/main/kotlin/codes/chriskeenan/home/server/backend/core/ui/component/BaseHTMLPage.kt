@@ -9,10 +9,17 @@ import kotlinx.html.BODY
 import kotlinx.html.HEAD
 import kotlinx.html.base
 import kotlinx.html.body
+import kotlinx.html.classes
+import kotlinx.html.div
 import kotlinx.html.head
+import kotlinx.html.id
 import kotlinx.html.lang
 import kotlinx.html.link
+import kotlinx.html.main
 import kotlinx.html.meta
+import kotlinx.html.progress
+import kotlinx.html.script
+import kotlinx.html.section
 import kotlinx.html.styleLink
 import kotlinx.html.title
 
@@ -104,4 +111,78 @@ internal suspend fun ApplicationCall.respondHtml(
             trailingBody?.invoke(this)
         }
     }
+}
+
+internal suspend fun ApplicationCall.respondAppHtmlPage(
+    title: String = "Home Base",
+    status: HttpStatusCode = HttpStatusCode.OK,
+    copyright: String? = null,
+    footer: FooterData? = null,
+    siteName: String = title,
+    description: String? = null,
+    keywords: List<String> = emptyList(),
+    cardImage: String? = null,
+    headerVisible: Boolean = false,
+    footerVisible: Boolean = false,
+    leadingHead: (HEAD.() -> Unit)? = null,
+    trailingHead: (HEAD.() -> Unit)? = null,
+    leadingBody: (BODY.() -> Unit)? = null,
+    trailingBody: (BODY.() -> Unit)? = null,
+) {
+    this.respondHtml(
+        title = title,
+        status = status,
+        copyright = copyright,
+        footer = footer,
+        siteName = siteName,
+        description = description,
+        keywords = keywords,
+        cardImage = cardImage,
+        headerVisible = headerVisible,
+        footerVisible = footerVisible,
+        leadingHead = leadingHead,
+        trailingHead = {
+            trailingHead?.invoke(this)
+
+            script {
+                type = "text/javascript"
+                async = true
+                src = "frontend.js"
+            }
+        },
+        leadingBody = leadingBody,
+        trailingBody = trailingBody,
+        mainBodyContent = {
+            main {
+                section {
+                    id = "loading-container"
+                    classes = setOf(
+                        "section",
+                        "is-flex",
+                        "is-align-items-center",
+                        "is-justify-content-center",
+                        "is-fullheight"
+                    )
+
+                    div {
+                        classes = setOf("has-text-centered")
+
+                        progress {
+                            id = "loading-indicator"
+                            classes = setOf(
+                                "progress",
+                                "is-small",
+                                "is-primary"
+                            )
+                            max = "100"
+                        }
+                    }
+                }
+
+                div {
+                    id = "application-root"
+                }
+            }
+        }
+    )
 }
