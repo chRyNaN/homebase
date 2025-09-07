@@ -113,7 +113,7 @@ internal suspend fun ApplicationCall.respondHtml(
     }
 }
 
-internal suspend fun ApplicationCall.respondAppHtmlPage(
+internal suspend fun ApplicationCall.respondFrontendAppHtmlPage(
     title: String = "Home Base",
     status: HttpStatusCode = HttpStatusCode.OK,
     copyright: String? = null,
