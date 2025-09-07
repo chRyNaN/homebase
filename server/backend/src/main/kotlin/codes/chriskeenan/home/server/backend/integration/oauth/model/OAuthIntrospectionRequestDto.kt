@@ -4,9 +4,9 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
-public data class OAuthIntrospectionRequestDto public constructor(
-    @SerialName(value = "token") public val token: String,
-    @SerialName(value = "token_type_hint") public val tokenTypeHint: String? = null,
-    @SerialName(value = "client_id") public val clientId: String? = null,
-    @SerialName(value = "client_secret") public val clientSecret: String? = null,
+internal data class OAuthIntrospectionRequestDto(
+    @SerialName(value = "token") val token: String,
+    @SerialName(value = "token_type_hint") val tokenTypeHint: String? = null,
+    @SerialName(value = "client_id") val clientId: String? = null,
+    @SerialName(value = "client_secret") val clientSecret: String? = null,
 )
