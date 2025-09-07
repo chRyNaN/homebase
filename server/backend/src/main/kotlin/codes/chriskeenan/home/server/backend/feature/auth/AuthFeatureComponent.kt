@@ -4,8 +4,11 @@ import codes.chriskeenan.home.server.backend.app.di.ApplicationDependencies
 import codes.chriskeenan.home.server.backend.app.di.FeatureComponent
 import codes.chriskeenan.home.server.backend.app.di.FeatureScoped
 import codes.chriskeenan.home.server.backend.app.plugin.applicationDependencies
+import codes.chriskeenan.home.server.backend.feature.auth.data.DefaultWebAuthnCredentialRepository
+import com.yubico.webauthn.CredentialRepository
 import io.ktor.server.application.Application
 import me.tatarka.inject.annotations.Component
+import me.tatarka.inject.annotations.Provides
 
 @Component
 @FeatureScoped
@@ -14,6 +17,12 @@ internal abstract class AuthFeatureComponent internal constructor(
 ) : FeatureComponent<AuthFeature>() {
 
     abstract override val feature: AuthFeature
+
+    @Provides
+    @FeatureScoped
+    internal fun provideWebAuthnCredentialRepository(
+        repository: DefaultWebAuthnCredentialRepository
+    ): CredentialRepository = repository
 
     internal companion object
 }

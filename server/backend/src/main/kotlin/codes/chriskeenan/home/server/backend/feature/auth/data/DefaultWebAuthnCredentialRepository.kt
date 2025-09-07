@@ -32,31 +32,30 @@ internal class DefaultWebAuthnCredentialRepository @Inject internal constructor(
             }.toSet()
         }
 
+    override fun getUserHandleForUsername(username: String): Optional<ByteArray> =
+        runBlocking(dispatcher) {
+            val userId = repository.getUserIdByUsername(username) ?: return@runBlocking Optional.empty()
+            Optional.of(ByteArray(Uuid.parse(userId).toByteArray()))
+        }
 
-    override fun getUserHandleForUsername(username: String): Optional<ByteArray> = runBlocking(dispatcher) {
-        val userId = repository.getUserIdByUsername(username) ?: return@runBlocking Optional.empty()
-        Optional.of(ByteArray(Uuid.parse(userId).toByteArray()))
-    }
-
-
-    override fun getUsernameForUserHandle(userHandle: ByteArray): Optional<String> = runBlocking(dispatcher) {
-        val userId = Uuid.fromByteArrayOrNull(userHandle.bytes) ?: return@runBlocking Optional.empty()
-        Optional.ofNullable(repository.getUsernameByUserId(userId.toHexString()))
-    }
-
+    override fun getUsernameForUserHandle(userHandle: ByteArray): Optional<String> =
+        runBlocking(dispatcher) {
+            val userId = Uuid.fromByteArrayOrNull(userHandle.bytes) ?: return@runBlocking Optional.empty()
+            Optional.ofNullable(repository.getUsernameByUserId(userId.toHexString()))
+        }
 
     override fun lookup(
         credentialId: ByteArray,
         userHandle: ByteArray
-    ): Optional<RegisteredCredential> = runBlocking(dispatcher) {
-        val userId = Uuid.fromByteArrayOrNull(userHandle.bytes) ?: return@runBlocking Optional.empty()
-        val credential = repository.getByCredentialIdAndUserId(
-            credentialId = credentialId.bytes,
-            userId = userId.toHexString()
-        ) ?: return@runBlocking Optional.empty()
-        Optional.of(credential.toRegisteredCredential())
-    }
-
+    ): Optional<RegisteredCredential> =
+        runBlocking(dispatcher) {
+            val userId = Uuid.fromByteArrayOrNull(userHandle.bytes) ?: return@runBlocking Optional.empty()
+            val credential = repository.getByCredentialIdAndUserId(
+                credentialId = credentialId.bytes,
+                userId = userId.toHexString()
+            ) ?: return@runBlocking Optional.empty()
+            Optional.of(credential.toRegisteredCredential())
+        }
 
     override fun lookupAll(credentialId: ByteArray): Set<RegisteredCredential> = runBlocking(dispatcher) {
         repository.getByCredentialId(credentialId.bytes).map {
