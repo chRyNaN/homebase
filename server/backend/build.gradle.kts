@@ -98,7 +98,12 @@ dependencies {
     implementation(libs.sqldelight.runtime)
     implementation(libs.sqldelight.driver.jdbc)
     implementation(libs.sqldelight.coroutines.extensions)
-    implementation(libs.kodetools.storagex.sqldelight.core)
+
+    // Database Pooling - HikariCP
+    implementation(libs.database.pooling.hikari)
+
+    // Database Driver - PostgreSQL
+    implementation(libs.database.driver.postgresql)
 
 
     // TESTING

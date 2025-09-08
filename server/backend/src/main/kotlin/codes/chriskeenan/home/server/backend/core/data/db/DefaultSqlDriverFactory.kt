@@ -1,0 +1,36 @@
+package codes.chriskeenan.home.server.backend.core.data.db
+
+import app.cash.sqldelight.db.SqlDriver
+import app.cash.sqldelight.driver.jdbc.asJdbcDriver
+import codes.chriskeenan.home.server.backend.app.config.AppConfig
+import codes.chriskeenan.home.server.backend.app.config.DatabaseConfig
+import com.zaxxer.hikari.HikariConfig
+import com.zaxxer.hikari.HikariDataSource
+import me.tatarka.inject.annotations.Inject
+import javax.sql.DataSource
+import kotlin.apply
+
+internal class DefaultSqlDriverFactory @Inject internal constructor(
+    private val appConfigLoader: AppConfig.Loader,
+) : SqlDriverFactory {
+
+    override fun create(): SqlDriver {
+        val dataSource = appConfigLoader.load().database.toDataSource()
+        val driver = dataSource.asJdbcDriver()
+        return driver
+    }
+
+    private fun DatabaseConfig.toDataSource(): DataSource {
+        val databaseConfig = this
+        val hikariConfig = HikariConfig().apply {
+            jdbcUrl = databaseConfig.url
+            driverClassName = org.postgresql.Driver::class.java.getName()
+            username = databaseConfig.username
+            password = databaseConfig.password?.value
+            maximumPoolSize = 5 // Adjust pool size as needed
+            leakDetectionThreshold = 2000
+        }
+
+        return HikariDataSource(hikariConfig)
+    }
+}

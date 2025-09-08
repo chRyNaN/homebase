@@ -236,6 +236,10 @@ webauthn-server = "2.7.0"
 
 ui-qrcode-qrose = "1.0.1"
 
+database-pooling-hikari = "7.0.2"
+
+database-driver-postgresql = "42.7.5"
+
 [libraries]
 
 # Kotlin
@@ -377,6 +381,10 @@ sqldelight-driver-native = { module = "app.cash.sqldelight:native-driver", versi
 sqldelight-driver-jvm = { module = "app.cash.sqldelight:sqlite-driver", version.ref = "sqldelight" }
 sqldelight-driver-jdbc = { module = "app.cash.sqldelight:jdbc-driver", version.ref = "sqldelight" }
 sqldelight-postgresql-dialect = { module = "app.cash.sqldelight:postgresql-dialect", version.ref = "sqldelight" }
+
+database-pooling-hikari = { module = "com.zaxxer:HikariCP", version.ref = "database-pooling-hikari" }
+
+database-driver-postgresql = { module = "org.postgresql:postgresql", version.ref = "database-driver-postgresql" }
 
 paging-common = { module = "app.cash.paging:paging-common", version.ref = "paging" }
 paging-compose = { module = "app.cash.paging:paging-compose-common", version.ref = "paging" }

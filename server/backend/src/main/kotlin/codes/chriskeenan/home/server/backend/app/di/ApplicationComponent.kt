@@ -10,7 +10,8 @@ import codes.chriskeenan.home.server.backend.feature.DefaultFeatureRegistry
 import codes.chriskeenan.home.server.backend.feature.DefaultFeatureRegistryProvider
 import codes.chriskeenan.home.server.backend.feature.Feature
 import codes.chriskeenan.home.server.backend.core.api.route.AllRoutes
-import codes.chriskeenan.home.server.backend.di.create
+import codes.chriskeenan.home.server.backend.core.data.db.DefaultSqlDriverFactory
+import codes.chriskeenan.home.server.backend.core.data.db.SqlDriverFactory
 import codes.chriskeenan.home.server.backend.integration.oauth.di.OAuthIntegrationDependencies
 import codes.chriskeenan.home.server.backend.util.KtorLogger
 import codes.chriskeenan.home.server.backend.util.Logger
@@ -91,6 +92,10 @@ internal abstract class ApplicationComponent internal constructor(
     @Provides
     @ApplicationScoped
     internal fun provideFeatureRegistry(registry: DefaultFeatureRegistry): Feature.Registry = registry
+
+    @Provides
+    @ApplicationScoped
+    internal fun provideSqlDriverFactory(factory: DefaultSqlDriverFactory): SqlDriverFactory = factory
 
     companion object
 }

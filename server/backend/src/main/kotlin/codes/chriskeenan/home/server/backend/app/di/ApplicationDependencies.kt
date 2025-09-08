@@ -21,7 +21,7 @@ public interface ApplicationDependencies : Dependencies,
 
     public val json: Json
     public val httpClient: HttpClient
-    public val clock: Clock
+    public val clock: kotlinx.datetime.Clock
     public val allRoutes: AllRoutes
     public val logger: Logger
     public val applicationCoroutineScope: CoroutineScope
