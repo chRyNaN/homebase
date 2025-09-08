@@ -8,7 +8,7 @@ import app.cash.sqldelight.db.SqlDriver
  * This interface provides a way to create different [SqlDriver] implementations for interacting with SQL databases.
  * Implementations handle the specific details of driver creation, such as database connection setup.
  */
-public fun interface SqlDriverFactory {
+public interface SqlDriverManager : AutoCloseable {
 
     /**
      * Creates and returns a new [SqlDriver] instance.
@@ -18,7 +18,9 @@ public fun interface SqlDriverFactory {
      *
      * @return A newly created [SqlDriver] instance ready for database operations.
      */
-    public fun create(): SqlDriver
+    public fun get(): SqlDriver
+
+    override fun close()
 
     public companion object
 }

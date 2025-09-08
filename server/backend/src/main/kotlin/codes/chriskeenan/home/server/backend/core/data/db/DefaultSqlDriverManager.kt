@@ -10,11 +10,28 @@ import me.tatarka.inject.annotations.Inject
 import javax.sql.DataSource
 import kotlin.apply
 
-internal class DefaultSqlDriverFactory @Inject internal constructor(
+internal class DefaultSqlDriverManager @Inject internal constructor(
     private val appConfigLoader: AppConfig.Loader,
-) : SqlDriverFactory {
+) : SqlDriverManager {
 
-    override fun create(): SqlDriver {
+    private var sqlDriver: SqlDriver? = null
+
+    override fun get(): SqlDriver {
+        sqlDriver?.let { return it }
+
+        val driver = getFreshSqlDriver()
+
+        sqlDriver = driver
+
+        return driver
+    }
+
+    override fun close() {
+        sqlDriver?.close()
+        sqlDriver = null
+    }
+
+    private fun getFreshSqlDriver(): SqlDriver {
         val dataSource = appConfigLoader.load().database.toDataSource()
         val driver = dataSource.asJdbcDriver()
         return driver

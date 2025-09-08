@@ -6,7 +6,7 @@ import codes.chriskeenan.home.server.backend.app.di.FeatureScoped
 import codes.chriskeenan.home.server.backend.app.plugin.applicationDependencies
 import codes.chriskeenan.home.server.backend.feature.auth.data.DefaultWebAuthnCredentialRepository
 import codes.chriskeenan.home.server.backend.feature.auth.data.repository.WebAuthnCredentialRepository
-import codes.chriskeenan.home.server.backend.feature.auth.data.repository.SqlDelightWebAuthnCredentialRepository
+import codes.chriskeenan.home.server.backend.feature.auth.data.db.source.WebAuthnCredentialDatabaseSource
 import com.yubico.webauthn.CredentialRepository
 import io.ktor.server.application.Application
 import me.tatarka.inject.annotations.Component
@@ -28,9 +28,9 @@ internal abstract class AuthFeatureComponent internal constructor(
 
     @Provides
     @FeatureScoped
-    internal fun bindWebAuthnCredentialRepository(
-        impl: SqlDelightWebAuthnCredentialRepository
-    ): WebAuthnCredentialRepository = impl
+    internal fun provideWebAuthnCredentialRepository(
+        source: WebAuthnCredentialDatabaseSource
+    ): WebAuthnCredentialRepository = source
 
     internal companion object
 }

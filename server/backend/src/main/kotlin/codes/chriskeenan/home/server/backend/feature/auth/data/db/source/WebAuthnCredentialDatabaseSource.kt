@@ -1,35 +1,38 @@
-package codes.chriskeenan.home.server.backend.feature.auth.data.repository
+package codes.chriskeenan.home.server.backend.feature.auth.data.db.source
 
+import codes.chriskeenan.home.server.backend.feature.auth.data.db.AuthDatabase
+import codes.chriskeenan.home.server.backend.feature.auth.data.db.Webauthn_credentials
 import codes.chriskeenan.home.server.backend.feature.auth.data.model.WebAuthnCredential
 import codes.chriskeenan.home.server.backend.feature.auth.data.model.WebAuthnCredentialIdAndTransports
-import codes.chriskeenan.home.server.backend.feature.users.data.db.UsersDatabase
+import codes.chriskeenan.home.server.backend.feature.auth.data.repository.WebAuthnCredentialRepository
+import me.tatarka.inject.annotations.Inject
 import java.time.OffsetDateTime
+import java.time.ZoneOffset
 import java.util.UUID
 import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
-import me.tatarka.inject.annotations.Inject
 
 @OptIn(ExperimentalTime::class)
-internal class SqlDelightWebAuthnCredentialRepository @Inject constructor(
-    private val db: UsersDatabase,
+internal class WebAuthnCredentialDatabaseSource @Inject constructor(
+    private val db: AuthDatabase,
 ) : WebAuthnCredentialRepository {
 
     private fun OffsetDateTime.toKInstant(): Instant = Instant.fromEpochMilliseconds(this.toInstant().toEpochMilli())
-    private fun Instant.toOffsetDateTime(): OffsetDateTime = OffsetDateTime.ofInstant(java.time.Instant.ofEpochMilli(this.toEpochMilliseconds()), java.time.ZoneOffset.UTC)
+    private fun Instant.toOffsetDateTime(): OffsetDateTime = OffsetDateTime.ofInstant(java.time.Instant.ofEpochMilli(this.toEpochMilliseconds()), ZoneOffset.UTC)
 
     override suspend fun insert(credential: WebAuthnCredential) {
         db.webAuthnCredentialsQueries.insertCredential(
             id = UUID.fromString(credential.id),
-            rp_id = credential.rpId,
-            credential_id = credential.credentialId,
-            user_id = UUID.fromString(credential.userId),
-            public_key_cose = credential.publicKey,
-            signature_count = credential.signatureCount,
+            rpId = credential.rpId,
+            credentialId = credential.credentialId,
+            userId = UUID.fromString(credential.userId),
+            publicKeyCose = credential.publicKey,
+            signatureCount = credential.signatureCount,
             aaguid = credential.aaguid?.let { UUID.fromString(it) },
             transports = credential.transports.toTypedArray(),
-            display_name = credential.displayName,
-            backup_eligible = credential.backupEligible,
-            backup_state = credential.backupState,
+            displayName = credential.displayName,
+            backupEligible = credential.backupEligible,
+            backupState = credential.backupState,
         )
     }
 
@@ -55,8 +58,8 @@ internal class SqlDelightWebAuthnCredentialRepository @Inject constructor(
 
     override suspend fun getByCredentialIdAndUserId(credentialId: ByteArray, userId: String, rpId: String?): WebAuthnCredential? {
         val res = db.webAuthnCredentialsQueries.getCredentialByCredentialIdAndUserId(
-            credential_id = credentialId,
-            user_id = UUID.fromString(userId)
+            credentialId = credentialId,
+            userId = UUID.fromString(userId)
         ).executeAsOneOrNull()?.toModel()
         return if (rpId == null) res else res?.takeIf { it.rpId == rpId }
     }
@@ -75,7 +78,7 @@ internal class SqlDelightWebAuthnCredentialRepository @Inject constructor(
     override suspend fun getUsernameByUserId(userId: String): String? =
         db.usersQueries.getUsernameById(UUID.fromString(userId)).executeAsOneOrNull()
 
-    private fun codes.chriskeenan.home.server.backend.feature.users.data.db.Webauthn_credentials.toModel(): WebAuthnCredential =
+    private fun Webauthn_credentials.toModel(): WebAuthnCredential =
         WebAuthnCredential(
             id = this.id.toString(),
             rpId = this.rp_id,
