@@ -139,6 +139,11 @@ java {
 
 sqldelight {
     databases {
+        create("AuthDatabase") {
+            srcDirs("src/main/sqldelight/auth")
+            packageName.set("codes.chriskeenan.home.server.backend.feature.auth.data.db")
+            dialect(libs.sqldelight.postgresql.dialect)
+        }
         create("UsersDatabase") {
             srcDirs("src/main/sqldelight/users")
             packageName.set("codes.chriskeenan.home.server.backend.feature.users.data.db")
