@@ -4,7 +4,8 @@ import codes.chriskeenan.home.server.backend.app.di.dependency.FeatureDependenci
 import codes.chriskeenan.home.server.backend.app.di.scope.FeatureScoped
 
 @FeatureScoped
-public abstract class FeatureComponent<Feature> : FeatureDependencies<Feature> {
+internal abstract class FeatureComponent<Feature> : BaseComponent(),
+    FeatureDependencies<Feature> {
 
-    public companion object
+    companion object
 }

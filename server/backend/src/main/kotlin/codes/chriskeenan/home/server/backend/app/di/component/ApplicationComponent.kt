@@ -36,7 +36,8 @@ import kotlin.time.ExperimentalTime
 internal abstract class ApplicationComponent internal constructor(
     override val application: Application,
     @get:Provides internal val coroutineScope: CoroutineScope
-) : ApplicationDependencies,
+) : BaseComponent(),
+    ApplicationDependencies,
     OAuthIntegrationDependencies {
 
     abstract override val clock: Clock
