@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.server.backend.app.di
+package codes.chriskeenan.home.server.backend.app.di.scope
 
 import me.tatarka.inject.annotations.Scope
 

@@ -1,8 +1,5 @@
 package codes.chriskeenan.home.server.backend.app
 
-import codes.chriskeenan.home.server.backend.app.di.ApplicationComponent
-import codes.chriskeenan.home.server.backend.app.di.ApplicationDependencies
-import codes.chriskeenan.home.server.backend.app.di.create
 import codes.chriskeenan.home.server.backend.app.plugin.ApplicationDependencyInjection
 import codes.chriskeenan.home.server.backend.app.plugin.Features
 import codes.chriskeenan.home.server.backend.app.plugin.applicationDependencies
@@ -44,12 +41,7 @@ public fun Application.applicationModule(
     coroutineScope: CoroutineScope = CoroutineScope(this.coroutineContext + SupervisorJob())
 ) {
     install(ApplicationDependencyInjection) {
-        factory = ApplicationDependencies.Factory { application ->
-            ApplicationComponent.create(
-                application = application,
-                coroutineScope = coroutineScope
-            )
-        }
+        this.coroutineScope = coroutineScope
     }
 
     install(Features)

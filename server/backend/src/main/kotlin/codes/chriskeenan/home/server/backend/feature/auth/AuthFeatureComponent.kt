@@ -1,8 +1,8 @@
 package codes.chriskeenan.home.server.backend.feature.auth
 
-import codes.chriskeenan.home.server.backend.app.di.ApplicationDependencies
-import codes.chriskeenan.home.server.backend.app.di.FeatureComponent
-import codes.chriskeenan.home.server.backend.app.di.FeatureScoped
+import codes.chriskeenan.home.server.backend.app.di.dependency.ApplicationDependencies
+import codes.chriskeenan.home.server.backend.app.di.component.FeatureComponent
+import codes.chriskeenan.home.server.backend.app.di.scope.FeatureScoped
 import codes.chriskeenan.home.server.backend.app.plugin.applicationDependencies
 import codes.chriskeenan.home.server.backend.feature.auth.data.DefaultWebAuthnCredentialRepository
 import codes.chriskeenan.home.server.backend.feature.auth.data.repository.WebAuthnCredentialRepository

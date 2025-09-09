@@ -1,7 +1,7 @@
 package codes.chriskeenan.home.server.backend.integration.oauth.di
 
 import codes.chriskeenan.home.server.backend.app.config.AppConfig
-import codes.chriskeenan.home.server.backend.app.di.ApplicationScoped
+import codes.chriskeenan.home.server.backend.app.di.scope.ApplicationScoped
 import codes.chriskeenan.home.server.backend.app.di.qualifier.OAuthKtorFit
 import codes.chriskeenan.home.server.backend.integration.oauth.DefaultOAuthService
 import codes.chriskeenan.home.server.backend.integration.oauth.OAuthService

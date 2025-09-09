@@ -1,7 +1,10 @@
-package codes.chriskeenan.home.server.backend.app.di
+package codes.chriskeenan.home.server.backend.app.di.component
 
 import codes.chriskeenan.home.server.backend.app.config.AppConfig
 import codes.chriskeenan.home.server.backend.app.config.DefaultAppConfigLoader
+import codes.chriskeenan.home.server.backend.app.di.dependency.ApplicationDependencies
+import codes.chriskeenan.home.server.backend.app.di.create
+import codes.chriskeenan.home.server.backend.app.di.scope.ApplicationScoped
 import codes.chriskeenan.home.server.backend.core.data.DefaultHostProvider
 import codes.chriskeenan.home.server.backend.core.data.DefaultServerAppInfoProvider
 import codes.chriskeenan.home.server.backend.core.data.HostProvider
@@ -21,11 +24,13 @@ import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.application.Application
 import io.ktor.server.application.ApplicationEnvironment
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.datetime.Clock
 import kotlinx.serialization.json.Json
 import me.tatarka.inject.annotations.Component
 import me.tatarka.inject.annotations.Provides
+import kotlin.time.Clock
+import kotlin.time.ExperimentalTime
 
+@OptIn(ExperimentalTime::class)
 @Component
 @ApplicationScoped
 internal abstract class ApplicationComponent internal constructor(

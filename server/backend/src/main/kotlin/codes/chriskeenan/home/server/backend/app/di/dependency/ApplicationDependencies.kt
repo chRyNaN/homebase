@@ -1,6 +1,7 @@
-package codes.chriskeenan.home.server.backend.app.di
+package codes.chriskeenan.home.server.backend.app.di.dependency
 
 import codes.chriskeenan.home.server.backend.app.config.AppConfig
+import codes.chriskeenan.home.server.backend.app.di.scope.ApplicationScoped
 import codes.chriskeenan.home.server.backend.core.data.HostProvider
 import codes.chriskeenan.home.server.backend.core.data.ServerAppInfoProvider
 import codes.chriskeenan.home.server.backend.feature.Feature
@@ -16,12 +17,11 @@ import kotlin.time.ExperimentalTime
 
 @OptIn(ExperimentalTime::class)
 @ApplicationScoped
-public interface ApplicationDependencies : Dependencies,
-    AutoCloseable {
+public interface ApplicationDependencies : Dependencies {
 
     public val json: Json
     public val httpClient: HttpClient
-    public val clock: kotlinx.datetime.Clock
+    public val clock: Clock
     public val allRoutes: AllRoutes
     public val logger: Logger
     public val applicationCoroutineScope: CoroutineScope
@@ -32,12 +32,6 @@ public interface ApplicationDependencies : Dependencies,
     public val featureRegistryProvider: Feature.RegistryProvider
     public val featureRegistry: Feature.Registry
     public val oAuthService: OAuthService
-
-    public override fun close() {}
-
-    public fun interface Factory {
-        public fun create(application: Application): ApplicationDependencies
-    }
 
     public companion object
 }
