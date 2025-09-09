@@ -72,6 +72,7 @@ kotlin = "2.2.10"
 ##  ⬆ = "2.2.20-Beta1"
 ##  ⬆ = "2.2.20-Beta2"
 ##  ⬆ = "2.2.20-RC"
+##  ⬆ = "2.2.20-RC2"
 
 kotlinx-coroutines = "1.10.2"
 kotlinx-serialization = "1.9.0"
@@ -79,7 +80,7 @@ kotlinx-serialization = "1.9.0"
 ktor = "3.2.3"
 ##⬆ = "3.3.0-eap-115"
 
-css-dsl = "2025.8.20"
+css-dsl = "2025.9.4"
 
 sqldelight = "2.1.0"
 
@@ -135,12 +136,15 @@ android-gradle-plugin = "8.9.1"
 ##                 ⬆ = "8.13.0-alpha04"
 ##                 ⬆ = "8.13.0-rc01"
 ##                 ⬆ = "8.13.0-rc02"
+##                 ⬆ = "8.13.0"
 ##                 ⬆ = "9.0.0-alpha01"
 ##                 ⬆ = "9.0.0-alpha02"
+##                 ⬆ = "9.0.0-alpha03"
+##                 ⬆ = "9.0.0-alpha04"
 
 # Compose
-compose = "1.9.0-beta03"
-##   ⬆ = "1.9.0-rc01"
+compose = "1.9.0-rc01"
+##   ⬆ = "1.10.0-alpha01"
 compose-compiler = "2.2.0"
 
 # AndroidX
@@ -156,11 +160,11 @@ activity = "1.10.1"
 ##    ⬆ = "1.12.0-alpha05"
 ##    ⬆ = "1.12.0-alpha06"
 ##    ⬆ = "1.12.0-alpha07"
-androidx-lifecycle = "2.9.2"
-androidx-lifecycle-viewmodel-compose = "2.9.2"
+androidx-lifecycle = "2.9.3"
+androidx-lifecycle-viewmodel-compose = "2.9.3"
+##                                ⬆ = "2.10.0-alpha01"
 
-androidx-navigation = "2.9.0-beta05"
-##               ⬆ = "2.9.0-rc01"
+androidx-navigation = "2.9.0-rc01"
 
 androidx-browser = "1.9.0"
 ##            ⬆ = "1.10.0-alpha01"
@@ -185,13 +189,14 @@ androidx-paging = "3.3.6"
 
 paging = "3.3.0-alpha02-0.5.1"
 
-glance = "1.2.0-alpha01"
+glance = "1.2.0-beta01"
 android-desugar = "2.1.5"
 
 ksp = "2.2.10-2.0.2"
 ##⬆= "2.2.20-Beta1-2.0.2"
 ##⬆= "2.2.20-Beta2-2.0.2"
 ##⬆= "2.2.20-RC-2.0.2"
+##⬆= "2.2.20-RC2-2.0.2"
 
 # Testing
 kotlinx-coroutines-test = "1.10.2"
@@ -210,10 +215,7 @@ kodetools-statex = "1.0.0-beta05"
 kodetools-storagex = "1.0.0-alpha04"
 kodetools-compose-serialization = "1.0.0-alpha03"
 
-kotlinx-datetime = "0.6.2"
-##            ⬆ = "0.7.0"
-##            ⬆ = "0.7.0-0.6.x-compat"
-##            ⬆ = "0.7.1"
+kotlinx-datetime = "0.7.1"
 ##            ⬆ = "0.7.1-0.6.x-compat"
 
 image-coil = "3.3.0"
@@ -225,20 +227,25 @@ google-barcode-scanner = "17.3.0"
 window-size = "0.5.0"
 
 jellyfin = "1.7.0-beta.5"
+##    ⬆ = "1.7.0-beta.6"
 
 app-auth = "0.11.1"
 
 logback = "1.5.18"
 
 hoplite = "2.9.0"
+##   ⬆ = "3.0.0.RC1"
 
 webauthn-server = "2.7.0"
+##           ⬆ = "2.8.0-alpha1"
+##           ⬆ = "2.8.0-alpha2"
+##           ⬆ = "2.8.0-alpha3"
 
 ui-qrcode-qrose = "1.0.1"
 
 database-pooling-hikari = "7.0.2"
 
-database-driver-postgresql = "42.7.5"
+database-driver-postgresql = "42.7.7"
 
 [libraries]
 
