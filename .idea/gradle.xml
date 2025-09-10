@@ -42,6 +42,11 @@
             <option value="$PROJECT_DIR$/server/backend" />
             <option value="$PROJECT_DIR$/server/frontend" />
             <option value="$PROJECT_DIR$/shared" />
+            <option value="$PROJECT_DIR$/shared/port" />
+            <option value="$PROJECT_DIR$/shared/port/network" />
+            <option value="$PROJECT_DIR$/shared/port/runtime" />
+            <option value="$PROJECT_DIR$/shared/port/storage" />
+            <option value="$PROJECT_DIR$/shared/port/telemetry" />
           </set>
         </option>
       </GradleProjectSettings>
