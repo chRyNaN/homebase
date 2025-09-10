@@ -40,6 +40,11 @@ kotlin {
         val commonMain by getting {
             dependencies {
                 api(project(":shared"))
+                api(project(":shared:port:network"))
+                api(project(":shared:port:runtime"))
+                api(project(":shared:port:storage"))
+                api(project(":shared:port:telemetry"))
+                
                 api(project(":client:core:data"))
                 api(project(":client:core:ui"))
 

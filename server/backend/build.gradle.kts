@@ -26,6 +26,10 @@ kotlin {
 
 dependencies {
     implementation(project(":shared"))
+    implementation(project(":shared:port:network"))
+    implementation(project(":shared:port:runtime"))
+    implementation(project(":shared:port:storage"))
+    implementation(project(":shared:port:telemetry"))
 
     // Coroutines
     // https://github.com/Kotlin/kotlinx.coroutines

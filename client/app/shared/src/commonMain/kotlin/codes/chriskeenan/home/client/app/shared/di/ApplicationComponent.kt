@@ -3,8 +3,8 @@ package codes.chriskeenan.home.client.app.shared.di
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.staticCompositionLocalOf
-import codes.chriskeenan.home.client.app.shared.analytics.AnalyticsRecorder
-import codes.chriskeenan.home.client.app.shared.analytics.LoggerAnalyticsRecorder
+import codes.chriskeenan.home.shared.port.telemetry.analytics.AnalyticsRecorder
+import codes.chriskeenan.home.shared.port.telemetry.analytics.LoggerAnalyticsRecorder
 import codes.chriskeenan.home.client.app.shared.util.HomeImageLoaderFactory
 import codes.chriskeenan.home.client.app.shared.util.Logger
 import coil3.SingletonImageLoader

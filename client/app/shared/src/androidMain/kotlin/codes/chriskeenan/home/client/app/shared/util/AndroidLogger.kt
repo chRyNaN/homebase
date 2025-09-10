@@ -1,6 +1,8 @@
 package codes.chriskeenan.home.client.app.shared.util
 
 import android.util.Log
+import codes.chriskeenan.home.shared.port.telemetry.Logger
+import codes.chriskeenan.home.shared.port.telemetry.Severity
 
 internal actual val PlatformLogger: Logger = AndroidLogger
 

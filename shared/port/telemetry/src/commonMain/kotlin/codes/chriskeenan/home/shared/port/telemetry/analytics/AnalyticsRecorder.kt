@@ -1,8 +1,5 @@
-package codes.chriskeenan.home.client.app.shared.analytics
+package codes.chriskeenan.home.shared.port.telemetry.analytics
 
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import codes.chriskeenan.home.client.app.shared.di.LocalApplicationComponent
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -65,12 +62,3 @@ public suspend fun AnalyticsRecorder.recordEvent(name: String): Unit =
         event = GenericAnalyticsEvent(name),
         serializer = GenericAnalyticsEvent.serializer()
     )
-
-@Composable
-public fun rememberAnalyticsRecorder(): AnalyticsRecorder {
-    val applicationComponent = LocalApplicationComponent.current
-
-    return remember(applicationComponent) {
-        applicationComponent.analyticsRecorder
-    }
-}

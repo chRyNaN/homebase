@@ -1,12 +1,11 @@
-package codes.chriskeenan.home.client.app.shared.analytics
+package codes.chriskeenan.home.shared.port.telemetry.analytics
 
-import codes.chriskeenan.home.client.app.shared.util.Logger
-import codes.chriskeenan.home.client.app.shared.util.info
+import codes.chriskeenan.home.shared.port.telemetry.Logger
+import codes.chriskeenan.home.shared.port.telemetry.info
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.json.Json
-import me.tatarka.inject.annotations.Inject
 
-public class LoggerAnalyticsRecorder @Inject public constructor(
+public class LoggerAnalyticsRecorder public constructor(
     private val logger: Logger,
     private val json: Json
 ) : AnalyticsRecorder {

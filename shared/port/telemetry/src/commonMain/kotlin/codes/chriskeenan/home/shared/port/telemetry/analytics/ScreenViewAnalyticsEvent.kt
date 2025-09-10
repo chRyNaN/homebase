@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.client.app.shared.analytics
+package codes.chriskeenan.home.shared.port.telemetry.analytics
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

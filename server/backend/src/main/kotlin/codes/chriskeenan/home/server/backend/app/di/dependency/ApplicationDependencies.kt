@@ -7,7 +7,7 @@ import codes.chriskeenan.home.server.backend.core.data.ServerAppInfoProvider
 import codes.chriskeenan.home.server.backend.feature.Feature
 import codes.chriskeenan.home.server.backend.core.api.route.AllRoutes
 import codes.chriskeenan.home.server.backend.integration.oauth.OAuthService
-import codes.chriskeenan.home.server.backend.util.Logger
+import codes.chriskeenan.home.shared.port.telemetry.Logger
 import io.ktor.client.*
 import io.ktor.server.application.Application
 import kotlinx.coroutines.CoroutineScope
