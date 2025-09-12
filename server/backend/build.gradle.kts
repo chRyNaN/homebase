@@ -30,6 +30,7 @@ dependencies {
     implementation(project(":shared:port:runtime"))
     implementation(project(":shared:port:storage"))
     implementation(project(":shared:port:telemetry"))
+    implementation(project(":shared:port:validation"))
 
     // Coroutines
     // https://github.com/Kotlin/kotlinx.coroutines

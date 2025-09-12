@@ -40,6 +40,7 @@ include(":shared:port:network")
 include(":shared:port:telemetry")
 include(":shared:port:runtime")
 include(":shared:port:storage")
+include(":shared:port:validation")
 
 include(":client:core:ui")
 include(":client:core:data")

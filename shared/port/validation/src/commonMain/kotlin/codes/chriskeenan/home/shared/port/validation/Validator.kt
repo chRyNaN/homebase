@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.client.app.shared.util.validation
+package codes.chriskeenan.home.shared.port.validation
 
 /**
  * A [Validator] performs validation on an input type of [T] and returns a [Result] of type [R].

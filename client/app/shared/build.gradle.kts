@@ -44,7 +44,8 @@ kotlin {
                 api(project(":shared:port:runtime"))
                 api(project(":shared:port:storage"))
                 api(project(":shared:port:telemetry"))
-                
+                api(project(":shared:port:validation"))
+
                 api(project(":client:core:data"))
                 api(project(":client:core:ui"))
 

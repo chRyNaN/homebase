@@ -1,10 +1,10 @@
 package codes.chriskeenan.home.client.app.shared.feature.landing.domain
 
 import codes.chriskeenan.home.client.app.shared.util.Uri
-import codes.chriskeenan.home.client.app.shared.util.validation.IPv4AddressValidator
-import codes.chriskeenan.home.client.app.shared.util.validation.IPv6AddressValidator
-import codes.chriskeenan.home.client.app.shared.util.validation.Validator
-import codes.chriskeenan.home.client.app.shared.util.validation.isValid
+import codes.chriskeenan.home.shared.port.validation.IPv4AddressValidator
+import codes.chriskeenan.home.shared.port.validation.IPv6AddressValidator
+import codes.chriskeenan.home.shared.port.validation.Validator
+import codes.chriskeenan.home.shared.port.validation.isValid
 
 internal object HostNameValidator : Validator<String, String> {
 

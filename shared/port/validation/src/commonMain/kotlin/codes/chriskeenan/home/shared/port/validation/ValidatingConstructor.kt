@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.client.app.shared.util.validation
+package codes.chriskeenan.home.shared.port.validation
 
 /**
  * Represents a [Validator] component that can be used to construct new instances of a type after validation using the

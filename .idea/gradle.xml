@@ -47,6 +47,7 @@
             <option value="$PROJECT_DIR$/shared/port/runtime" />
             <option value="$PROJECT_DIR$/shared/port/storage" />
             <option value="$PROJECT_DIR$/shared/port/telemetry" />
+            <option value="$PROJECT_DIR$/shared/port/validation" />
           </set>
         </option>
       </GradleProjectSettings>

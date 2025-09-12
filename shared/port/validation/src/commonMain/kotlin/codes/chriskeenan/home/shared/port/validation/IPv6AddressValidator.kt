@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.client.app.shared.util.validation
+package codes.chriskeenan.home.shared.port.validation
 
 /**
  * Determines whether a [String] is in a valid IPv6 Address format.

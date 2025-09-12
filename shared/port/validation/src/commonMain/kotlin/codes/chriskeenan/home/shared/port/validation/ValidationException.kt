@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.client.app.shared.util.validation
+package codes.chriskeenan.home.shared.port.validation
 
 /**
  * Represents a validation exception.

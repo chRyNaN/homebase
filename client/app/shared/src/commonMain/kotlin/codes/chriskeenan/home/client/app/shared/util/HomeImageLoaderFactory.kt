@@ -26,31 +26,31 @@ public class HomeImageLoaderFactory @Inject public constructor(
                     throwable: Throwable?
                 ) {
                     when (level) {
-                        Logger.Level.Verbose -> codes.chriskeenan.home.client.app.shared.util.Logger.verbose(
+                        Logger.Level.Verbose -> codes.chriskeenan.home.shared.port.telemetry.Logger.verbose(
                             message = message ?: "",
                             cause = throwable,
                             tag = tag
                         )
 
-                        Logger.Level.Debug -> codes.chriskeenan.home.client.app.shared.util.Logger.debug(
+                        Logger.Level.Debug -> codes.chriskeenan.home.shared.port.telemetry.Logger.debug(
                             message = message ?: "",
                             cause = throwable,
                             tag = tag
                         )
 
-                        Logger.Level.Info -> codes.chriskeenan.home.client.app.shared.util.Logger.info(
+                        Logger.Level.Info -> codes.chriskeenan.home.shared.port.telemetry.Logger.info(
                             message = message ?: "",
                             cause = throwable,
                             tag = tag
                         )
 
-                        Logger.Level.Warn -> codes.chriskeenan.home.client.app.shared.util.Logger.warning(
+                        Logger.Level.Warn -> codes.chriskeenan.home.shared.port.telemetry.Logger.warning(
                             message = message ?: "",
                             cause = throwable,
                             tag = tag
                         )
 
-                        Logger.Level.Error -> codes.chriskeenan.home.client.app.shared.util.Logger.error(
+                        Logger.Level.Error -> codes.chriskeenan.home.shared.port.telemetry.Logger.error(
                             message = message ?: "",
                             cause = throwable,
                             tag = tag
