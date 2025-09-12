@@ -45,6 +45,16 @@ kotlin {
                 api(libs.kotlinx.coroutines.core)
                 api(libs.kotlinx.serialization.json)
                 api(libs.kotlinx.datetime)
+
+                api(libs.ktor.client.core)
+                implementation(libs.ktor.client.content.negotiation)
+                implementation(libs.ktor.serialization.kotlinx.json)
+                implementation(libs.ktor.client.logging)
+
+                // Network Utils - ktorfit
+                api(libs.ktorfit.runtime)
+                implementation(libs.ktorfit.converters.flow)
+                implementation(libs.ktorfit.converters.response)
             }
         }
     }
