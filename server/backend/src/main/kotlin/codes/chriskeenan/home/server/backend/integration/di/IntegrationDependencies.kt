@@ -1,8 +1,8 @@
-package codes.chriskeenan.home.server.backend.integration.oauth.di
+package codes.chriskeenan.home.server.backend.integration.di
 
 import codes.chriskeenan.home.server.backend.app.config.AppConfig
-import codes.chriskeenan.home.server.backend.app.di.scope.ApplicationScoped
 import codes.chriskeenan.home.server.backend.app.di.qualifier.OAuthKtorFit
+import codes.chriskeenan.home.server.backend.app.di.scope.ApplicationScoped
 import codes.chriskeenan.home.server.backend.integration.oauth.DefaultOAuthService
 import codes.chriskeenan.home.server.backend.integration.oauth.OAuthService
 import de.jensklingenberg.ktorfit.Ktorfit
@@ -11,7 +11,7 @@ import de.jensklingenberg.ktorfit.converter.ResponseConverterFactory
 import io.ktor.client.HttpClient
 import me.tatarka.inject.annotations.Provides
 
-public interface OAuthIntegrationDependencies {
+public interface IntegrationDependencies {
 
     @Provides
     @ApplicationScoped

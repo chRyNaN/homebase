@@ -15,7 +15,7 @@ import codes.chriskeenan.home.server.backend.feature.Feature
 import codes.chriskeenan.home.server.backend.core.api.route.AllRoutes
 import codes.chriskeenan.home.server.backend.core.data.db.DefaultSqlDriverManager
 import codes.chriskeenan.home.server.backend.core.data.db.SqlDriverManager
-import codes.chriskeenan.home.server.backend.integration.oauth.di.OAuthIntegrationDependencies
+import codes.chriskeenan.home.server.backend.integration.di.IntegrationDependencies
 import codes.chriskeenan.home.server.backend.util.KtorLogger
 import codes.chriskeenan.home.shared.port.telemetry.Logger
 import io.ktor.client.HttpClient
@@ -38,7 +38,7 @@ internal abstract class ApplicationComponent internal constructor(
     @get:Provides internal val coroutineScope: CoroutineScope
 ) : BaseComponent(),
     ApplicationDependencies,
-    OAuthIntegrationDependencies {
+    IntegrationDependencies {
 
     abstract override val clock: Clock
     abstract override val httpClient: HttpClient
