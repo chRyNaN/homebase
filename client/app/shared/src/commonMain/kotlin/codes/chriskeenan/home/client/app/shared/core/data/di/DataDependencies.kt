@@ -1,6 +1,6 @@
 package codes.chriskeenan.home.client.app.shared.core.data.di
 
-import codes.chriskeenan.home.client.core.data.store.DataStore
+import codes.chriskeenan.home.shared.port.storage.store.DataStore
 import com.mooncloak.kodetools.storagex.keyvalue.MutableKeyValueStorage
 import de.jensklingenberg.ktorfit.Ktorfit
 import io.ktor.client.HttpClient

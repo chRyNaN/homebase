@@ -45,6 +45,15 @@ kotlin {
                 api(libs.kotlinx.coroutines.core)
                 api(libs.kotlinx.serialization.json)
                 api(libs.kotlinx.datetime)
+
+                api(libs.multiplatform.settings)
+                implementation(libs.multiplatform.settings.serialization)
+                implementation(libs.multiplatform.settings.no.arg)
+
+                implementation(libs.kodetools.storagex.krud)
+                api(libs.kodetools.storagex.keyvalue)
+                implementation(libs.kodetools.storagex.keyvalue.cache)
+                implementation(libs.kodetools.storagex.keyvalue.settings)
             }
         }
     }

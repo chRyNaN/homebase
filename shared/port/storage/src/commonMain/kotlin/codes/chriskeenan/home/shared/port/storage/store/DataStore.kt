@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.client.core.data.store
+package codes.chriskeenan.home.shared.port.storage.store
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.KSerializer

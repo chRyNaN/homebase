@@ -7,8 +7,8 @@ import codes.chriskeenan.home.client.app.shared.core.data.network.HostProvider
 import codes.chriskeenan.home.client.app.shared.core.data.network.plugin.AuthorizationToken
 import codes.chriskeenan.home.client.app.shared.core.data.network.plugin.DYNAMIC_BASE_URL
 import codes.chriskeenan.home.client.app.shared.core.data.network.plugin.DynamicHost
-import codes.chriskeenan.home.client.core.data.store.DataStore
-import codes.chriskeenan.home.client.core.data.store.DefaultDataStore
+import codes.chriskeenan.home.shared.port.storage.store.DataStore
+import codes.chriskeenan.home.shared.port.storage.store.DefaultDataStore
 import codes.chriskeenan.home.client.app.shared.util.Logger
 import codes.chriskeenan.home.client.app.shared.util.info
 import com.mooncloak.kodetools.storagex.keyvalue.MutableKeyValueStorage

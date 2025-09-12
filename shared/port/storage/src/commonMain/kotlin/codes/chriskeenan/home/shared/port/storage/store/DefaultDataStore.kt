@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.client.core.data.store
+package codes.chriskeenan.home.shared.port.storage.store
 
 import com.mooncloak.kodetools.storagex.keyvalue.MutableKeyValueStorage
 import kotlinx.coroutines.flow.Flow

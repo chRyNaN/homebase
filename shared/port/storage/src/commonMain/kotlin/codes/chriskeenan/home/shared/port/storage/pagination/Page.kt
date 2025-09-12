@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.client.core.data.pagination
+package codes.chriskeenan.home.shared.port.storage.pagination
 
 /**
  * Represents a generic page of data. A [Page] can be a resolved page of data which contains the actual page data, a

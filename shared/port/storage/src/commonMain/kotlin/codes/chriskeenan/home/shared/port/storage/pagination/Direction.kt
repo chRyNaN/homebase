@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.client.core.data.pagination
+package codes.chriskeenan.home.shared.port.storage.pagination
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
