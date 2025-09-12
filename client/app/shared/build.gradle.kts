@@ -45,6 +45,7 @@ kotlin {
                 api(project(":shared:port:storage"))
                 api(project(":shared:port:telemetry"))
                 api(project(":shared:port:validation"))
+                api(project(":shared:adapter:telemetry-client"))
 
                 api(project(":client:core:data"))
                 api(project(":client:core:ui"))

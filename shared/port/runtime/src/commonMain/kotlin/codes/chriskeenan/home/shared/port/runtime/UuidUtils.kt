@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.server.backend.util
+package codes.chriskeenan.home.shared.port.runtime
 
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid

@@ -42,6 +42,9 @@ include(":shared:port:runtime")
 include(":shared:port:storage")
 include(":shared:port:validation")
 
+include(":shared:adapter:telemetry-client")
+include(":shared:adapter:telemetry-server")
+
 include(":client:core:ui")
 include(":client:core:data")
 include(":client:app:shared")

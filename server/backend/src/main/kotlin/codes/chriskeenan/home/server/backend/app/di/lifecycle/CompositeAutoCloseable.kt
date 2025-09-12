@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.server.backend.util
+package codes.chriskeenan.home.server.backend.app.di.lifecycle
 
 // Kotlin
 import java.util.concurrent.locks.ReentrantLock

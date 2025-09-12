@@ -3,7 +3,7 @@ package codes.chriskeenan.home.server.backend.feature.home
 import codes.chriskeenan.home.server.backend.feature.Feature
 import codes.chriskeenan.home.server.backend.feature.home.api.route.HomeBaseHomeInfoRoute
 import codes.chriskeenan.home.server.backend.core.route.install
-import codes.chriskeenan.home.server.backend.util.ApiVersion
+import codes.chriskeenan.home.server.backend.core.api.model.ApiVersion
 import io.ktor.server.routing.Routing
 import io.ktor.server.routing.route
 import me.tatarka.inject.annotations.Inject

@@ -16,7 +16,7 @@ import codes.chriskeenan.home.server.backend.core.api.route.AllRoutes
 import codes.chriskeenan.home.server.backend.core.data.db.DefaultSqlDriverManager
 import codes.chriskeenan.home.server.backend.core.data.db.SqlDriverManager
 import codes.chriskeenan.home.server.backend.integration.di.IntegrationDependencies
-import codes.chriskeenan.home.server.backend.util.KtorLogger
+import codes.chriskeenan.home.shared.adapter.telemetry.server.KtorLogger
 import codes.chriskeenan.home.shared.port.telemetry.Logger
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation

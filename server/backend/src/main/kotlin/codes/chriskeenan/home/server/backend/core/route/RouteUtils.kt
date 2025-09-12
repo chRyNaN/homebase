@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.server.backend.util
+package codes.chriskeenan.home.server.backend.core.route
 
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.response.respond

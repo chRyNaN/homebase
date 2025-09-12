@@ -1,7 +1,7 @@
 package codes.chriskeenan.home.server.backend.feature.users
 
 import codes.chriskeenan.home.server.backend.feature.Feature
-import codes.chriskeenan.home.server.backend.util.ApiVersion
+import codes.chriskeenan.home.server.backend.core.api.model.ApiVersion
 import io.ktor.server.routing.Route
 import io.ktor.server.routing.Routing
 import io.ktor.server.routing.route

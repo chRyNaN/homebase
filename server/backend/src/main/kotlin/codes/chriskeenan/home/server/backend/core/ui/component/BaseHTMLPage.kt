@@ -1,7 +1,7 @@
 package codes.chriskeenan.home.server.backend.core.ui.component
 
 import codes.chriskeenan.home.server.backend.core.domain.FooterData
-import codes.chriskeenan.home.server.backend.util.canonicalUrl
+import codes.chriskeenan.home.server.backend.core.route.canonicalUrl
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.ApplicationCall
 import io.ktor.server.html.respondHtml

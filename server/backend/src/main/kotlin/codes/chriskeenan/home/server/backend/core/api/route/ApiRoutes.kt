@@ -1,8 +1,8 @@
 package codes.chriskeenan.home.server.backend.core.api.route
 
 import codes.chriskeenan.home.server.backend.feature.Feature
-import codes.chriskeenan.home.server.backend.util.ApiVersion
-import codes.chriskeenan.home.server.backend.util.preflight
+import codes.chriskeenan.home.server.backend.core.api.model.ApiVersion
+import codes.chriskeenan.home.server.backend.core.route.preflight
 import io.ktor.http.CacheControl
 import io.ktor.http.content.CachingOptions
 import io.ktor.server.plugins.cachingheaders.CachingHeaders
