@@ -1,6 +1,6 @@
 package codes.chriskeenan.home.server.backend.feature.users.api.model
 
-import codes.chriskeenan.home.server.backend.core.data.text.RichText
+import codes.chriskeenan.home.shared.port.network.model.text.RichText
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

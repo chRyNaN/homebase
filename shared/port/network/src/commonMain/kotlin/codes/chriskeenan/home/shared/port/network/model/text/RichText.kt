@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.server.backend.core.data.text
+package codes.chriskeenan.home.shared.port.network.model.text
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
@@ -10,9 +10,21 @@ public sealed class RichText {
 }
 
 @Serializable
-@SerialName("annotated_text")
+@SerialName(value = "annotated")
 public data class AnnotatedText public constructor(
     @SerialName(value = "text") public override val text: String,
     @SerialName(value = "annotations") public val annotations: List<AnnotatedTextRange<out TextAnnotation>> = emptyList(),
     @SerialName(value = "version") public val version: String = "v1",
+) : RichText()
+
+@Serializable
+@SerialName(value = "html")
+public data class HtmlText public constructor(
+    @SerialName(value = "text") public override val text: String,
+) : RichText()
+
+@Serializable
+@SerialName(value = "commonmark")
+public data class MarkdownText public constructor(
+    @SerialName(value = "text") public override val text: String,
 ) : RichText()

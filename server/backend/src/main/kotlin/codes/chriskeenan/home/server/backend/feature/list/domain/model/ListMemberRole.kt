@@ -1,0 +1,7 @@
+package codes.chriskeenan.home.server.backend.feature.list.domain.model
+
+public enum class ListMemberRole {
+    OWNER,
+    EDITOR,
+    VIEWER
+}

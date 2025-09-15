@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.server.backend.core.data.text
+package codes.chriskeenan.home.shared.port.network.model.text
 
 import kotlinx.serialization.SerialName
 
