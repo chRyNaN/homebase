@@ -1,10 +1,10 @@
-package codes.chriskeenan.home.server.backend.feature.auth.data.db.source
+package codes.chriskeenan.home.server.backend.feature.auth.data.source
 
 import codes.chriskeenan.home.server.backend.feature.auth.data.db.AuthDatabase
 import codes.chriskeenan.home.server.backend.feature.auth.data.db.Webauthn_credentials
-import codes.chriskeenan.home.server.backend.feature.auth.data.model.WebAuthnCredential
-import codes.chriskeenan.home.server.backend.feature.auth.data.model.WebAuthnCredentialIdAndTransports
-import codes.chriskeenan.home.server.backend.feature.auth.data.repository.WebAuthnCredentialRepository
+import codes.chriskeenan.home.server.backend.feature.auth.domain.model.WebAuthnCredential
+import codes.chriskeenan.home.server.backend.feature.auth.domain.model.WebAuthnCredentialIdAndTransports
+import codes.chriskeenan.home.server.backend.feature.auth.domain.repository.WebAuthnCredentialRepository
 import me.tatarka.inject.annotations.Inject
 import java.time.OffsetDateTime
 import java.time.ZoneOffset

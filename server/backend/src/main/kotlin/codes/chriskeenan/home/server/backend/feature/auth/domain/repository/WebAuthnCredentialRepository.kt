@@ -1,7 +1,7 @@
-package codes.chriskeenan.home.server.backend.feature.auth.data.repository
+package codes.chriskeenan.home.server.backend.feature.auth.domain.repository
 
-import codes.chriskeenan.home.server.backend.feature.auth.data.model.WebAuthnCredential
-import codes.chriskeenan.home.server.backend.feature.auth.data.model.WebAuthnCredentialIdAndTransports
+import codes.chriskeenan.home.server.backend.feature.auth.domain.model.WebAuthnCredential
+import codes.chriskeenan.home.server.backend.feature.auth.domain.model.WebAuthnCredentialIdAndTransports
 
 public interface WebAuthnCredentialRepository {
 

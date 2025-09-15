@@ -5,8 +5,8 @@ import codes.chriskeenan.home.server.backend.app.di.component.FeatureComponent
 import codes.chriskeenan.home.server.backend.app.di.scope.FeatureScoped
 import codes.chriskeenan.home.server.backend.app.plugin.applicationDependencies
 import codes.chriskeenan.home.server.backend.feature.auth.data.DefaultWebAuthnCredentialRepository
-import codes.chriskeenan.home.server.backend.feature.auth.data.repository.WebAuthnCredentialRepository
-import codes.chriskeenan.home.server.backend.feature.auth.data.db.source.WebAuthnCredentialDatabaseSource
+import codes.chriskeenan.home.server.backend.feature.auth.domain.repository.WebAuthnCredentialRepository
+import codes.chriskeenan.home.server.backend.feature.auth.data.source.WebAuthnCredentialDatabaseSource
 import com.yubico.webauthn.CredentialRepository
 import io.ktor.server.application.Application
 import me.tatarka.inject.annotations.Component
