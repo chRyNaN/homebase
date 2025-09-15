@@ -155,6 +155,26 @@ sqldelight {
             packageName.set("codes.chriskeenan.home.server.backend.feature.users.data.db")
             dialect(libs.sqldelight.postgresql.dialect)
         }
+        create("ListDatabase") {
+            srcDirs("src/main/sqldelight/lists")
+            packageName.set("codes.chriskeenan.home.server.backend.feature.lists.data.db")
+            dialect(libs.sqldelight.postgresql.dialect)
+        }
+        create("StickyNoteDatabase") {
+            srcDirs("src/main/sqldelight/sticky")
+            packageName.set("codes.chriskeenan.home.server.backend.feature.sticky.data.db")
+            dialect(libs.sqldelight.postgresql.dialect)
+        }
+        create("PushNotificationDatabase") {
+            srcDirs("src/main/sqldelight/push")
+            packageName.set("codes.chriskeenan.home.server.backend.feature.push.data.db")
+            dialect(libs.sqldelight.postgresql.dialect)
+        }
+        create("NotificationDatabase") {
+            srcDirs("src/main/sqldelight/notification")
+            packageName.set("codes.chriskeenan.home.server.backend.feature.notification.data.db")
+            dialect(libs.sqldelight.postgresql.dialect)
+        }
     }
 }
 
