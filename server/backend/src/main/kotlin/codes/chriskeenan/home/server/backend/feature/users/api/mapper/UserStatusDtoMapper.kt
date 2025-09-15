@@ -1,7 +1,7 @@
 package codes.chriskeenan.home.server.backend.feature.users.api.mapper
 
 import codes.chriskeenan.home.server.backend.feature.users.data.api.model.UserStatusDto
-import codes.chriskeenan.home.server.backend.feature.users.data.model.UserStatus
+import codes.chriskeenan.home.server.backend.feature.users.domain.model.UserStatus
 import kotlin.time.ExperimentalTime
 
 @OptIn(ExperimentalTime::class)

@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.server.backend.feature.users.data.model
+package codes.chriskeenan.home.server.backend.feature.users.domain.model
 
 import kotlinx.datetime.Instant
 import kotlinx.serialization.json.JsonElement

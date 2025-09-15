@@ -1,7 +1,7 @@
 package codes.chriskeenan.home.server.backend.feature.users.api.mapper
 
 import codes.chriskeenan.home.server.backend.feature.users.data.api.model.UserDto
-import codes.chriskeenan.home.server.backend.feature.users.data.model.User
+import codes.chriskeenan.home.server.backend.feature.users.domain.model.User
 
 public fun UserDto.toUser(): User = User(
     id = this.id,

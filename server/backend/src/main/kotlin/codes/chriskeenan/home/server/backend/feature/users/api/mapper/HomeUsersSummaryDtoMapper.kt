@@ -1,7 +1,7 @@
 package codes.chriskeenan.home.server.backend.feature.users.api.mapper
 
 import codes.chriskeenan.home.server.backend.feature.users.data.api.model.HomeUsersSummaryDto
-import codes.chriskeenan.home.server.backend.feature.users.data.model.HomeUsersSummary
+import codes.chriskeenan.home.server.backend.feature.users.domain.model.HomeUsersSummary
 
 public fun HomeUsersSummaryDto.toHomeUsersSummary(): HomeUsersSummary = HomeUsersSummary(
     totalUsers = this.totalUsers,

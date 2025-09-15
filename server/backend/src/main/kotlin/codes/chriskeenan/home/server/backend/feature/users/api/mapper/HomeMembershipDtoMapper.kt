@@ -1,19 +1,12 @@
 package codes.chriskeenan.home.server.backend.feature.users.api.mapper
 
-import codes.chriskeenan.home.server.backend.feature.users.api.mapper.toAccessState
-import codes.chriskeenan.home.server.backend.feature.users.api.mapper.toHomeAccessStateDto
-import codes.chriskeenan.home.server.backend.feature.users.api.mapper.toHomeMembershipType
-import codes.chriskeenan.home.server.backend.feature.users.api.mapper.toHomeMembershipTypeDto
-import codes.chriskeenan.home.server.backend.feature.users.api.mapper.toResidencyStatus
-import codes.chriskeenan.home.server.backend.feature.users.api.mapper.toResidencyStatusDto
 import codes.chriskeenan.home.server.backend.feature.users.api.model.HomeAccessStateDto
-import codes.chriskeenan.home.server.backend.feature.users.api.model.HomeMembershipDto
 import codes.chriskeenan.home.server.backend.feature.users.api.model.HomeMembershipTypeDto
 import codes.chriskeenan.home.server.backend.feature.users.api.model.ResidencyStatusDto
-import codes.chriskeenan.home.server.backend.feature.users.data.model.HomeAccessState
-import codes.chriskeenan.home.server.backend.feature.users.data.model.HomeMembership
-import codes.chriskeenan.home.server.backend.feature.users.data.model.HomeMembershipType
-import codes.chriskeenan.home.server.backend.feature.users.data.model.ResidencyStatus
+import codes.chriskeenan.home.server.backend.feature.users.domain.model.HomeAccessState
+import codes.chriskeenan.home.server.backend.feature.users.domain.model.HomeMembership
+import codes.chriskeenan.home.server.backend.feature.users.domain.model.HomeMembershipType
+import codes.chriskeenan.home.server.backend.feature.users.domain.model.ResidencyStatus
 
 public fun codes.chriskeenan.home.server.backend.feature.users.api.model.HomeMembershipDto.toHomeMembership(): HomeMembership = HomeMembership(
     type = this.type.toHomeMembershipType(),

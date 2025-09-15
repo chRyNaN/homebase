@@ -2,8 +2,8 @@ package codes.chriskeenan.home.server.backend.feature.users.api.mapper
 
 import codes.chriskeenan.home.server.backend.feature.users.data.api.model.UserInvitationDto
 import codes.chriskeenan.home.server.backend.feature.users.data.api.model.UserInvitationStatusDto
-import codes.chriskeenan.home.server.backend.feature.users.data.model.UserInvitation
-import codes.chriskeenan.home.server.backend.feature.users.data.model.UserInvitationStatus
+import codes.chriskeenan.home.server.backend.feature.users.domain.model.UserInvitation
+import codes.chriskeenan.home.server.backend.feature.users.domain.model.UserInvitationStatus
 import kotlin.time.ExperimentalTime
 
 @OptIn(ExperimentalTime::class)

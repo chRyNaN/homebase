@@ -2,8 +2,8 @@ package codes.chriskeenan.home.server.backend.feature.users.api.mapper
 
 import codes.chriskeenan.home.server.backend.feature.users.data.api.model.UserImportantEventDto
 import codes.chriskeenan.home.server.backend.feature.users.data.api.model.UserImportantEventVisibilityLevelDto
-import codes.chriskeenan.home.server.backend.feature.users.data.model.UserImportantEvent
-import codes.chriskeenan.home.server.backend.feature.users.data.model.UserImportantEventVisibilityLevel
+import codes.chriskeenan.home.server.backend.feature.users.domain.model.UserImportantEvent
+import codes.chriskeenan.home.server.backend.feature.users.domain.model.UserImportantEventVisibilityLevel
 
 public fun UserImportantEventDto.toUserImportantEvent(): UserImportantEvent = UserImportantEvent(
     eventId = this.eventId,

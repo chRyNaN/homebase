@@ -1,7 +1,7 @@
 package codes.chriskeenan.home.server.backend.feature.users.api.mapper
 
 import codes.chriskeenan.home.server.backend.feature.users.data.api.model.UserProfileDto
-import codes.chriskeenan.home.server.backend.feature.users.data.model.UserProfile
+import codes.chriskeenan.home.server.backend.feature.users.domain.model.UserProfile
 
 public fun UserProfileDto.toUserProfile(): UserProfile = UserProfile(
     tagline = this.tagline,

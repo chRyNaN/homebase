@@ -2,8 +2,8 @@ package codes.chriskeenan.home.server.backend.feature.users.api.mapper
 
 import codes.chriskeenan.home.server.backend.feature.users.data.api.model.UserHomePresenceDto
 import codes.chriskeenan.home.server.backend.feature.users.data.api.model.UserHomePresenceStatusDto
-import codes.chriskeenan.home.server.backend.feature.users.data.model.UserHomePresence
-import codes.chriskeenan.home.server.backend.feature.users.data.model.UserHomePresenceStatus
+import codes.chriskeenan.home.server.backend.feature.users.domain.model.UserHomePresence
+import codes.chriskeenan.home.server.backend.feature.users.domain.model.UserHomePresenceStatus
 
 public fun UserHomePresenceDto.toUserHomePresence(): UserHomePresence = UserHomePresence(
     status = this.status.toUserHomePresenceStatus(),

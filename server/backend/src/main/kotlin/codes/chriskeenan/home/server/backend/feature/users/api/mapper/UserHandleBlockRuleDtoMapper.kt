@@ -2,8 +2,8 @@ package codes.chriskeenan.home.server.backend.feature.users.api.mapper
 
 import codes.chriskeenan.home.server.backend.feature.users.data.api.model.MatchTypeDto
 import codes.chriskeenan.home.server.backend.feature.users.data.api.model.UserHandleBlockRuleDto
-import codes.chriskeenan.home.server.backend.feature.users.data.model.MatchType
-import codes.chriskeenan.home.server.backend.feature.users.data.model.UserHandleBlockRule
+import codes.chriskeenan.home.server.backend.feature.users.domain.model.MatchType
+import codes.chriskeenan.home.server.backend.feature.users.domain.model.UserHandleBlockRule
 import kotlin.time.ExperimentalTime
 
 @OptIn(ExperimentalTime::class)

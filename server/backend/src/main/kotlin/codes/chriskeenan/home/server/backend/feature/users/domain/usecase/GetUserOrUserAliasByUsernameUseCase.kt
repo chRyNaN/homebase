@@ -1,6 +1,6 @@
 package codes.chriskeenan.home.server.backend.feature.users.domain.usecase
 
-import codes.chriskeenan.home.server.backend.feature.users.data.repository.UserRepository
+import codes.chriskeenan.home.server.backend.feature.users.domain.repository.UserRepository
 import codes.chriskeenan.home.server.backend.feature.users.domain.model.UserOrUserAlias
 import me.tatarka.inject.annotations.Inject
 

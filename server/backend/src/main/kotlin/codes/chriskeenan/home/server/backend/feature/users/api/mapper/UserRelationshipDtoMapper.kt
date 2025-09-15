@@ -2,8 +2,8 @@ package codes.chriskeenan.home.server.backend.feature.users.api.mapper
 
 import codes.chriskeenan.home.server.backend.feature.users.data.api.model.UserRelationshipDto
 import codes.chriskeenan.home.server.backend.feature.users.data.api.model.UserRelationshipVisibilityLevelDto
-import codes.chriskeenan.home.server.backend.feature.users.data.model.UserRelationship
-import codes.chriskeenan.home.server.backend.feature.users.data.model.UserRelationshipVisibilityLevel
+import codes.chriskeenan.home.server.backend.feature.users.domain.model.UserRelationship
+import codes.chriskeenan.home.server.backend.feature.users.domain.model.UserRelationshipVisibilityLevel
 
 public fun UserRelationshipDto.toUserRelationship(): UserRelationship = UserRelationship(
     toId = this.toId,
