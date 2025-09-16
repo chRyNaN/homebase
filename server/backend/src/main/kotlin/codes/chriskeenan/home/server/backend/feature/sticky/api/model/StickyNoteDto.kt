@@ -1,7 +1,7 @@
 package codes.chriskeenan.home.server.backend.feature.sticky.api.model
 
-import codes.chriskeenan.home.server.backend.core.api.model.HexColor
 import codes.chriskeenan.home.server.backend.feature.users.api.model.UserDto
+import codes.chriskeenan.home.shared.contract.HexColor
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlin.time.ExperimentalTime

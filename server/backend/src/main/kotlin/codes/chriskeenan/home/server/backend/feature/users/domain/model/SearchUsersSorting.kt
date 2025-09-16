@@ -1,6 +1,6 @@
 package codes.chriskeenan.home.server.backend.feature.users.domain.model
 
-import codes.chriskeenan.home.server.backend.core.data.pagination.SortOrder
+import codes.chriskeenan.home.shared.contract.pagination.SortOrder
 
 public data class SearchUsersSorting public constructor(
     public val sortBy: SearchUsersSortBy = SearchUsersSortBy.RELEVANCE,

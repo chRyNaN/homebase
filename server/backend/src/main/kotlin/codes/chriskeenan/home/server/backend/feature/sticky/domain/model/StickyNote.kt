@@ -1,6 +1,6 @@
 package codes.chriskeenan.home.server.backend.feature.sticky.domain.model
 
-import codes.chriskeenan.home.server.backend.core.api.model.HexColor
+import codes.chriskeenan.home.shared.contract.HexColor
 import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 

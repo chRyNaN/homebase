@@ -1,6 +1,6 @@
 package codes.chriskeenan.home.server.backend.feature.list.domain.model
 
-import codes.chriskeenan.home.shared.port.network.model.text.RichText
+import codes.chriskeenan.home.shared.contract.text.RichText
 import kotlinx.serialization.json.JsonElement
 
 public data class ListColumn public constructor(

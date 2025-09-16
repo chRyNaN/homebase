@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.server.backend.core.data.pagination
+package codes.chriskeenan.home.shared.contract.pagination
 
 /**
  * Represents a request to a paginated data source.

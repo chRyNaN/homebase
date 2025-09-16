@@ -1,8 +1,6 @@
 package codes.chriskeenan.home.server.backend.feature.list.data.model
 
-import androidx.compose.ui.graphics.Color
-import codes.chriskeenan.home.shared.port.network.model.Color
-import com.mooncloak.kodetools.compose.serialization.ColorAsRgbaObjectSerializer
+import codes.chriskeenan.home.shared.contract.HexColor
 import kotlinx.datetime.Instant
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -17,7 +15,7 @@ public data class NetworkListItemStatus public constructor(
     // The lifecycle phase this status maps to.
     @SerialName("phase") public val phase: NetworkListItemPhase,
     // Optional UI hints.
-    @SerialName("color") public val color: Color? = null,
+    @SerialName("color") public val color: HexColor? = null,
     @SerialName("icon") public val icon: String? = null,
     // Optional extra payloads.
     @SerialName("note") public val note: String? = null,

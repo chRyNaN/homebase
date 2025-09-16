@@ -36,6 +36,8 @@ include(":build-plugins:ksp")
 include(":build-plugins:kotlin")
 
 include(":shared")
+include(":shared:contract")
+
 include(":shared:port:network")
 include(":shared:port:telemetry")
 include(":shared:port:runtime")

@@ -45,6 +45,7 @@
             <option value="$PROJECT_DIR$/shared/adapter" />
             <option value="$PROJECT_DIR$/shared/adapter/telemetry-client" />
             <option value="$PROJECT_DIR$/shared/adapter/telemetry-server" />
+            <option value="$PROJECT_DIR$/shared/contract" />
             <option value="$PROJECT_DIR$/shared/port" />
             <option value="$PROJECT_DIR$/shared/port/network" />
             <option value="$PROJECT_DIR$/shared/port/runtime" />

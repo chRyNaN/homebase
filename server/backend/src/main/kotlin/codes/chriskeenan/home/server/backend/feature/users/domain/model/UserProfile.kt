@@ -1,6 +1,6 @@
 package codes.chriskeenan.home.server.backend.feature.users.domain.model
 
-import codes.chriskeenan.home.shared.port.network.model.text.RichText
+import codes.chriskeenan.home.shared.contract.text.RichText
 
 public data class UserProfile public constructor(
     public val tagline: String? = null,

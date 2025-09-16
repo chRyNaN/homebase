@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.shared.port.network.model
+package codes.chriskeenan.home.shared.contract
 
 import kotlinx.datetime.Instant
 import kotlinx.serialization.Serializable

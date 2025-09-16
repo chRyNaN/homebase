@@ -26,6 +26,7 @@ kotlin {
 
 dependencies {
     implementation(project(":shared"))
+    implementation(project(":shared:contract"))
     implementation(project(":shared:port:network"))
     implementation(project(":shared:port:runtime"))
     implementation(project(":shared:port:storage"))
