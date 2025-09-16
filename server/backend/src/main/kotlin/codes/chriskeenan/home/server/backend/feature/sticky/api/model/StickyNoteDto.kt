@@ -9,7 +9,7 @@ import kotlin.time.Instant
 
 @Serializable
 @OptIn(ExperimentalTime::class)
-public data class StickyNote public constructor(
+public data class StickyNoteDto public constructor(
     @SerialName(value = "id") public val id: String,
     @SerialName(value = "creator") public val creator: UserDto,
     @SerialName(value = "updater") public val updater: UserDto? = null,

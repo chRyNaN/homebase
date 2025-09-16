@@ -1,6 +1,5 @@
 package codes.chriskeenan.home.client.app.shared.feature.search.api
 
-import codes.chriskeenan.home.shared.port.storage.pagination.PageRequest
 import kotlinx.coroutines.flow.Flow
 
 public interface SearchProvider<Data : Any, Sort : Any, Filter : Any, Request : PageRequest<Data, Sort, Filter>, Result : Any> {

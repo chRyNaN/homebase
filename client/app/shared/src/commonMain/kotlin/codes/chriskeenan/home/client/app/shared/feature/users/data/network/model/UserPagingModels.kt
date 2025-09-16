@@ -1,11 +1,11 @@
 package codes.chriskeenan.home.client.app.shared.feature.users.data.network.model
 
-import codes.chriskeenan.home.shared.port.storage.pagination.Cursor
-import codes.chriskeenan.home.shared.port.storage.pagination.Direction
-import codes.chriskeenan.home.shared.port.storage.pagination.Page
-import codes.chriskeenan.home.shared.port.storage.pagination.PageInfo
-import codes.chriskeenan.home.shared.port.storage.pagination.PageRequest
-import codes.chriskeenan.home.shared.port.storage.pagination.SortOrder
+import codes.chriskeenan.home.shared.contract.pagination.Cursor
+import codes.chriskeenan.home.shared.contract.pagination.Direction
+import codes.chriskeenan.home.shared.contract.pagination.Page
+import codes.chriskeenan.home.shared.contract.pagination.PageInfo
+import codes.chriskeenan.home.shared.contract.pagination.PageRequest
+import codes.chriskeenan.home.shared.contract.pagination.SortOrder
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

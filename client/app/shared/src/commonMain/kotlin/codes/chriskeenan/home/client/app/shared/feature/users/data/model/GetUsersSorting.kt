@@ -1,7 +1,5 @@
 package codes.chriskeenan.home.client.app.shared.feature.users.data.model
 
-import codes.chriskeenan.home.shared.port.storage.pagination.SortOrder
-
 public data class GetUsersSorting public constructor(
     val sortBy: GetUsersSortBy = GetUsersSortBy.USERNAME,
     val order: SortOrder = SortOrder.DESC,
