@@ -3,7 +3,7 @@ package codes.chriskeenan.home.shared.adapter.telemetry.server
 import codes.chriskeenan.home.shared.port.telemetry.Severity
 import io.ktor.util.logging.Logger
 
-internal class KtorLogger internal constructor(
+public class KtorLogger public constructor(
     private val logger: Logger
 ) : codes.chriskeenan.home.shared.port.telemetry.Logger {
 
