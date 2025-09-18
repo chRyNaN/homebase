@@ -6,6 +6,7 @@ import codes.chriskeenan.home.server.backend.core.data.HostProvider
 import codes.chriskeenan.home.server.backend.core.data.ServerAppInfoProvider
 import codes.chriskeenan.home.server.backend.feature.Feature
 import codes.chriskeenan.home.server.backend.core.api.route.AllRoutes
+import codes.chriskeenan.home.server.backend.feature.authorization.domain.service.AuthorizationService
 import codes.chriskeenan.home.server.backend.integration.oauth.OAuthService
 import codes.chriskeenan.home.shared.port.telemetry.Logger
 import io.ktor.client.*
@@ -32,6 +33,7 @@ public interface ApplicationDependencies : Dependencies {
     public val featureRegistryProvider: Feature.RegistryProvider
     public val featureRegistry: Feature.Registry
     public val oAuthService: OAuthService
+    public val authorizationService: AuthorizationService
 
     public companion object
 }
