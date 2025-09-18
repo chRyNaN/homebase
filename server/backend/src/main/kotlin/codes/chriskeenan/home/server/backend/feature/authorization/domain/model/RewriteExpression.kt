@@ -1,7 +1,5 @@
 package codes.chriskeenan.home.server.backend.feature.authorization.domain.model
 
-import codes.chriskeenan.home.server.backend.feature.authorization.domain.NamespaceDefinition
-
 /**
  * A rewrite expression that defines how a computed [Permission] is evaluated.
  *

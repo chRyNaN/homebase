@@ -1,7 +1,5 @@
 package codes.chriskeenan.home.server.backend.feature.authorization.domain.model
 
-import codes.chriskeenan.home.server.backend.feature.authorization.domain.NamespaceDefinition
-
 /**
  * Identifies a resource "namespace" (also called a resource type).
  *
