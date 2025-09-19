@@ -50,6 +50,8 @@ kotlin {
 
                 api(project(":client:core:data"))
                 api(project(":client:core:ui"))
+                api(project(":client:library:media"))
+                api(project(":client:library:game"))
 
                 api(libs.kotlinx.coroutines.core)
                 api(libs.kotlinx.serialization.json)
