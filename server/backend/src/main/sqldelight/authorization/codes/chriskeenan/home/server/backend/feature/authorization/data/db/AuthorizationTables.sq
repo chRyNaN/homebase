@@ -1,0 +1,150 @@
+-- sql
+-- Tables for authorization relation tuples and object edges (for TupleToUserset traversal)
+
+CREATE TABLE IF NOT EXISTS auth_relation_tuple (
+  object_namespace TEXT NOT NULL,
+  object_id        TEXT NOT NULL,
+  relation         TEXT NOT NULL,
+
+  subject_namespace TEXT NOT NULL,
+  subject_id        TEXT NOT NULL,
+  subject_relation  TEXT, -- NULL => concrete subject; NOT NULL => userset subject
+
+  PRIMARY KEY (
+    object_namespace, object_id, relation,
+    subject_namespace, subject_id, subject_relation
+  )
+);
+
+CREATE INDEX IF NOT EXISTS idx_auth_tuple_obj_rel
+  ON auth_relation_tuple(object_namespace, object_id, relation);
+
+CREATE INDEX IF NOT EXISTS idx_auth_tuple_subject
+  ON auth_relation_tuple(subject_namespace, subject_id);
+
+-- Object -> Object edges used by TupleToUserset traversal (child#tupleRel -> parent)
+CREATE TABLE IF NOT EXISTS auth_object_edge (
+  object_namespace  TEXT NOT NULL,
+  object_id         TEXT NOT NULL,
+  relation          TEXT NOT NULL, -- tupleRel (e.g., "parent")
+  parent_namespace  TEXT NOT NULL,
+  parent_id         TEXT NOT NULL,
+
+  PRIMARY KEY (object_namespace, object_id, relation, parent_namespace, parent_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_auth_edge_obj_rel
+  ON auth_object_edge(object_namespace, object_id, relation);
+
+-- =========================
+-- Read queries
+-- =========================
+
+tupleContainsConcrete:
+SELECT EXISTS (
+  SELECT 1
+  FROM auth_relation_tuple
+  WHERE object_namespace = ?
+    AND object_id = ?
+    AND relation = ?
+    AND subject_namespace = ?
+    AND subject_id = ?
+    AND subject_relation IS NULL
+) AS present;
+
+tupleContainsUserset:
+SELECT EXISTS (
+  SELECT 1
+  FROM auth_relation_tuple
+  WHERE object_namespace = ?
+    AND object_id = ?
+    AND relation = ?
+    AND subject_namespace = ?
+    AND subject_id = ?
+    AND subject_relation = ?
+) AS present;
+
+listRelatedObjects:
+SELECT parent_namespace, parent_id
+FROM auth_object_edge
+WHERE object_namespace = ?
+  AND object_id = ?
+  AND relation = ?;
+
+-- For diff operations
+listTuplesForRelation:
+SELECT subject_namespace, subject_id, subject_relation
+FROM auth_relation_tuple
+WHERE object_namespace = ?
+  AND object_id = ?
+  AND relation = ?;
+
+listEdgesForRelation:
+SELECT parent_namespace, parent_id
+FROM auth_object_edge
+WHERE object_namespace = ?
+  AND object_id = ?
+  AND relation = ?;
+
+-- =========================
+-- Write queries (idempotent)
+-- =========================
+
+insertTupleConcrete:
+INSERT INTO auth_relation_tuple(
+  object_namespace, object_id, relation,
+  subject_namespace, subject_id, subject_relation
+) VALUES (?, ?, ?, ?, ?, NULL)
+ON CONFLICT DO NOTHING;
+
+insertTupleUserset:
+INSERT INTO auth_relation_tuple(
+  object_namespace, object_id, relation,
+  subject_namespace, subject_id, subject_relation
+) VALUES (?, ?, ?, ?, ?, ?)
+ON CONFLICT DO NOTHING;
+
+deleteTupleConcrete:
+DELETE FROM auth_relation_tuple
+WHERE object_namespace = ?
+  AND object_id = ?
+  AND relation = ?
+  AND subject_namespace = ?
+  AND subject_id = ?
+  AND subject_relation IS NULL;
+
+deleteTupleUserset:
+DELETE FROM auth_relation_tuple
+WHERE object_namespace = ?
+  AND object_id = ?
+  AND relation = ?
+  AND subject_namespace = ?
+  AND subject_id = ?
+  AND subject_relation = ?;
+
+clearTuplesForRelation:
+DELETE FROM auth_relation_tuple
+WHERE object_namespace = ?
+  AND object_id = ?
+  AND relation = ?;
+
+insertObjectEdge:
+INSERT INTO auth_object_edge(
+  object_namespace, object_id, relation,
+  parent_namespace, parent_id
+) VALUES (?, ?, ?, ?, ?)
+ON CONFLICT DO NOTHING;
+
+deleteObjectEdge:
+DELETE FROM auth_object_edge
+WHERE object_namespace = ?
+  AND object_id = ?
+  AND relation = ?
+  AND parent_namespace = ?
+  AND parent_id = ?;
+
+clearEdgesForRelation:
+DELETE FROM auth_object_edge
+WHERE object_namespace = ?
+  AND object_id = ?
+  AND relation = ?;
