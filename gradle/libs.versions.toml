@@ -189,6 +189,8 @@ androidx-paging = "3.3.6"
 
 paging = "3.3.0-alpha02-0.5.1"
 
+androidx-media3 = "1.8.0"
+
 glance = "1.2.0-beta01"
 android-desugar = "2.1.5"
 
@@ -274,6 +276,13 @@ androidx-camera-camera2 = { module = "androidx.camera:camera-camera2", version.r
 androidx-camera-lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref = "androidx-camera" }
 androidx-camera-view = { module = "androidx.camera:camera-view", version.ref = "androidx-camera" }
 androidx-camera-mlkit = { module = "androidx.camera:camera-mlkit-vision", version.ref = "androidx-camera" }
+
+androidx-media3-exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "androidx-media3" }
+androidx-media3-exoplayer-dash = { module = "androidx.media3:media3-exoplayer-dash", version.ref = "androidx-media3" }
+androidx-media3-exoplayer-hls = { module = "androidx.media3:media3-exoplayer-hls", version.ref = "androidx-media3" }
+androidx-media3-exoplayer-rtsp = { module = "androidx.media3:media3-exoplayer-rtsp", version.ref = "androidx-media3" }
+androidx-media3-exoplayer-smoothstreaming = { module = "androidx.media3:media3-exoplayer-smoothstreaming", version.ref = "androidx-media3" }
+androidx-media3-exoplayer-ima = { module = "androidx.media3:media3-exoplayer-ima", version.ref = "androidx-media3" }
 
 # Glance - Android Widgets
 glance-appwidget = { module = "androidx.glance:glance-appwidget", version.ref = "glance" }
