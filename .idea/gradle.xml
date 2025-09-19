@@ -38,6 +38,9 @@
             <option value="$PROJECT_DIR$/client/core" />
             <option value="$PROJECT_DIR$/client/core/data" />
             <option value="$PROJECT_DIR$/client/core/ui" />
+            <option value="$PROJECT_DIR$/client/library" />
+            <option value="$PROJECT_DIR$/client/library/game" />
+            <option value="$PROJECT_DIR$/client/library/media" />
             <option value="$PROJECT_DIR$/server" />
             <option value="$PROJECT_DIR$/server/backend" />
             <option value="$PROJECT_DIR$/server/frontend" />
