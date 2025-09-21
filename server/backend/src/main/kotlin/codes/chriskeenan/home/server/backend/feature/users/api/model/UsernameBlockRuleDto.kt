@@ -7,7 +7,7 @@ import kotlin.time.Instant
 
 @OptIn(ExperimentalTime::class)
 @Serializable
-public data class UserHandleBlockRuleDto public constructor(
+public data class UsernameBlockRuleDto public constructor(
     @SerialName(value = "id") public val id: String,
     @SerialName(value = "phrase") public val phrase: String,
     @SerialName(value = "match_type") public val matchType: MatchTypeDto = MatchTypeDto.EXACT,

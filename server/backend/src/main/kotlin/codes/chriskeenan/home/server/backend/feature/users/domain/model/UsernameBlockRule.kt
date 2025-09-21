@@ -4,7 +4,7 @@ import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
 @OptIn(ExperimentalTime::class)
-public data class UserHandleBlockRule public constructor(
+public data class UsernameBlockRule public constructor(
     public val id: String,
     public val phrase: String,
     public val matchType: MatchType = MatchType.EXACT,
