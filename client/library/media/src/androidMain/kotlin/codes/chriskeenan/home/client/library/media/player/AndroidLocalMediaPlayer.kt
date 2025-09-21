@@ -33,6 +33,3 @@ public actual interface LocalMediaPlayer : MediaPlayer,
 
     public actual companion object
 }
-
-@Composable
-public actual fun rememberDefaultLocalMediaPlayer(): LocalMediaPlayer = TODO()

@@ -63,6 +63,3 @@ public expect interface LocalMediaPlayer : MediaPlayer,
  */
 public val LocalMediaPlayer.currentContent: Flow<Content?>
     inline get() = playlist.map { it.currentContent }
-
-@Composable
-public expect fun rememberDefaultLocalMediaPlayer(): LocalMediaPlayer
