@@ -2,12 +2,12 @@ package codes.chriskeenan.home.server.backend.feature.users.domain.model
 
 import codes.chriskeenan.home.shared.contract.pagination.SortOrder
 
-public data class SearchUsersSorting public constructor(
-    public val sortBy: SearchUsersSortBy = SearchUsersSortBy.RELEVANCE,
+public data class UsersSorting public constructor(
+    public val sortBy: UsersSortBy = UsersSortBy.RELEVANCE,
     public val order: SortOrder = SortOrder.DESC
 )
 
-public enum class SearchUsersSortBy {
+public enum class UsersSortBy {
     RELEVANCE,
     USERNAME,
     DISPLAY_NAME,

@@ -6,7 +6,6 @@ import kotlin.time.Instant
 @OptIn(ExperimentalTime::class)
 public data class UserAlias public constructor(
     public val id: String,
-    public val userId: String,
     public val protocol: UserAliasProtocol,
     public val domainId: String? = null,
     public val localPart: String,

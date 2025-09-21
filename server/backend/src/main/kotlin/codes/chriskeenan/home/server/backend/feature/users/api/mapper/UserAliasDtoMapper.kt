@@ -1,7 +1,7 @@
 package codes.chriskeenan.home.server.backend.feature.users.api.mapper
 
-import codes.chriskeenan.home.server.backend.feature.users.data.api.model.UserAliasProtocolDto
-import codes.chriskeenan.home.server.backend.feature.users.data.api.model.UserAliasDto
+import codes.chriskeenan.home.server.backend.feature.users.api.model.UserAliasDto
+import codes.chriskeenan.home.server.backend.feature.users.api.model.UserAliasProtocolDto
 import codes.chriskeenan.home.server.backend.feature.users.domain.model.UserAliasProtocol
 import codes.chriskeenan.home.server.backend.feature.users.domain.model.UserAlias
 import kotlin.time.ExperimentalTime
@@ -9,7 +9,6 @@ import kotlin.time.ExperimentalTime
 @OptIn(ExperimentalTime::class)
 public fun UserAliasDto.toUserAlias(): UserAlias = UserAlias(
     id = this.id,
-    userId = this.userId,
     protocol = this.protocol.toUserAliasProtocol(),
     domainId = this.domainId,
     localPart = this.localPart,

@@ -24,5 +24,6 @@ public data class User public constructor(
     public val profile: UserProfile? = null,
     public val status: UserStatus? = null,
     public val importantEvents: List<UserImportantEvent>? = null,
+    public val aliases: List<UserAlias>? = null,
     public val visibility: UserVisibility = UserVisibility.PUBLIC,
 )

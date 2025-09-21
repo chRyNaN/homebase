@@ -9,7 +9,6 @@ import kotlin.time.Instant
 @OptIn(ExperimentalTime::class)
 public data class UserAliasDto public constructor(
     @SerialName(value = "id") public val id: String,
-    @SerialName(value = "user_id") public val userId: String,
     @SerialName(value = "protocol") public val protocol: UserAliasProtocolDto,
     @SerialName(value = "domain_id") public val domainId: String? = null,
     @SerialName(value = "local_part") public val localPart: String,

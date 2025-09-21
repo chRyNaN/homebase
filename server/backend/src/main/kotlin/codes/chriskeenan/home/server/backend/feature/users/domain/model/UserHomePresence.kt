@@ -6,7 +6,7 @@ public data class UserHomePresence public constructor(
     public val status: UserHomePresenceStatus = UserHomePresenceStatus.UNKNOWN,
     public val since: Instant? = null,
     // Optional location hint for large homes/apartments (e.g., area/zone name)
-    public val hint: String? = null
+    public val hint: String? = null,
 )
 
 public enum class UserHomePresenceStatus {
