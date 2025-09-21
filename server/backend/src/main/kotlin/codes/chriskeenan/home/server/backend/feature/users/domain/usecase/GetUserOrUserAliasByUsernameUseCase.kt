@@ -12,7 +12,7 @@ public class GetUserOrUserAliasByUsernameUseCase @Inject public constructor(
         localPart: String,
         host: String? = null,
     ): UserOrUserAlias? {
-        userRepository.getUserByUsername(username = localPart)?.let { user ->
+        userRepository.getByUsername(username = localPart)?.let { user ->
             return UserOrUserAlias.User(user)
         }
 
