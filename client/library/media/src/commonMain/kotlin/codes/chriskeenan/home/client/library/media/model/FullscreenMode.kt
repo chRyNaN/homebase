@@ -1,5 +1,8 @@
 package codes.chriskeenan.home.client.library.media.model
 
+import codes.chriskeenan.home.client.library.media.controller.FullscreenController
+import codes.chriskeenan.home.client.library.media.player.LocalMediaPlayer
+
 /**
  * Information about fullscreen for a [FullscreenController].
  *
@@ -10,5 +13,5 @@ package codes.chriskeenan.home.client.library.media.model
  */
 public data class FullscreenMode public constructor(
     public val isSupported: Boolean = false,
-    public val isActive: Boolean = false
+    public val isActive: Boolean = false,
 )

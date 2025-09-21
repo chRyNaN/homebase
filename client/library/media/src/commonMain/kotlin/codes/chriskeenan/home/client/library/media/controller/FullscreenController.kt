@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.StateFlow
  * A component that can toggle between fullscreen mode for a platform.
  *
  * > [!Note]
- * > Some platforms may not fully support all of the fullscreen functionality, and in that case,
+ * > Some platforms may not fully support all the fullscreen functionality, and in that case,
  * > the operations are effectively a no-op.
  *
  * > [!Note]

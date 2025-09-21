@@ -3,13 +3,18 @@ package codes.chriskeenan.home.client.library.media.controller
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import codes.chriskeenan.home.client.library.media.model.Volume
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 
 internal class AndroidVolumeController internal constructor(
     private val exoPlayer: ExoPlayer,
+    private val mutex: Mutex = Mutex(locked = false),
+    private val dispatcher: CoroutineDispatcher = Dispatchers.Main,
 ) : VolumeController,
     Player.Listener {
 
@@ -25,8 +30,6 @@ internal class AndroidVolumeController internal constructor(
     @Volatile
     private var lastVolumeValue: Float = exoPlayer.volume
 
-    private val mutex = Mutex(locked = false)
-
     init {
         exoPlayer.addListener(this)
     }
@@ -35,8 +38,10 @@ internal class AndroidVolumeController internal constructor(
         mutex.withLock {
             val formatted = value.coerceIn(0f, 1f)
 
-            exoPlayer.volume = formatted
-            mutableVolume.value = getVolume(value = formatted)
+            withContext(dispatcher) {
+                exoPlayer.volume = formatted
+                mutableVolume.value = getVolume(value = formatted)
+            }
 
             if (formatted != 0f) {
                 lastVolumeValue = formatted
