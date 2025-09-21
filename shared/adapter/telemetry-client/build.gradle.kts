@@ -57,7 +57,7 @@ kotlin {
 }
 
 android {
-    namespace = "codes.chriskeenan.home.shared.adapter.telemetry-client"
+    namespace = "codes.chriskeenan.home.shared.adapter.telemetry.client"
 
     compileSdk = AppConstants.Android.compileSdkVersion
 
