@@ -1,6 +1,6 @@
 package codes.chriskeenan.home.client.library.media.controller
 
-import codes.chriskeenan.home.client.library.media.model.DeviceVolume
+import codes.chriskeenan.home.client.library.media.model.Volume
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
@@ -18,12 +18,12 @@ public interface VolumeController : Controller {
      *
      * @see [VolumeController.volume] function for setting the volume value.
      */
-    public val volume: StateFlow<Float>
+    public val volume: StateFlow<Volume>
 
     /**
-     * Represents the current [DeviceVolume], or `null` if that information is not available.
+     * Represents the current [Volume], or `null` if that information is not available.
      */
-    public val deviceVolume: StateFlow<DeviceVolume?>
+    public val deviceVolume: StateFlow<Volume?>
 
     /**
      * Changes the current linear output volume of all audio channels. This should be a value
@@ -68,4 +68,4 @@ public interface VolumeController : Controller {
  * @see [VolumeController.volume] function for setting the value.
  */
 public val VolumeController.isMuted: Flow<Boolean>
-    inline get() = this.volume.map { volume.value == 0f }
+    inline get() = this.volume.map { volume.value.isMuted }

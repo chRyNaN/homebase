@@ -2,7 +2,7 @@ package codes.chriskeenan.home.client.library.media.controller
 
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
-import codes.chriskeenan.home.client.library.media.model.DeviceVolume
+import codes.chriskeenan.home.client.library.media.model.Volume
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.sync.Mutex
@@ -13,14 +13,14 @@ internal class AndroidVolumeController internal constructor(
 ) : VolumeController,
     Player.Listener {
 
-    override val volume: StateFlow<Float>
+    override val volume: StateFlow<Volume>
         get() = mutableVolume
 
-    override val deviceVolume: StateFlow<DeviceVolume?>
+    override val deviceVolume: StateFlow<Volume?>
         get() = mutableDeviceVolume
 
-    private val mutableVolume = MutableStateFlow(exoPlayer.volume)
-    private val mutableDeviceVolume = MutableStateFlow<DeviceVolume?>(getDeviceVolume())
+    private val mutableVolume = MutableStateFlow(getVolume())
+    private val mutableDeviceVolume = MutableStateFlow<Volume?>(getDeviceVolume())
 
     @Volatile
     private var lastVolumeValue: Float = exoPlayer.volume
@@ -36,7 +36,7 @@ internal class AndroidVolumeController internal constructor(
             val formatted = value.coerceIn(0f, 1f)
 
             exoPlayer.volume = formatted
-            mutableVolume.value = formatted
+            mutableVolume.value = getVolume(value = formatted)
 
             if (formatted != 0f) {
                 lastVolumeValue = formatted
@@ -53,14 +53,12 @@ internal class AndroidVolumeController internal constructor(
     }
 
     override fun onVolumeChanged(volume: Float) {
-        mutableVolume.value = volume.coerceIn(0f, 1f)
+        mutableVolume.value = getVolume(value = volume.coerceIn(0f, 1f))
     }
 
     override fun onDeviceVolumeChanged(volume: Int, muted: Boolean) {
-        mutableDeviceVolume.value = DeviceVolume(
-            minVolume = 0,
-            maxVolume = 1,
-            volume = volume,
+        mutableDeviceVolume.value = getDeviceVolume(
+            value = volume.toFloat(),
             isMuted = muted,
         )
     }
@@ -69,11 +67,21 @@ internal class AndroidVolumeController internal constructor(
         exoPlayer.removeListener(this)
     }
 
-    private fun getDeviceVolume(): DeviceVolume =
-        DeviceVolume(
-            minVolume = 0,
-            maxVolume = 1,
-            volume = exoPlayer.deviceVolume,
-            isMuted = exoPlayer.isDeviceMuted,
+    private fun getDeviceVolume(
+        value: Float = exoPlayer.deviceVolume.toFloat(),
+        isMuted: Boolean = exoPlayer.isDeviceMuted,
+    ): Volume = Volume(
+        min = 0f,
+        max = 1f,
+        value = value,
+        isMuted = isMuted,
+    )
+
+    private fun getVolume(value: Float = exoPlayer.volume): Volume =
+        Volume(
+            min = 0f,
+            max = 1f,
+            value = value,
+            isMuted = value == 0f,
         )
 }
