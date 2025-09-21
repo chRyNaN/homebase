@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.sync.Mutex
 
-internal class AndroidLocalTimelineController internal constructor(
+internal class AndroidTimelineController internal constructor(
     private val player: Player,
     private val mutex: Mutex = Mutex(locked = false),
     private val dispatcher: CoroutineDispatcher = Dispatchers.Main,

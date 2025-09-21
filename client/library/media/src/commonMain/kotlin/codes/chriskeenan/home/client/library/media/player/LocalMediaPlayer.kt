@@ -1,6 +1,5 @@
 package codes.chriskeenan.home.client.library.media.player
 
-import androidx.compose.runtime.Composable
 import codes.chriskeenan.home.client.library.media.controller.CaptionsController
 import codes.chriskeenan.home.client.library.media.controller.ContentPositionController
 import codes.chriskeenan.home.client.library.media.controller.FullscreenController

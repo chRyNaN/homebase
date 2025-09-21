@@ -1,6 +1,7 @@
 package codes.chriskeenan.home.client.library.media.player
 
 import codes.chriskeenan.home.client.library.media.controller.ContentPositionController
+import codes.chriskeenan.home.client.library.media.controller.Controller
 import codes.chriskeenan.home.client.library.media.controller.PlaybackController
 import codes.chriskeenan.home.client.library.media.controller.PlaylistQueueController
 import kotlinx.coroutines.flow.StateFlow
@@ -10,7 +11,8 @@ import kotlinx.coroutines.flow.StateFlow
  * interface for all media players. For more specific [MediaPlayer] instances with extra
  * functionality, use the [LocalMediaPlayer] or [RemoteMediaPlayer] classes.
  */
-public interface MediaPlayer : PlaybackController,
+public interface MediaPlayer : Controller,
+    PlaybackController,
     PlaylistQueueController,
     ContentPositionController {
 
@@ -53,7 +55,9 @@ public interface MediaPlayer : PlaybackController,
      * > [!Note]
      * > It is safe to invoke the [release] function numerous times.
      */
-    public fun release()
+    public fun release() {
+        close()
+    }
 
     public companion object
 }
