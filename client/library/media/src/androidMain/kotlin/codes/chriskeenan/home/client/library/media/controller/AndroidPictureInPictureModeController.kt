@@ -27,8 +27,7 @@ internal class AndroidPictureInPictureModeController internal constructor(
     private val dispatcher: CoroutineDispatcher = Dispatchers.Main,
     private val enterOnUserLeave: Boolean = false,
 ) : PictureInPictureModeController,
-    Player.Listener,
-    AutoCloseable {
+    Player.Listener {
 
     override val pictureInPicture: StateFlow<PictureInPictureModeStateModel>
         get() = mutablePictureInPicture
@@ -57,7 +56,7 @@ internal class AndroidPictureInPictureModeController internal constructor(
 
         activity?.addOnPictureInPictureModeChangedListener(pictureInPictureModeChangedListener)
 
-        activity?.addOnUserLeaveHintListener(userLeaveHintListener)
+        // FIXME: activity?.addOnUserLeaveHintListener(userLeaveHintListener)
     }
 
     override suspend fun pictureInPicture(isEnabled: Boolean, isAutoEnterEnabled: Boolean) {
@@ -105,11 +104,11 @@ internal class AndroidPictureInPictureModeController internal constructor(
 
         activity?.removeOnPictureInPictureModeChangedListener(pictureInPictureModeChangedListener)
 
-        activity?.removeOnUserLeaveHintListener(userLeaveHintListener)
+        // FIXME: activity?.removeOnUserLeaveHintListener(userLeaveHintListener)
     }
 
     private fun performEnterPictureInPictureMode(): Boolean {
-        val activity = this@AndroidLocalPictureInPictureModeController.activity
+        // FIXME: val activity = this@AndroidLocalPictureInPictureModeController.activity
 
         if (
             activity == null ||

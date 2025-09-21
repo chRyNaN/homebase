@@ -298,5 +298,7 @@ public enum class PlaybackErrorCode {
     /**
      * Caused by a failure when processing a video frame.
      */
-    VideoFrameProcessingFailed
+    VideoFrameProcessingFailed;
+
+    public companion object
 }

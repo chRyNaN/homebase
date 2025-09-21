@@ -20,5 +20,7 @@ public enum class RepeatMode {
     /**
      * The entire playlist is repeated in an endless loop.
      */
-    All
+    All;
+
+    public companion object
 }

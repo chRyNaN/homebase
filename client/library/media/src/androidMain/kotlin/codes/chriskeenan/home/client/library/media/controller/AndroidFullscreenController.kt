@@ -19,8 +19,7 @@ internal class AndroidFullscreenController internal constructor(
     activity: Activity?,
     private val mutex: Mutex = Mutex(locked = false),
     private val dispatcher: CoroutineDispatcher = Dispatchers.Main,
-) : FullscreenController,
-    AutoCloseable {
+) : FullscreenController {
 
     private var window: Window? = null
     private var windowInsetController: WindowInsetsControllerCompat? = null
