@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.map
 /**
  * Represents a component that can control audio volume for a device.
  */
-public interface VolumeController {
+public interface VolumeController : Controller {
 
     /**
      * Represents the current volume for this [VolumeController]. This should be a value between

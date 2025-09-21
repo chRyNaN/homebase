@@ -7,7 +7,7 @@ import kotlin.time.Duration
 /**
  * Represents a component that can control the timeline position of media content being played.
  */
-public interface ContentPositionController {
+public interface ContentPositionController : Controller {
 
     /**
      * The position of the current content being played.

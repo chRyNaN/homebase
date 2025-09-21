@@ -28,7 +28,7 @@ import kotlinx.coroutines.flow.StateFlow
  * > For more information, see the Android Documentation:
  * > https://developer.android.com/develop/ui/compose/system/picture-in-picture
  */
-public interface PictureInPictureModeController {
+public interface PictureInPictureModeController : Controller {
 
     /**
      * The current [PictureInPictureModeStateModel] [State].

@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.StateFlow
  * Represents a component that can control the [PlaybackParameters], such as the speed and pitch,
  * of media playback.
  */
-public interface PlaybackParameterController {
+public interface PlaybackParameterController : Controller {
 
     /**
      * The current [PlaybackParameters] [State].

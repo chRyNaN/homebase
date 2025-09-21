@@ -4,7 +4,7 @@ import codes.chriskeenan.home.client.library.media.model.Content
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
-public interface PlaylistQueueController {
+public interface PlaylistQueueController : Controller {
 
     public suspend fun enqueue(
         content: Content,

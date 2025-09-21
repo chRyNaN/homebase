@@ -4,7 +4,7 @@ import codes.chriskeenan.home.client.library.media.model.TimeMarked
 import codes.chriskeenan.home.client.library.media.model.Timeline
 import kotlinx.coroutines.flow.StateFlow
 
-public interface TimelineController {
+public interface TimelineController : Controller {
 
     public val timeline: StateFlow<Timeline>
 

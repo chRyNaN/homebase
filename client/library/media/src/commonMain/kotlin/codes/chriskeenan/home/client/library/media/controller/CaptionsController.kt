@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.StateFlow
 /**
  * Represents a component that can control captions for a media content.
  */
-public interface CaptionsController {
+public interface CaptionsController : Controller {
 
     /**
      * The current [Captions] [State].

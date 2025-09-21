@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.StateFlow
  * > [!Note]
  * > This does not directly change the UI for any media player component.
  */
-public interface FullscreenController {
+public interface FullscreenController : Controller {
 
     /**
      * The current [FullscreenMode] [State].

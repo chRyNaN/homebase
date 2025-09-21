@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.StateFlow
 /**
  * Represents a component that can control playback of media content.
  */
-public interface PlaybackController {
+public interface PlaybackController : Controller {
 
     /**
      * The current [Playback] [State].

@@ -20,7 +20,8 @@ import kotlin.time.Duration
  * > [!Note]
  * > Implementations of this interface must guarantee [Stable] conformance.
  */
-public interface PlaylistController : PlaylistQueueController {
+public interface PlaylistController : Controller,
+    PlaylistQueueController {
 
     /**
      * The current [Playlist] [State].
