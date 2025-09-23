@@ -1,10 +1,9 @@
-package codes.chriskeenan.home.server.backend.integration.webfinger.domain.usecase
+package codes.chriskeenan.home.server.backend.feature.users.domain.usecase
 
 import codes.chriskeenan.home.server.backend.core.data.HostProvider
-import codes.chriskeenan.home.server.backend.feature.users.domain.model.UserVisibility
+import codes.chriskeenan.home.server.backend.feature.users.domain.model.ResolveWebFingerResourceResult
 import codes.chriskeenan.home.server.backend.feature.users.domain.model.UserOrUserAlias
-import codes.chriskeenan.home.server.backend.feature.users.domain.usecase.GetUserOrUserAliasByUsernameUseCase
-import codes.chriskeenan.home.server.backend.integration.webfinger.domain.model.ResolveWebFingerResourceResult
+import codes.chriskeenan.home.server.backend.feature.users.domain.model.UserVisibility
 import me.tatarka.inject.annotations.Inject
 
 /**

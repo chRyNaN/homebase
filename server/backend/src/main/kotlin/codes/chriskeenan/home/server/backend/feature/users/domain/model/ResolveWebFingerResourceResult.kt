@@ -1,6 +1,5 @@
-package codes.chriskeenan.home.server.backend.integration.webfinger.domain.model
+package codes.chriskeenan.home.server.backend.feature.users.domain.model
 
-import codes.chriskeenan.home.server.backend.feature.users.domain.model.UserOrUserAlias
 import java.net.URI
 
 /**

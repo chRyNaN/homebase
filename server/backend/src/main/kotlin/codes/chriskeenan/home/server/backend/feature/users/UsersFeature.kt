@@ -4,12 +4,14 @@ import codes.chriskeenan.home.server.backend.feature.Feature
 import codes.chriskeenan.home.server.backend.core.api.model.ApiVersion
 import codes.chriskeenan.home.server.backend.core.route.install
 import codes.chriskeenan.home.server.backend.feature.users.api.route.UsersApiRoutes
+import codes.chriskeenan.home.server.backend.feature.users.api.route.WebFingerRoute
 import io.ktor.server.routing.Route
 import io.ktor.server.routing.Routing
 import me.tatarka.inject.annotations.Inject
 
 internal class UsersFeature @Inject internal constructor(
     private val usersApiRoutes: UsersApiRoutes,
+    private val webFingerRoute: WebFingerRoute,
 ) : Feature {
 
     override val name: String = "Users"
@@ -20,6 +22,7 @@ internal class UsersFeature @Inject internal constructor(
     }
 
     override fun Route.installWellKnown() {
+        install(webFingerRoute)
     }
 
     override fun Routing.installApi(version: ApiVersion) {

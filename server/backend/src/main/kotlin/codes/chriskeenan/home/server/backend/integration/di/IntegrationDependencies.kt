@@ -22,7 +22,7 @@ public interface IntegrationDependencies {
     ): Ktorfit =
         Ktorfit.Builder()
             .httpClient(httpClient)
-            .baseUrl(appConfigLoader.load().oauthProvider.baseUrl)
+            .baseUrl(appConfigLoader.load().features.oauth.baseUrl)
             .converterFactories(
                 FlowConverterFactory(),
                 ResponseConverterFactory()

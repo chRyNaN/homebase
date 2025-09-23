@@ -1,12 +1,12 @@
-package codes.chriskeenan.home.server.backend.integration.webfinger.route
+package codes.chriskeenan.home.server.backend.feature.users.api.route
 
+import codes.chriskeenan.home.server.backend.core.route.RouteProvider
+import codes.chriskeenan.home.server.backend.feature.users.api.model.WebFingerDto
+import codes.chriskeenan.home.server.backend.feature.users.api.model.WebFingerLinkDto
 import codes.chriskeenan.home.server.backend.feature.users.domain.usecase.GetUserApiLinkUseCase
 import codes.chriskeenan.home.server.backend.feature.users.domain.usecase.GetUserProfileLinkUseCase
-import codes.chriskeenan.home.server.backend.integration.webfinger.data.JrdDto
-import codes.chriskeenan.home.server.backend.integration.webfinger.data.JrdLinkDto
-import codes.chriskeenan.home.server.backend.integration.webfinger.domain.model.ResolveWebFingerResourceResult
-import codes.chriskeenan.home.server.backend.integration.webfinger.domain.usecase.ResolveWebFingerResourceUseCase
-import codes.chriskeenan.home.server.backend.core.route.RouteProvider
+import codes.chriskeenan.home.server.backend.feature.users.domain.model.ResolveWebFingerResourceResult
+import codes.chriskeenan.home.server.backend.feature.users.domain.usecase.ResolveWebFingerResourceUseCase
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.response.respond
 import io.ktor.server.routing.Route
@@ -25,19 +25,19 @@ internal class WebFingerRoute @Inject internal constructor(
             val resource = call.request.queryParameters["resource"]
             if (resource.isNullOrBlank()) {
                 return@get call.respond(
-                    HttpStatusCode.BadRequest,
+                    HttpStatusCode.Companion.BadRequest,
                     "Missing 'resource' query parameter"
                 )
             }
 
             when (val result = resolveWebFingerResource(resource)) {
                 is ResolveWebFingerResourceResult.NotFound -> {
-                    call.respond(HttpStatusCode.NotFound)
+                    call.respond(HttpStatusCode.Companion.NotFound)
                 }
 
                 is ResolveWebFingerResourceResult.Error -> {
                     call.respond(
-                        HttpStatusCode.BadRequest,
+                        HttpStatusCode.Companion.BadRequest,
                         result.message
                     )
                 }
@@ -54,19 +54,19 @@ internal class WebFingerRoute @Inject internal constructor(
                         username = result.localPart,
                     )
 
-                    val jrd = JrdDto(
+                    val jrd = WebFingerDto(
                         subject = subject,
                         aliases = listOf(profileHtml),
                         properties = emptyMap(),
                         links = listOf(
                             // Canonical representation for your user in Homebase
-                            JrdLinkDto(
+                            WebFingerLinkDto(
                                 rel = "self",
                                 type = "application/homebase+json",
                                 href = userApiUrl
                             ),
                             // Optional human-facing profile page
-                            JrdLinkDto(
+                            WebFingerLinkDto(
                                 rel = "http://webfinger.net/rel/profile-page",
                                 type = "text/html",
                                 href = profileHtml
