@@ -2,6 +2,7 @@ package codes.chriskeenan.home.server.backend.feature
 
 import codes.chriskeenan.home.server.backend.app.config.feature.BackendFeatureConfig
 import codes.chriskeenan.home.server.backend.core.api.model.ApiVersion
+import codes.chriskeenan.home.server.backend.feature.BackendFeature.Registry
 import io.ktor.server.application.Application
 import io.ktor.server.routing.Route
 import io.ktor.server.routing.Routing
@@ -26,9 +27,16 @@ public interface BackendFeature {
 
     public fun Route.installWellKnown() {}
 
-    public fun interface Registry {
+    public interface Registry {
 
-        public fun get(): List<BackendFeature>
+        public fun getAll(): List<BackendFeature>
+
+        @Suppress("UNCHECKED_CAST")
+        public fun <Feature : BackendFeature> get(
+            kClass: KClass<Feature>
+        ): Feature = getAll().first {
+            kClass.isInstance(it)
+        } as Feature
 
         public companion object
     }
@@ -42,3 +50,6 @@ public interface BackendFeature {
 
     public companion object
 }
+
+public inline fun <reified Feature : BackendFeature> Registry.get(): Feature =
+    get(kClass = Feature::class)

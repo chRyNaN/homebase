@@ -15,7 +15,7 @@ internal class WellKnownRoutes @Inject internal constructor(
     override fun Route.invoke() {
         install(nodeInfoRoute)
 
-        featureProvider.get().forEach { feature ->
+        featureProvider.getAll().forEach { feature ->
             feature.apply {
                 installWellKnown()
             }

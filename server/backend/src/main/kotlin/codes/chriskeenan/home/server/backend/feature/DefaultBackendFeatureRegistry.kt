@@ -10,7 +10,7 @@ internal class DefaultBackendFeatureRegistry @Inject internal constructor(
 
     private var cachedFeatures: List<BackendFeature>? = null
 
-    override fun get(): List<BackendFeature> {
+    override fun getAll(): List<BackendFeature> {
         cachedFeatures?.let { return it }
 
         val features = featureRegistryProvider.provide(application)

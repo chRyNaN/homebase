@@ -2,9 +2,11 @@ package codes.chriskeenan.home.server.backend.feature.authorization.api
 
 import codes.chriskeenan.home.server.backend.app.plugin.applicationDependencies
 import codes.chriskeenan.home.server.backend.core.api.model.respondApiError
+import codes.chriskeenan.home.server.backend.feature.authorization.AuthorizationFeature
 import codes.chriskeenan.home.server.backend.feature.authorization.domain.exception.UnauthorizedException
 import codes.chriskeenan.home.server.backend.feature.authorization.domain.model.Decision
 import codes.chriskeenan.home.server.backend.feature.authorization.domain.model.PermissionQuery
+import codes.chriskeenan.home.server.backend.feature.get
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.routing.RoutingContext
 import kotlin.time.ExperimentalTime
@@ -64,7 +66,9 @@ public suspend fun RoutingContext.authorize(
     queryBuilder: RoutingContext.() -> PermissionQuery,
     onDecision: suspend RoutingContext.(decision: Decision) -> Unit,
 ): Decision {
-    val authorizationService = this.call.application.applicationDependencies.authorizationService
+    val applicationDependencies = this.call.application.applicationDependencies
+    val authorizationFeature = applicationDependencies.featureRegistry.get<AuthorizationFeature>()
+    val authorizationService = authorizationFeature.authorizationService
 
     val query = try {
         queryBuilder()
