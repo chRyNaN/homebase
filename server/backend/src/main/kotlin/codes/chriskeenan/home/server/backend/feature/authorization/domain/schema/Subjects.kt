@@ -1,6 +1,6 @@
 package codes.chriskeenan.home.server.backend.feature.authorization.domain.schema
 
-import codes.chriskeenan.home.server.backend.feature.auth.api.plugin.HomeBasePrincipal
+import codes.chriskeenan.home.server.backend.feature.authentication.api.plugin.HomeBasePrincipal
 import codes.chriskeenan.home.server.backend.feature.authorization.domain.exception.UnauthorizedException
 import codes.chriskeenan.home.server.backend.feature.authorization.domain.model.ObjectId
 import codes.chriskeenan.home.server.backend.feature.authorization.domain.model.Subject

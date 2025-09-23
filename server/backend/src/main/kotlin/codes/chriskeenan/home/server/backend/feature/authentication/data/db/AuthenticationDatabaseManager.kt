@@ -1,19 +1,19 @@
-package codes.chriskeenan.home.server.backend.feature.auth.data.db
+package codes.chriskeenan.home.server.backend.feature.authentication.data.db
 
 import codes.chriskeenan.home.server.backend.core.data.db.DatabaseManager
 import codes.chriskeenan.home.server.backend.core.data.db.SqlDriverManager
 import me.tatarka.inject.annotations.Inject
 
-internal class AuthDatabaseManager @Inject internal constructor(
+internal class AuthenticationDatabaseManager @Inject internal constructor(
     private val sqlDriverManager: SqlDriverManager,
-) : DatabaseManager<AuthDatabase> {
+) : DatabaseManager<AuthenticationDatabase> {
 
-    private var cachedDatabase: AuthDatabase? = null
+    private var cachedDatabase: AuthenticationDatabase? = null
 
-    override fun get(): AuthDatabase {
+    override fun get(): AuthenticationDatabase {
         cachedDatabase?.let { return it }
 
-        val database = AuthDatabase(
+        val database = AuthenticationDatabase(
             driver = sqlDriverManager.get(),
         )
 

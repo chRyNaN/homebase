@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.server.backend.feature.auth.ui.route
+package codes.chriskeenan.home.server.backend.feature.authentication.ui.route
 
 import codes.chriskeenan.home.server.backend.app.config.AppConfig
 import codes.chriskeenan.home.server.backend.core.route.RouteProvider
@@ -10,7 +10,7 @@ import io.ktor.server.routing.get
 import io.ktor.server.routing.route
 import me.tatarka.inject.annotations.Inject
 
-internal class AuthUIRoutes @Inject internal constructor(
+internal class AuthenticationUIRoutes @Inject internal constructor(
     private val appConfigLoader: AppConfig.Loader,
 ) : RouteProvider {
 
@@ -18,7 +18,7 @@ internal class AuthUIRoutes @Inject internal constructor(
         route("/auth") {
             // Redirect to the OAuth flow. This is provided for convenience.
             get {
-                val oauthUrl = appConfigLoader.load().oauthProvider.authUrl
+                val oauthUrl = appConfigLoader.load().features.oauth.authUrl
 
                 call.respondRedirect(
                     url = oauthUrl,
@@ -27,7 +27,7 @@ internal class AuthUIRoutes @Inject internal constructor(
             }
 
             get("/signin") {
-                val oauthUrl = appConfigLoader.load().oauthProvider.authUrl
+                val oauthUrl = appConfigLoader.load().features.oauth.authUrl
 
                 // FIXME: It looks like it might not preserve my custom parameters.
                 val redirectUrl = URLBuilder(oauthUrl).apply {
@@ -41,7 +41,7 @@ internal class AuthUIRoutes @Inject internal constructor(
             }
 
             get("/signup") {
-                val oauthUrl = appConfigLoader.load().oauthProvider.authUrl
+                val oauthUrl = appConfigLoader.load().features.oauth.authUrl
 
                 // FIXME: It looks like it might not preserve my custom parameters.
                 val redirectUrl = URLBuilder(oauthUrl).apply {

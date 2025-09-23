@@ -1,19 +1,19 @@
-package codes.chriskeenan.home.server.backend.feature.auth
+package codes.chriskeenan.home.server.backend.feature.authentication
 
 import codes.chriskeenan.home.server.backend.core.route.install
 import codes.chriskeenan.home.server.backend.feature.Feature
-import codes.chriskeenan.home.server.backend.feature.auth.api.route.AuthApiRoutes
-import codes.chriskeenan.home.server.backend.feature.auth.api.route.AuthWellKnownOpenIdConfigurationRoute
-import codes.chriskeenan.home.server.backend.feature.auth.ui.route.AuthUIRoutes
+import codes.chriskeenan.home.server.backend.feature.authentication.api.route.AuthApiRoutes
+import codes.chriskeenan.home.server.backend.feature.authentication.api.route.AuthWellKnownOpenIdConfigurationRoute
 import codes.chriskeenan.home.server.backend.core.api.model.ApiVersion
+import codes.chriskeenan.home.server.backend.feature.authentication.ui.route.AuthenticationUIRoutes
 import io.ktor.server.routing.Route
 import io.ktor.server.routing.Routing
 import me.tatarka.inject.annotations.Inject
 
-internal class AuthFeature @Inject internal constructor(
+internal class AuthenticationFeature @Inject internal constructor(
     private val apiRoutes: AuthApiRoutes,
     private val authWellKnownOpenIdConfigurationRoute: AuthWellKnownOpenIdConfigurationRoute,
-    private val authUIRoutes: AuthUIRoutes,
+    private val authUIRoutes: AuthenticationUIRoutes,
 ) : Feature {
 
     override val name: String = "Auth"

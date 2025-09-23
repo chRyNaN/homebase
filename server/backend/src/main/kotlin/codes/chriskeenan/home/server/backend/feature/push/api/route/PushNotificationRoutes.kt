@@ -1,7 +1,7 @@
 package codes.chriskeenan.home.server.backend.feature.push.api.route
 
 import codes.chriskeenan.home.server.backend.core.route.RouteProvider
-import codes.chriskeenan.home.server.backend.feature.auth.api.plugin.requireHomeBaseAuth
+import codes.chriskeenan.home.server.backend.feature.authentication.api.plugin.requireHomeBaseAuth
 import io.ktor.server.routing.Route
 import io.ktor.server.routing.delete
 import io.ktor.server.routing.get

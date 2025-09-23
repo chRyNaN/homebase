@@ -1,7 +1,7 @@
-package codes.chriskeenan.home.server.backend.feature.auth.data
+package codes.chriskeenan.home.server.backend.feature.authentication.data
 
-import codes.chriskeenan.home.server.backend.feature.auth.domain.model.WebAuthnCredential
-import codes.chriskeenan.home.server.backend.feature.auth.domain.repository.WebAuthnCredentialRepository
+import codes.chriskeenan.home.server.backend.feature.authentication.domain.model.WebAuthnCredential
+import codes.chriskeenan.home.server.backend.feature.authentication.domain.repository.WebAuthnCredentialRepository
 import codes.chriskeenan.home.shared.port.runtime.fromByteArrayOrNull
 import com.yubico.webauthn.CredentialRepository
 import com.yubico.webauthn.RegisteredCredential

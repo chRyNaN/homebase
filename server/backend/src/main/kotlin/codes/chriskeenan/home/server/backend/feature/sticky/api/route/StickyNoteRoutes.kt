@@ -1,7 +1,7 @@
 package codes.chriskeenan.home.server.backend.feature.sticky.api.route
 
 import codes.chriskeenan.home.server.backend.core.route.RouteProvider
-import codes.chriskeenan.home.server.backend.feature.auth.api.plugin.requireHomeBaseAuth
+import codes.chriskeenan.home.server.backend.feature.authentication.api.plugin.requireHomeBaseAuth
 import codes.chriskeenan.home.server.backend.feature.sticky.domain.repository.StickyNoteRepository
 import io.ktor.server.routing.Route
 import io.ktor.server.routing.delete

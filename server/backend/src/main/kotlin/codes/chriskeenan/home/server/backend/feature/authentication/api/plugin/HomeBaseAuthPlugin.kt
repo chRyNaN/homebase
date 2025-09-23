@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.server.backend.feature.auth.api.plugin
+package codes.chriskeenan.home.server.backend.feature.authentication.api.plugin
 
 import codes.chriskeenan.home.server.backend.integration.oauth.OAuthService
 import io.ktor.http.HttpHeaders

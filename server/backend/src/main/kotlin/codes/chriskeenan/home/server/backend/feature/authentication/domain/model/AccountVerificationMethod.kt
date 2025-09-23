@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.server.backend.feature.auth.domain.model
+package codes.chriskeenan.home.server.backend.feature.authentication.domain.model
 
 public enum class AccountVerificationMethod {
     EMAIL_LINK,

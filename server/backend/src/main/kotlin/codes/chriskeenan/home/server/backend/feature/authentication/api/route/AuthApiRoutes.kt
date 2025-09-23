@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.server.backend.feature.auth.api.route
+package codes.chriskeenan.home.server.backend.feature.authentication.api.route
 
 import codes.chriskeenan.home.server.backend.core.route.RouteProvider
 import io.ktor.server.routing.Route

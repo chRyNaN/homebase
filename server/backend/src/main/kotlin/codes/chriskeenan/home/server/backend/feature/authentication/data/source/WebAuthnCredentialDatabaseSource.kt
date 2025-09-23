@@ -1,10 +1,10 @@
-package codes.chriskeenan.home.server.backend.feature.auth.data.source
+package codes.chriskeenan.home.server.backend.feature.authentication.data.source
 
-import codes.chriskeenan.home.server.backend.feature.auth.data.db.AuthDatabase
-import codes.chriskeenan.home.server.backend.feature.auth.data.db.Webauthn_credentials
-import codes.chriskeenan.home.server.backend.feature.auth.domain.model.WebAuthnCredential
-import codes.chriskeenan.home.server.backend.feature.auth.domain.model.WebAuthnCredentialIdAndTransports
-import codes.chriskeenan.home.server.backend.feature.auth.domain.repository.WebAuthnCredentialRepository
+import codes.chriskeenan.home.server.backend.feature.authentication.data.db.AuthenticationDatabase
+import codes.chriskeenan.home.server.backend.feature.authentication.data.db.Webauthn_credentials
+import codes.chriskeenan.home.server.backend.feature.authentication.domain.model.WebAuthnCredential
+import codes.chriskeenan.home.server.backend.feature.authentication.domain.model.WebAuthnCredentialIdAndTransports
+import codes.chriskeenan.home.server.backend.feature.authentication.domain.repository.WebAuthnCredentialRepository
 import me.tatarka.inject.annotations.Inject
 import java.time.OffsetDateTime
 import java.time.ZoneOffset
@@ -14,7 +14,7 @@ import kotlin.time.Instant
 
 @OptIn(ExperimentalTime::class)
 internal class WebAuthnCredentialDatabaseSource @Inject constructor(
-    private val db: AuthDatabase,
+    private val db: AuthenticationDatabase,
 ) : WebAuthnCredentialRepository {
 
     private fun OffsetDateTime.toKInstant(): Instant = Instant.fromEpochMilliseconds(this.toInstant().toEpochMilli())
