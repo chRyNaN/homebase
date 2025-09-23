@@ -8,9 +8,9 @@ import codes.chriskeenan.home.server.backend.core.data.DefaultHostProvider
 import codes.chriskeenan.home.server.backend.core.data.DefaultServerAppInfoProvider
 import codes.chriskeenan.home.server.backend.core.data.HostProvider
 import codes.chriskeenan.home.server.backend.core.data.ServerAppInfoProvider
-import codes.chriskeenan.home.server.backend.feature.DefaultFeatureRegistry
-import codes.chriskeenan.home.server.backend.feature.DefaultFeatureRegistryProvider
-import codes.chriskeenan.home.server.backend.feature.Feature
+import codes.chriskeenan.home.server.backend.feature.DefaultBackendFeatureRegistry
+import codes.chriskeenan.home.server.backend.feature.DefaultBackendFeatureRegistryProvider
+import codes.chriskeenan.home.server.backend.feature.BackendFeature
 import codes.chriskeenan.home.server.backend.core.api.route.AllRoutes
 import codes.chriskeenan.home.server.backend.core.data.db.driver.DefaultSqlDriverManager
 import codes.chriskeenan.home.server.backend.core.data.db.driver.SqlDriverManager
@@ -92,12 +92,12 @@ internal abstract class BackendApplicationComponent internal constructor(
 
     @Provides
     @BackendApplicationScoped
-    internal fun provideFeatureRegistryProvider(provider: DefaultFeatureRegistryProvider): Feature.RegistryProvider =
+    internal fun provideFeatureRegistryProvider(provider: DefaultBackendFeatureRegistryProvider): BackendFeature.RegistryProvider =
         provider
 
     @Provides
     @BackendApplicationScoped
-    internal fun provideFeatureRegistry(registry: DefaultFeatureRegistry): Feature.Registry = registry
+    internal fun provideFeatureRegistry(registry: DefaultBackendFeatureRegistry): BackendFeature.Registry = registry
 
     @Provides
     @BackendApplicationScoped

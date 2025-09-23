@@ -5,7 +5,7 @@ import io.ktor.server.application.Application
 import io.ktor.server.routing.Route
 import io.ktor.server.routing.Routing
 
-public interface Feature {
+public interface BackendFeature {
 
     public val name: String
 
@@ -23,17 +23,17 @@ public interface Feature {
 
     public fun interface Registry {
 
-        public fun get(): List<Feature>
+        public fun get(): List<BackendFeature>
 
-        public companion object
+        public companion object Companion
     }
 
     public fun interface RegistryProvider {
 
-        public fun provide(application: Application): List<Feature>
+        public fun provide(application: Application): List<BackendFeature>
 
-        public companion object
+        public companion object Companion
     }
 
-    public companion object
+    public companion object Companion
 }

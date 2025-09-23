@@ -4,7 +4,7 @@ import codes.chriskeenan.home.server.backend.app.config.AppConfig
 import codes.chriskeenan.home.server.backend.app.di.scope.BackendApplicationScoped
 import codes.chriskeenan.home.server.backend.core.data.HostProvider
 import codes.chriskeenan.home.server.backend.core.data.ServerAppInfoProvider
-import codes.chriskeenan.home.server.backend.feature.Feature
+import codes.chriskeenan.home.server.backend.feature.BackendFeature
 import codes.chriskeenan.home.server.backend.core.api.route.AllRoutes
 import codes.chriskeenan.home.server.backend.feature.authorization.domain.service.AuthorizationService
 import codes.chriskeenan.home.server.backend.integration.oauth.OAuthService
@@ -30,8 +30,8 @@ public interface BackendApplicationDependencies : BackendDependencies {
     public val appConfigLoader: AppConfig.Loader
     public val hostProvider: HostProvider
     public val serverAppInfoProvider: ServerAppInfoProvider
-    public val featureRegistryProvider: Feature.RegistryProvider
-    public val featureRegistry: Feature.Registry
+    public val featureRegistryProvider: BackendFeature.RegistryProvider
+    public val featureRegistry: BackendFeature.Registry
     public val oAuthService: OAuthService
     public val authorizationService: AuthorizationService
 

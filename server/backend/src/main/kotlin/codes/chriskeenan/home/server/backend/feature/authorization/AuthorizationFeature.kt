@@ -1,13 +1,13 @@
 package codes.chriskeenan.home.server.backend.feature.authorization
 
 import codes.chriskeenan.home.server.backend.core.api.model.ApiVersion
-import codes.chriskeenan.home.server.backend.feature.Feature
+import codes.chriskeenan.home.server.backend.feature.BackendFeature
 import io.ktor.server.routing.Routing
 import me.tatarka.inject.annotations.Inject
 
 internal class AuthorizationFeature @Inject internal constructor(
 
-) : Feature {
+) : BackendFeature {
 
     override val name: String = "Authorization"
 

@@ -1,6 +1,6 @@
 package codes.chriskeenan.home.server.backend.app.plugin
 
-import codes.chriskeenan.home.server.backend.feature.Feature
+import codes.chriskeenan.home.server.backend.feature.BackendFeature
 import codes.chriskeenan.home.server.backend.core.api.route.apiRoutes
 import codes.chriskeenan.home.server.backend.core.api.route.uiRoutes
 import io.ktor.server.application.ApplicationPlugin
@@ -25,5 +25,5 @@ public val Features: ApplicationPlugin<FeaturePluginConfig> =
     }
 
 public class FeaturePluginConfig {
-    public var registryProvider: Feature.RegistryProvider? = null
+    public var registryProvider: BackendFeature.RegistryProvider? = null
 }

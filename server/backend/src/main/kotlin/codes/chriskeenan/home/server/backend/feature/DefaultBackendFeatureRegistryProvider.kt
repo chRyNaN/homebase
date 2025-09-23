@@ -11,9 +11,9 @@ import codes.chriskeenan.home.server.backend.feature.users.create
 import io.ktor.server.application.Application
 import me.tatarka.inject.annotations.Inject
 
-internal class DefaultFeatureRegistryProvider @Inject internal constructor() : Feature.RegistryProvider {
+internal class DefaultBackendFeatureRegistryProvider @Inject internal constructor() : BackendFeature.RegistryProvider {
 
-    override fun provide(application: Application): List<Feature> {
+    override fun provide(application: Application): List<BackendFeature> {
         val authorizationFeatureComponent = AuthorizationFeatureComponent.create(application)
 
         return listOf(
