@@ -1,5 +1,7 @@
 package codes.chriskeenan.home.server.backend.feature.authentication
 
+import codes.chriskeenan.home.server.backend.app.config.feature.AuthenticationFeatureConfig
+import codes.chriskeenan.home.server.backend.app.config.feature.BackendFeatureConfig
 import codes.chriskeenan.home.server.backend.core.route.install
 import codes.chriskeenan.home.server.backend.feature.BackendFeature
 import codes.chriskeenan.home.server.backend.feature.authentication.api.route.AuthApiRoutes
@@ -9,6 +11,7 @@ import codes.chriskeenan.home.server.backend.feature.authentication.ui.route.Aut
 import io.ktor.server.routing.Route
 import io.ktor.server.routing.Routing
 import me.tatarka.inject.annotations.Inject
+import kotlin.reflect.KClass
 
 internal class AuthenticationFeature @Inject internal constructor(
     private val apiRoutes: AuthApiRoutes,
@@ -17,6 +20,9 @@ internal class AuthenticationFeature @Inject internal constructor(
 ) : BackendFeature {
 
     override val name: String = "Auth"
+
+    override fun <Config : BackendFeatureConfig> supportsConfiguration(configurationClass: KClass<Config>): Boolean =
+        configurationClass == AuthenticationFeatureConfig::class
 
     override fun Route.installWellKnown() {
         install(authWellKnownOpenIdConfigurationRoute)
