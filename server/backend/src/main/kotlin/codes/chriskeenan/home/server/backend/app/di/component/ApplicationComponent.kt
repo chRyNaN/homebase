@@ -15,10 +15,6 @@ import codes.chriskeenan.home.server.backend.core.api.route.AllRoutes
 import codes.chriskeenan.home.server.backend.core.data.db.driver.DefaultSqlDriverManager
 import codes.chriskeenan.home.server.backend.core.data.db.driver.SqlDriverManager
 import codes.chriskeenan.home.server.backend.core.data.db.driver.SqlDriverProvider
-import codes.chriskeenan.home.server.backend.feature.authorization.domain.repository.NamespaceRegistry
-import codes.chriskeenan.home.server.backend.feature.authorization.domain.repository.RelationTupleRepository
-import codes.chriskeenan.home.server.backend.feature.authorization.domain.service.AuthorizationService
-import codes.chriskeenan.home.server.backend.feature.authorization.domain.service.LocalAuthorizationService
 import codes.chriskeenan.home.server.backend.integration.di.IntegrationDependencies
 import codes.chriskeenan.home.shared.adapter.telemetry.server.KtorLogger
 import codes.chriskeenan.home.shared.port.telemetry.Logger
@@ -113,16 +109,6 @@ internal abstract class ApplicationComponent internal constructor(
     @Provides
     @ApplicationScoped
     internal fun provideSqlDriverProvider(manager: SqlDriverManager): SqlDriverProvider = manager
-
-    @Provides
-    @ApplicationScoped
-    internal fun provideAuthorizationService(
-        tupleRepository: RelationTupleRepository,
-        namespaceRegistry: NamespaceRegistry,
-    ): AuthorizationService = LocalAuthorizationService(
-        tuples = tupleRepository,
-        namespaces = namespaceRegistry,
-    )
 
     companion object
 }

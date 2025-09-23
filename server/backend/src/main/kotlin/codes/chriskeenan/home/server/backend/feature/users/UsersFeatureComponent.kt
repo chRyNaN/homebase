@@ -1,9 +1,10 @@
 package codes.chriskeenan.home.server.backend.feature.users
 
-import codes.chriskeenan.home.server.backend.app.di.dependency.ApplicationDependencies
+import codes.chriskeenan.home.server.backend.app.di.component.ApplicationComponent
 import codes.chriskeenan.home.server.backend.app.di.component.FeatureComponent
 import codes.chriskeenan.home.server.backend.app.di.scope.FeatureScoped
 import codes.chriskeenan.home.server.backend.app.plugin.applicationDependencies
+import codes.chriskeenan.home.server.backend.feature.authorization.AuthorizationFeatureComponent
 import codes.chriskeenan.home.server.backend.feature.users.data.source.UserAccessRequestDatabaseSource
 import codes.chriskeenan.home.server.backend.feature.users.data.source.UserAliasDatabaseSource
 import codes.chriskeenan.home.server.backend.feature.users.data.source.UserDatabaseSource
@@ -29,7 +30,8 @@ import me.tatarka.inject.annotations.Provides
 @Component
 @FeatureScoped
 internal abstract class UsersFeatureComponent internal constructor(
-    @Component internal val applicationDependencies: ApplicationDependencies
+    @Component internal val applicationDependencies: ApplicationComponent,
+    @Component internal val authorizationFeatureComponent: AuthorizationFeatureComponent,
 ) : FeatureComponent<UsersFeature>() {
 
     abstract override val feature: UsersFeature
@@ -82,7 +84,9 @@ internal abstract class UsersFeatureComponent internal constructor(
 }
 
 internal fun UsersFeatureComponent.Companion.create(
-    application: Application
+    application: Application,
+    authorizationFeatureComponent: AuthorizationFeatureComponent,
 ): UsersFeatureComponent = UsersFeatureComponent::class.create(
     applicationDependencies = application.applicationDependencies,
+    authorizationFeatureComponent = authorizationFeatureComponent,
 )
