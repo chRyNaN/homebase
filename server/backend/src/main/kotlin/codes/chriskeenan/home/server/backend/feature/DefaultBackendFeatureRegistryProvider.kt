@@ -13,7 +13,9 @@ import me.tatarka.inject.annotations.Inject
 
 internal class DefaultBackendFeatureRegistryProvider @Inject internal constructor() : BackendFeature.RegistryProvider {
 
-    override fun provide(application: Application): List<BackendFeature> {
+    override fun provide(
+        application: Application
+    ): List<BackendFeature> {
         val authorizationFeatureComponent = AuthorizationFeatureComponent.create(application)
 
         return listOf(

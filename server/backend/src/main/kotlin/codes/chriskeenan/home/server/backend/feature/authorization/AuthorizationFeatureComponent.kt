@@ -1,7 +1,7 @@
 package codes.chriskeenan.home.server.backend.feature.authorization
 
-import codes.chriskeenan.home.server.backend.app.di.component.BackendApplicationComponent
 import codes.chriskeenan.home.server.backend.app.di.component.BackendFeatureComponent
+import codes.chriskeenan.home.server.backend.app.di.dependency.BackendApplicationDependencies
 import codes.chriskeenan.home.server.backend.app.di.scope.BackendFeatureScoped
 import codes.chriskeenan.home.server.backend.app.plugin.applicationDependencies
 import codes.chriskeenan.home.server.backend.feature.authorization.domain.repository.NamespaceRegistry
@@ -16,7 +16,7 @@ import me.tatarka.inject.annotations.Provides
 @Component
 @BackendFeatureScoped
 internal abstract class AuthorizationFeatureComponent internal constructor(
-    private val applicationComponent: BackendApplicationComponent,
+    private val applicationComponent: BackendApplicationDependencies,
 ) : BackendFeatureComponent<AuthorizationFeature>() {
 
     abstract override val feature: AuthorizationFeature

@@ -1,7 +1,7 @@
 package codes.chriskeenan.home.server.backend.feature.users
 
-import codes.chriskeenan.home.server.backend.app.di.component.BackendApplicationComponent
 import codes.chriskeenan.home.server.backend.app.di.component.BackendFeatureComponent
+import codes.chriskeenan.home.server.backend.app.di.dependency.BackendApplicationDependencies
 import codes.chriskeenan.home.server.backend.app.di.scope.BackendFeatureScoped
 import codes.chriskeenan.home.server.backend.app.plugin.applicationDependencies
 import codes.chriskeenan.home.server.backend.feature.authorization.AuthorizationFeatureComponent
@@ -30,7 +30,7 @@ import me.tatarka.inject.annotations.Provides
 @Component
 @BackendFeatureScoped
 internal abstract class UsersFeatureComponent internal constructor(
-    @Component internal val applicationDependencies: BackendApplicationComponent,
+    @Component internal val applicationDependencies: BackendApplicationDependencies,
     @Component internal val authorizationFeatureComponent: AuthorizationFeatureComponent,
 ) : BackendFeatureComponent<UsersFeature>() {
 

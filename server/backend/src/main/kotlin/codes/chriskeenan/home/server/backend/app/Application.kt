@@ -1,7 +1,6 @@
 package codes.chriskeenan.home.server.backend.app
 
 import codes.chriskeenan.home.server.backend.app.plugin.ApplicationDependencyInjection
-import codes.chriskeenan.home.server.backend.app.plugin.Features
 import codes.chriskeenan.home.server.backend.app.plugin.applicationDependencies
 import codes.chriskeenan.home.server.backend.app.plugin.dataCreepProtectionRoutes
 import codes.chriskeenan.home.server.backend.app.plugin.installRateLimiting
@@ -43,8 +42,6 @@ public fun Application.applicationModule(
     install(ApplicationDependencyInjection) {
         this.coroutineScope = coroutineScope
     }
-
-    install(Features)
 
     install(Authentication) {
         homeBase(
