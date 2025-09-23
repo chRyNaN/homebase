@@ -3,7 +3,6 @@ package codes.chriskeenan.home.server.backend.app.di.component
 import codes.chriskeenan.home.server.backend.app.config.AppConfig
 import codes.chriskeenan.home.server.backend.app.config.DefaultAppConfigLoader
 import codes.chriskeenan.home.server.backend.app.di.dependency.ApplicationDependencies
-import codes.chriskeenan.home.server.backend.app.di.create
 import codes.chriskeenan.home.server.backend.app.di.scope.ApplicationScoped
 import codes.chriskeenan.home.server.backend.core.data.DefaultHostProvider
 import codes.chriskeenan.home.server.backend.core.data.DefaultServerAppInfoProvider
@@ -13,8 +12,9 @@ import codes.chriskeenan.home.server.backend.feature.DefaultFeatureRegistry
 import codes.chriskeenan.home.server.backend.feature.DefaultFeatureRegistryProvider
 import codes.chriskeenan.home.server.backend.feature.Feature
 import codes.chriskeenan.home.server.backend.core.api.route.AllRoutes
-import codes.chriskeenan.home.server.backend.core.data.db.DefaultSqlDriverManager
-import codes.chriskeenan.home.server.backend.core.data.db.SqlDriverManager
+import codes.chriskeenan.home.server.backend.core.data.db.driver.DefaultSqlDriverManager
+import codes.chriskeenan.home.server.backend.core.data.db.driver.SqlDriverManager
+import codes.chriskeenan.home.server.backend.core.data.db.driver.SqlDriverProvider
 import codes.chriskeenan.home.server.backend.feature.authorization.domain.repository.NamespaceRegistry
 import codes.chriskeenan.home.server.backend.feature.authorization.domain.repository.RelationTupleRepository
 import codes.chriskeenan.home.server.backend.feature.authorization.domain.service.AuthorizationService
@@ -105,7 +105,14 @@ internal abstract class ApplicationComponent internal constructor(
 
     @Provides
     @ApplicationScoped
-    internal fun provideSqlDriverFactory(factory: DefaultSqlDriverManager): SqlDriverManager = factory
+    internal fun provideSqlDriverManager(manager: DefaultSqlDriverManager): SqlDriverManager {
+        addCloseable(manager)
+        return manager
+    }
+
+    @Provides
+    @ApplicationScoped
+    internal fun provideSqlDriverProvider(manager: SqlDriverManager): SqlDriverProvider = manager
 
     @Provides
     @ApplicationScoped

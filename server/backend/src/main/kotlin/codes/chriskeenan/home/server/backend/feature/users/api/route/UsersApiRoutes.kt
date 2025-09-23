@@ -16,10 +16,13 @@ import me.tatarka.inject.annotations.Inject
  * Note: This is minimal scaffolding and returns HTTP 501 Not Implemented for all endpoints.
  * Wire up real handlers, request/response models, and validation as needed.
  */
-internal class UsersRoutes @Inject internal constructor() : RouteProvider {
+internal class UsersApiRoutes @Inject internal constructor() : RouteProvider {
 
     override fun Route.invoke() {
         // Users collection endpoints under "/users"
+        route("user") {
+
+        }
         route("users") {
             // POST /users - list users (with body for filters/pagination)
             post {

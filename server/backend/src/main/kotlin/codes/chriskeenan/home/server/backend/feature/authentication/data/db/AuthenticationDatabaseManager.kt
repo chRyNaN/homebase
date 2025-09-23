@@ -1,7 +1,7 @@
 package codes.chriskeenan.home.server.backend.feature.authentication.data.db
 
 import codes.chriskeenan.home.server.backend.core.data.db.DatabaseManager
-import codes.chriskeenan.home.server.backend.core.data.db.SqlDriverManager
+import codes.chriskeenan.home.server.backend.core.data.db.driver.SqlDriverManager
 import me.tatarka.inject.annotations.Inject
 
 internal class AuthenticationDatabaseManager @Inject internal constructor(

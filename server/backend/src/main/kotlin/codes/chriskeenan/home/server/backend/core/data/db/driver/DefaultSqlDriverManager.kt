@@ -1,15 +1,18 @@
-package codes.chriskeenan.home.server.backend.core.data.db
+package codes.chriskeenan.home.server.backend.core.data.db.driver
 
 import app.cash.sqldelight.db.SqlDriver
 import app.cash.sqldelight.driver.jdbc.asJdbcDriver
 import codes.chriskeenan.home.server.backend.app.config.AppConfig
 import codes.chriskeenan.home.server.backend.app.config.DatabaseConfig
+import codes.chriskeenan.home.server.backend.app.di.scope.ApplicationScoped
 import com.zaxxer.hikari.HikariConfig
 import com.zaxxer.hikari.HikariDataSource
 import me.tatarka.inject.annotations.Inject
+import org.postgresql.Driver
 import javax.sql.DataSource
 import kotlin.apply
 
+@ApplicationScoped
 internal class DefaultSqlDriverManager @Inject internal constructor(
     private val appConfigLoader: AppConfig.Loader,
 ) : SqlDriverManager {
@@ -41,7 +44,7 @@ internal class DefaultSqlDriverManager @Inject internal constructor(
         val databaseConfig = this
         val hikariConfig = HikariConfig().apply {
             jdbcUrl = databaseConfig.url
-            driverClassName = org.postgresql.Driver::class.java.getName()
+            driverClassName = Driver::class.java.getName()
             username = databaseConfig.username
             password = databaseConfig.password?.value
             maximumPoolSize = 5 // Adjust pool size as needed

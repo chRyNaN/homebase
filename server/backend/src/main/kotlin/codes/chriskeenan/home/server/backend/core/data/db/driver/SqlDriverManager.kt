@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.server.backend.core.data.db
+package codes.chriskeenan.home.server.backend.core.data.db.driver
 
 import app.cash.sqldelight.db.SqlDriver
 
@@ -8,7 +8,8 @@ import app.cash.sqldelight.db.SqlDriver
  * This interface provides a way to create different [SqlDriver] implementations for interacting with SQL databases.
  * Implementations handle the specific details of driver creation, such as database connection setup.
  */
-public interface SqlDriverManager : AutoCloseable {
+public interface SqlDriverManager : SqlDriverProvider,
+    AutoCloseable {
 
     /**
      * Creates and returns a new [SqlDriver] instance.
@@ -18,7 +19,7 @@ public interface SqlDriverManager : AutoCloseable {
      *
      * @return A newly created [SqlDriver] instance ready for database operations.
      */
-    public fun get(): SqlDriver
+    public override fun get(): SqlDriver
 
     override fun close()
 
