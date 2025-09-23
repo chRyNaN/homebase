@@ -1,13 +1,13 @@
 package codes.chriskeenan.home.server.backend.feature
 
-import codes.chriskeenan.home.server.backend.feature.authentication.AuthenticationFeatureComponent
-import codes.chriskeenan.home.server.backend.feature.authentication.create
-import codes.chriskeenan.home.server.backend.feature.authorization.AuthorizationFeatureComponent
-import codes.chriskeenan.home.server.backend.feature.authorization.create
-import codes.chriskeenan.home.server.backend.feature.home.HomeFeatureComponent
-import codes.chriskeenan.home.server.backend.feature.home.create
-import codes.chriskeenan.home.server.backend.feature.users.UsersFeatureComponent
-import codes.chriskeenan.home.server.backend.feature.users.create
+import codes.chriskeenan.home.server.backend.feature.authentication.di.AuthenticationFeatureComponent
+import codes.chriskeenan.home.server.backend.feature.authentication.di.create
+import codes.chriskeenan.home.server.backend.feature.authorization.di.AuthorizationFeatureComponent
+import codes.chriskeenan.home.server.backend.feature.authorization.di.create
+import codes.chriskeenan.home.server.backend.feature.home.di.HomeFeatureComponent
+import codes.chriskeenan.home.server.backend.feature.home.di.create
+import codes.chriskeenan.home.server.backend.feature.users.di.UsersFeatureComponent
+import codes.chriskeenan.home.server.backend.feature.users.di.create
 import io.ktor.server.application.Application
 import me.tatarka.inject.annotations.Inject
 

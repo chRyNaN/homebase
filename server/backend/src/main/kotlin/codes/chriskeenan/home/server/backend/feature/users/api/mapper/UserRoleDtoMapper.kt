@@ -1,6 +1,6 @@
 package codes.chriskeenan.home.server.backend.feature.users.api.mapper
 
-import codes.chriskeenan.home.server.backend.feature.users.data.api.model.UserRoleDto
+import codes.chriskeenan.home.server.backend.feature.users.api.model.UserRoleDto
 import codes.chriskeenan.home.server.backend.feature.users.domain.model.UserRole
 
 public fun UserRoleDto.toUserRole(): UserRole = when (this) {

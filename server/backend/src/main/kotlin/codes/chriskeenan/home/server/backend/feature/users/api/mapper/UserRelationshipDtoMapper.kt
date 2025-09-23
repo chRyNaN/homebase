@@ -1,7 +1,7 @@
 package codes.chriskeenan.home.server.backend.feature.users.api.mapper
 
-import codes.chriskeenan.home.server.backend.feature.users.data.api.model.UserRelationshipDto
-import codes.chriskeenan.home.server.backend.feature.users.data.api.model.UserRelationshipVisibilityLevelDto
+import codes.chriskeenan.home.server.backend.feature.users.api.model.UserRelationshipDto
+import codes.chriskeenan.home.server.backend.feature.users.api.model.UserRelationshipVisibilityLevelDto
 import codes.chriskeenan.home.server.backend.feature.users.domain.model.UserRelationship
 import codes.chriskeenan.home.server.backend.feature.users.domain.model.UserRelationshipVisibilityLevel
 

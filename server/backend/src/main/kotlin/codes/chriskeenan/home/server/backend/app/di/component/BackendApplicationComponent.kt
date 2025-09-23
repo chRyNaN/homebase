@@ -32,7 +32,6 @@ import kotlin.time.ExperimentalTime
 
 @OptIn(ExperimentalTime::class)
 @Component
-@BackendApplicationScoped
 internal abstract class BackendApplicationComponent internal constructor(
     override val application: Application,
     @get:Provides internal val coroutineScope: CoroutineScope

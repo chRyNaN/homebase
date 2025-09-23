@@ -1,6 +1,6 @@
 package codes.chriskeenan.home.server.backend.feature.users.api.mapper
 
-import codes.chriskeenan.home.server.backend.feature.users.data.api.model.UserVisibilityDto
+import codes.chriskeenan.home.server.backend.feature.users.api.model.UserVisibilityDto
 import codes.chriskeenan.home.server.backend.feature.users.domain.model.UserVisibility
 
 public fun UserVisibilityDto.toUserVisibility(): UserVisibility =

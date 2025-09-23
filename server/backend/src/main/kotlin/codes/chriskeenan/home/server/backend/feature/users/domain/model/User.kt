@@ -1,8 +1,7 @@
 package codes.chriskeenan.home.server.backend.feature.users.domain.model
 
-import codes.chriskeenan.home.server.backend.feature.auth.domain.model.AccountIdentifier
+import codes.chriskeenan.home.server.backend.feature.authentication.domain.model.AccountIdentifier
 import kotlinx.datetime.Instant
-import kotlinx.serialization.json.JsonElement
 
 public data class User public constructor(
     public val id: String,
