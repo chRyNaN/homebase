@@ -16,8 +16,11 @@ public class GetUserOrUserAliasByUsernameUseCase @Inject public constructor(
             return UserOrUserAlias.User(user)
         }
 
+        TODO()
+
+        /* FIXME:
         return userRepository.getAlias(localPart = localPart, host = host)?.let { alias ->
             UserOrUserAlias.UserAlias(alias)
-        }
+        }*/
     }
 }

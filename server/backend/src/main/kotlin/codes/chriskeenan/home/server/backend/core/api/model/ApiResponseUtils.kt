@@ -5,7 +5,8 @@ import codes.chriskeenan.home.shared.contract.ApiSuccessBody
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.ApplicationCall
 import io.ktor.server.response.respond
-import kotlinx.datetime.Instant
+import kotlin.time.ExperimentalTime
+import kotlin.time.Instant
 
 public suspend inline fun <reified T : Any> ApplicationCall.respondApiSuccess(
     data: T,
@@ -19,6 +20,7 @@ public suspend inline fun <reified T : Any> ApplicationCall.respondApiSuccess(
     )
 }
 
+@OptIn(ExperimentalTime::class)
 public suspend inline fun ApplicationCall.respondApiError(
     status: HttpStatusCode,
     type: String = "about:blank",

@@ -6,10 +6,11 @@ import codes.chriskeenan.home.server.backend.core.api.model.respondApiSuccess
 import codes.chriskeenan.home.server.backend.feature.home.domain.model.HomeBaseAuthInfo
 import codes.chriskeenan.home.server.backend.feature.home.domain.model.HomeBaseAuthMethod
 import codes.chriskeenan.home.server.backend.feature.home.domain.model.HomeBaseInfo
-import codes.chriskeenan.home.server.backend.feature.home.domain.model.HomeBaseInfoAndroidAppLinks
 import codes.chriskeenan.home.server.backend.feature.home.domain.model.AppLinks
 import codes.chriskeenan.home.server.backend.feature.home.domain.model.HomeBaseOAuthLinks
 import codes.chriskeenan.home.server.backend.core.route.RouteProvider
+import codes.chriskeenan.home.server.backend.feature.home.domain.model.AppLink
+import codes.chriskeenan.home.server.backend.feature.home.domain.model.AppLinkType
 import io.ktor.server.routing.Route
 import io.ktor.server.routing.get
 import me.tatarka.inject.annotations.Inject
@@ -21,16 +22,19 @@ internal class HomeBaseHomeInfoRoute @Inject internal constructor(
 
     override fun Route.invoke() {
         get("/info") {
-            val host = hostProvider.get()
+            val host = hostProvider.get().toString()
             val info = HomeBaseInfo(
                 protocol = "homebase",
                 version = serverAppInfoProvider.version,
                 host = host,
                 base = if (host.startsWith("http")) host else "https://$host",
                 appLinks = AppLinks(
-                    custom = "homebase://", // TODO: There's a difference between app download links and QR code links to open the server in the app
-                    android = HomeBaseInfoAndroidAppLinks(
-                        googlePlay = "https://play.google.com/store/apps/details?id=${serverAppInfoProvider.id}&hl=en_US",
+                    android = listOf(
+                        AppLink(
+                            uri = "https://play.google.com/store/apps/details?id=${serverAppInfoProvider.id}&hl=en_US",
+                            type = AppLinkType.GOOGLE_PLAY,
+                            name = "Google Play",
+                        )
                     ),
                 ),
                 name = serverAppInfoProvider.name,

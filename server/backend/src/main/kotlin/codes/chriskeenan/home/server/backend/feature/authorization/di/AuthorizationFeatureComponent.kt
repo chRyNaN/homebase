@@ -11,7 +11,6 @@ import codes.chriskeenan.home.server.backend.feature.authorization.domain.reposi
 import codes.chriskeenan.home.server.backend.feature.authorization.domain.repository.RelationTupleRepository
 import codes.chriskeenan.home.server.backend.feature.authorization.domain.service.AuthorizationService
 import codes.chriskeenan.home.server.backend.feature.authorization.domain.service.LocalAuthorizationService
-import codes.chriskeenan.home.server.backend.feature.users.di.create
 import io.ktor.server.application.Application
 import me.tatarka.inject.annotations.Component
 import me.tatarka.inject.annotations.Provides
@@ -60,5 +59,5 @@ internal abstract class AuthorizationFeatureComponent internal constructor(
 internal fun AuthorizationFeatureComponent.Companion.create(
     application: Application
 ): AuthorizationFeatureComponent = AuthorizationFeatureComponent::class.create(
-    applicationDependencies = application.applicationDependencies,
+    applicationComponent = application.applicationDependencies,
 )

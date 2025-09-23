@@ -1,7 +1,7 @@
 package codes.chriskeenan.home.server.backend.feature.users.api.mapper
 
-import codes.chriskeenan.home.server.backend.feature.users.data.api.model.UserAccessRequestDto
-import codes.chriskeenan.home.server.backend.feature.users.data.api.model.UserAccessRequestStatusDto
+import codes.chriskeenan.home.server.backend.feature.users.api.model.UserAccessRequestDto
+import codes.chriskeenan.home.server.backend.feature.users.api.model.UserAccessRequestStatusDto
 import codes.chriskeenan.home.server.backend.feature.users.domain.model.UserAccessRequest
 import codes.chriskeenan.home.server.backend.feature.users.domain.model.UserAccessRequestStatus
 

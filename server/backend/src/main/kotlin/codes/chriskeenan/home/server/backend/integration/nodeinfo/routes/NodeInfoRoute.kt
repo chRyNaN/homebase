@@ -24,7 +24,7 @@ internal class NodeInfoRoute @Inject internal constructor(
 
     override fun Route.invoke() {
         get("/.well-known/nodeinfo") {
-            val host = hostProvider.get()
+            val host = hostProvider.get().toString()
             val base = if (host.startsWith("http")) {
                 host.removeSuffix("/")
             } else {
@@ -45,7 +45,7 @@ internal class NodeInfoRoute @Inject internal constructor(
         }
 
         get("/nodeinfo/2.1") {
-            val host = hostProvider.get()
+            val host = hostProvider.get().toString()
             val base = if (host.startsWith("http")) {
                 host.removeSuffix("/")
             } else {

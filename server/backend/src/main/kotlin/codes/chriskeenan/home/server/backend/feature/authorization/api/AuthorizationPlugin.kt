@@ -7,7 +7,9 @@ import codes.chriskeenan.home.server.backend.feature.authorization.domain.model.
 import codes.chriskeenan.home.server.backend.feature.authorization.domain.model.PermissionQuery
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.routing.RoutingContext
+import kotlin.time.ExperimentalTime
 
+@OptIn(ExperimentalTime::class)
 public suspend fun RoutingContext.authorize(
     query: PermissionQuery,
     onUnauthorized: suspend RoutingContext.(exception: UnauthorizedException?) -> Unit = { exception ->
@@ -28,6 +30,7 @@ public suspend fun RoutingContext.authorize(
     )
 }
 
+@OptIn(ExperimentalTime::class)
 public suspend fun RoutingContext.authorize(
     queryBuilder: RoutingContext.() -> PermissionQuery,
     onUnauthorized: suspend RoutingContext.(exception: UnauthorizedException?) -> Unit = { exception ->

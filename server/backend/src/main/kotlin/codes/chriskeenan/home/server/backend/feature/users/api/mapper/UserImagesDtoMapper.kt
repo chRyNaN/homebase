@@ -1,6 +1,6 @@
 package codes.chriskeenan.home.server.backend.feature.users.api.mapper
 
-import codes.chriskeenan.home.server.backend.feature.users.data.api.model.UserImagesDto
+import codes.chriskeenan.home.server.backend.feature.users.api.model.UserImagesDto
 import codes.chriskeenan.home.server.backend.feature.users.domain.model.UserImages
 
 public fun UserImagesDto.toUserImages(): UserImages = UserImages(

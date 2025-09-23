@@ -20,7 +20,7 @@ public class DefaultOAuthService @Inject public constructor(
 
     override suspend fun introspectToken(token: String): OAuthIntrospectedToken =
         networkService.introspectToken(
-            url = appConfigLoader.load().oauthProvider.introspectionUrl,
+            url = appConfigLoader.load().features.oauth.introspectionUrl,
             body = OAuthIntrospectionRequestDto(token = token)
         ).toOAuthIntrospectedToken(token = token)
 

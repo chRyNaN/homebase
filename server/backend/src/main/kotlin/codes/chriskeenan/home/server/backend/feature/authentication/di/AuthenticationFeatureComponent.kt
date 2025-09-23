@@ -4,7 +4,6 @@ import codes.chriskeenan.home.server.backend.app.di.dependency.BackendApplicatio
 import codes.chriskeenan.home.server.backend.app.di.component.BackendFeatureComponent
 import codes.chriskeenan.home.server.backend.app.plugin.applicationDependencies
 import codes.chriskeenan.home.server.backend.feature.authentication.AuthenticationFeature
-import codes.chriskeenan.home.server.backend.feature.authentication.create
 import codes.chriskeenan.home.server.backend.feature.authentication.domain.repository.WebAuthnCredentialRepository
 import codes.chriskeenan.home.server.backend.feature.authentication.data.source.WebAuthnCredentialDatabaseSource
 import codes.chriskeenan.home.server.backend.feature.authentication.data.DefaultWebAuthnCredentialRepository

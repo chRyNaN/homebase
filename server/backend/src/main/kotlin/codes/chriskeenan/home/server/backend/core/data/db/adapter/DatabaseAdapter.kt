@@ -1,9 +1,6 @@
 package codes.chriskeenan.home.server.backend.core.data.db.adapter
 
 import app.cash.sqldelight.ColumnAdapter
-import app.cash.sqldelight.adapter.primitive.FloatColumnAdapter
-import app.cash.sqldelight.adapter.primitive.IntColumnAdapter
-import app.cash.sqldelight.adapter.primitive.ShortColumnAdapter
 import kotlinx.serialization.BinaryFormat
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.StringFormat
@@ -78,6 +75,7 @@ public inline fun <reified T : Any> DatabaseAdapter.Companion.serializableAsByte
     serializer = serializer
 )
 
+/* FIXME:
 /**
  * A convenience function for accessing the [IntColumnAdapter].
  */
@@ -95,6 +93,7 @@ public fun DatabaseAdapter.Companion.shortAsLong(): ColumnAdapter<Short, Long> =
  */
 public fun DatabaseAdapter.Companion.floatAsDouble(): ColumnAdapter<Float, Double> =
     FloatColumnAdapter
+*/
 
 /**
  * A convenience function for accessing the [BooleanAsIntDatabaseAdapter].

@@ -1,7 +1,7 @@
 package codes.chriskeenan.home.server.backend.feature.users.api.mapper
 
-import codes.chriskeenan.home.server.backend.feature.users.data.api.model.UserHomePresenceDto
-import codes.chriskeenan.home.server.backend.feature.users.data.api.model.UserHomePresenceStatusDto
+import codes.chriskeenan.home.server.backend.feature.users.api.model.UserHomePresenceDto
+import codes.chriskeenan.home.server.backend.feature.users.api.model.UserHomePresenceStatusDto
 import codes.chriskeenan.home.server.backend.feature.users.domain.model.UserHomePresence
 import codes.chriskeenan.home.server.backend.feature.users.domain.model.UserHomePresenceStatus
 

@@ -1,6 +1,6 @@
 package codes.chriskeenan.home.server.backend.feature.users.api.mapper
 
-import codes.chriskeenan.home.server.backend.feature.users.data.api.model.UserDto
+import codes.chriskeenan.home.server.backend.feature.users.api.model.UserDto
 import codes.chriskeenan.home.server.backend.feature.users.domain.model.User
 
 public fun UserDto.toUser(): User = User(
@@ -8,8 +8,6 @@ public fun UserDto.toUser(): User = User(
     did = this.did,
     username = this.username,
     displayName = this.displayName,
-    email = this.email,
-    phoneNumber = this.phoneNumber,
     contact = this.contact?.toUserContactDetails(),
     images = this.images?.toUserImages(),
     roles = this.roles.map { it.toUserRole() },
@@ -32,8 +30,6 @@ public fun User.toUserDto(): UserDto = UserDto(
     did = this.did,
     username = this.username,
     displayName = this.displayName,
-    email = this.email,
-    phoneNumber = this.phoneNumber,
     contact = this.contact?.toUserContactDetailsDto(),
     images = this.images?.toUserImagesDto(),
     roles = this.roles.map { it.toUserRoleDto() },
@@ -44,7 +40,7 @@ public fun User.toUserDto(): UserDto = UserDto(
     createdAt = this.createdAt,
     updatedAt = this.updatedAt,
     lastSeenAt = this.lastSeenAt,
-    traits = this.traits,
+    traits = null, // TODO: this.traits,
     profile = this.profile?.toUserProfileDto(),
     status = this.status?.toUserStatusDto(),
     importantEvents = this.importantEvents?.map { it.toUserImportantEventDto() },

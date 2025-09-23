@@ -1,6 +1,6 @@
 package codes.chriskeenan.home.server.backend.feature.users.api.mapper
 
-import codes.chriskeenan.home.server.backend.feature.users.data.api.model.UserContactDetailsDto
+import codes.chriskeenan.home.server.backend.feature.users.api.model.UserContactDetailsDto
 import codes.chriskeenan.home.server.backend.feature.users.domain.model.UserContactDetails
 
 public fun UserContactDetailsDto.toUserContactDetails(): UserContactDetails = UserContactDetails(

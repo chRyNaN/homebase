@@ -1,7 +1,5 @@
 package codes.chriskeenan.home.server.backend.feature.authorization.domain.exception
 
-import codes.chriskeenan.home.server.backend.feature.authorization.domain.AuthorizationService
-
 /**
  * Thrown by [AuthorizationService.require] when a permission check denies access.
  *

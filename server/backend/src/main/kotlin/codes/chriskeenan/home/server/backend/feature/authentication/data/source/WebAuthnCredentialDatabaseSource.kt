@@ -46,10 +46,10 @@ internal class WebAuthnCredentialDatabaseSource @Inject constructor(
         db.webAuthnCredentialsQueries.deleteCredentialById(UUID.fromString(id))
     }
 
-    override suspend fun getCredentialIdsForUsername(username: String): List<WebAuthnCredentialIdAndTransports> =
-        db.webAuthnCredentialsQueries.getCredentialIdsForUsername(username).executeAsList().map {
+    override suspend fun getCredentialIdsForUsername(username: String): List<WebAuthnCredentialIdAndTransports> = TODO()
+        /*FIXME: db.webAuthnCredentialsQueries.getCredentialIdsForUsername(username).executeAsList().map {
             WebAuthnCredentialIdAndTransports(credentialId = it.credential_id, transports = it.transports.toSet())
-        }
+        }*/
 
     override suspend fun getByCredentialId(credentialId: ByteArray, rpId: String?): List<WebAuthnCredential> {
         val all = db.webAuthnCredentialsQueries.getCredentialsByCredentialId(credentialId).executeAsList().map { it.toModel() }
@@ -68,15 +68,15 @@ internal class WebAuthnCredentialDatabaseSource @Inject constructor(
         // rpId is ignored at DB level since credential_id is globally unique per schema
         val before = db.webAuthnCredentialsQueries.getCredentialsByCredentialId(credentialId).executeAsList()
         if (before.isEmpty()) return false
-        db.webAuthnCredentialsQueries.updateSignatureCountIfGreater(signature_count = newSignatureCount, credential_id = credentialId)
+        // FIXME: db.webAuthnCredentialsQueries.updateSignatureCountIfGreater(signature_count = newSignatureCount, credential_id = credentialId)
         return true
     }
 
-    override suspend fun getUserIdByUsername(username: String): String? =
-        db.usersQueries.getUserIdByUsername(username).executeAsOneOrNull()?.toString()
+    override suspend fun getUserIdByUsername(username: String): String? = TODO()
+        // FIXME: db.usersQueries.getUserIdByUsername(username).executeAsOneOrNull()?.toString()
 
-    override suspend fun getUsernameByUserId(userId: String): String? =
-        db.usersQueries.getUsernameById(UUID.fromString(userId)).executeAsOneOrNull()
+    override suspend fun getUsernameByUserId(userId: String): String? = TODO()
+        // FIXME: db.usersQueries.getUsernameById(UUID.fromString(userId)).executeAsOneOrNull()
 
     private fun Webauthn_credentials.toModel(): WebAuthnCredential =
         WebAuthnCredential(
