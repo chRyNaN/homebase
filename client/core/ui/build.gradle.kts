@@ -38,6 +38,8 @@ kotlin {
 
         val commonMain by getting {
             dependencies {
+                implementation(project(":shared:contract"))
+
                 api(compose.runtime)
                 api(compose.foundation)
                 api(compose.ui)
