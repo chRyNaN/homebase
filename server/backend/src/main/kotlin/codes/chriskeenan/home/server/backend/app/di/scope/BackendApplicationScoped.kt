@@ -10,4 +10,4 @@ import me.tatarka.inject.annotations.Scope
     AnnotationTarget.CONSTRUCTOR,
     AnnotationTarget.PROPERTY_GETTER
 )
-public annotation class FeatureScoped
+public annotation class BackendApplicationScoped

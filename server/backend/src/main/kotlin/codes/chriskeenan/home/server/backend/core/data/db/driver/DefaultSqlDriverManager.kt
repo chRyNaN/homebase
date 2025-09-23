@@ -4,7 +4,7 @@ import app.cash.sqldelight.db.SqlDriver
 import app.cash.sqldelight.driver.jdbc.asJdbcDriver
 import codes.chriskeenan.home.server.backend.app.config.AppConfig
 import codes.chriskeenan.home.server.backend.app.config.DatabaseConfig
-import codes.chriskeenan.home.server.backend.app.di.scope.ApplicationScoped
+import codes.chriskeenan.home.server.backend.app.di.scope.BackendApplicationScoped
 import com.zaxxer.hikari.HikariConfig
 import com.zaxxer.hikari.HikariDataSource
 import me.tatarka.inject.annotations.Inject
@@ -12,7 +12,7 @@ import org.postgresql.Driver
 import javax.sql.DataSource
 import kotlin.apply
 
-@ApplicationScoped
+@BackendApplicationScoped
 internal class DefaultSqlDriverManager @Inject internal constructor(
     private val appConfigLoader: AppConfig.Loader,
 ) : SqlDriverManager {

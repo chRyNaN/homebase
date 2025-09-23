@@ -1,10 +1,9 @@
 package codes.chriskeenan.home.server.backend.feature.authentication
 
-import codes.chriskeenan.home.server.backend.app.di.dependency.ApplicationDependencies
-import codes.chriskeenan.home.server.backend.app.di.component.FeatureComponent
-import codes.chriskeenan.home.server.backend.app.di.scope.FeatureScoped
+import codes.chriskeenan.home.server.backend.app.di.dependency.BackendApplicationDependencies
+import codes.chriskeenan.home.server.backend.app.di.component.BackendFeatureComponent
+import codes.chriskeenan.home.server.backend.app.di.scope.BackendFeatureScoped
 import codes.chriskeenan.home.server.backend.app.plugin.applicationDependencies
-import codes.chriskeenan.home.server.backend.feature.auth.create
 import codes.chriskeenan.home.server.backend.feature.authentication.domain.repository.WebAuthnCredentialRepository
 import codes.chriskeenan.home.server.backend.feature.authentication.data.source.WebAuthnCredentialDatabaseSource
 import codes.chriskeenan.home.server.backend.feature.authentication.data.DefaultWebAuthnCredentialRepository
@@ -14,21 +13,21 @@ import me.tatarka.inject.annotations.Component
 import me.tatarka.inject.annotations.Provides
 
 @Component
-@FeatureScoped
+@BackendFeatureScoped
 internal abstract class AuthenticationFeatureComponent internal constructor(
-    @Component internal val applicationDependencies: ApplicationDependencies
-) : FeatureComponent<AuthenticationFeature>() {
+    @Component internal val applicationDependencies: BackendApplicationDependencies
+) : BackendFeatureComponent<AuthenticationFeature>() {
 
     abstract override val feature: AuthenticationFeature
 
     @Provides
-    @FeatureScoped
+    @BackendFeatureScoped
     internal fun provideWebAuthnCredentialRepository(
         repository: DefaultWebAuthnCredentialRepository
     ): CredentialRepository = repository
 
     @Provides
-    @FeatureScoped
+    @BackendFeatureScoped
     internal fun provideWebAuthnCredentialRepository(
         source: WebAuthnCredentialDatabaseSource
     ): WebAuthnCredentialRepository = source

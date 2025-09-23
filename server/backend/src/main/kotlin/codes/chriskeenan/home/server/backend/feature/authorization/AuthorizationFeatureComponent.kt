@@ -1,8 +1,8 @@
 package codes.chriskeenan.home.server.backend.feature.authorization
 
-import codes.chriskeenan.home.server.backend.app.di.component.ApplicationComponent
-import codes.chriskeenan.home.server.backend.app.di.component.FeatureComponent
-import codes.chriskeenan.home.server.backend.app.di.scope.FeatureScoped
+import codes.chriskeenan.home.server.backend.app.di.component.BackendApplicationComponent
+import codes.chriskeenan.home.server.backend.app.di.component.BackendFeatureComponent
+import codes.chriskeenan.home.server.backend.app.di.scope.BackendFeatureScoped
 import codes.chriskeenan.home.server.backend.app.plugin.applicationDependencies
 import codes.chriskeenan.home.server.backend.feature.authorization.domain.repository.NamespaceRegistry
 import codes.chriskeenan.home.server.backend.feature.authorization.domain.repository.RelationTupleRepository
@@ -14,15 +14,15 @@ import me.tatarka.inject.annotations.Component
 import me.tatarka.inject.annotations.Provides
 
 @Component
-@FeatureScoped
+@BackendFeatureScoped
 internal abstract class AuthorizationFeatureComponent internal constructor(
-    private val applicationComponent: ApplicationComponent,
-) : FeatureComponent<AuthorizationFeature>() {
+    private val applicationComponent: BackendApplicationComponent,
+) : BackendFeatureComponent<AuthorizationFeature>() {
 
     abstract override val feature: AuthorizationFeature
 
     @Provides
-    @FeatureScoped
+    @BackendFeatureScoped
     internal fun provideAuthorizationService(
         tupleRepository: RelationTupleRepository,
         namespaceRegistry: NamespaceRegistry,

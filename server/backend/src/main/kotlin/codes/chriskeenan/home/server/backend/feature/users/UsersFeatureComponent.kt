@@ -1,8 +1,8 @@
 package codes.chriskeenan.home.server.backend.feature.users
 
-import codes.chriskeenan.home.server.backend.app.di.component.ApplicationComponent
-import codes.chriskeenan.home.server.backend.app.di.component.FeatureComponent
-import codes.chriskeenan.home.server.backend.app.di.scope.FeatureScoped
+import codes.chriskeenan.home.server.backend.app.di.component.BackendApplicationComponent
+import codes.chriskeenan.home.server.backend.app.di.component.BackendFeatureComponent
+import codes.chriskeenan.home.server.backend.app.di.scope.BackendFeatureScoped
 import codes.chriskeenan.home.server.backend.app.plugin.applicationDependencies
 import codes.chriskeenan.home.server.backend.feature.authorization.AuthorizationFeatureComponent
 import codes.chriskeenan.home.server.backend.feature.users.data.source.UserAccessRequestDatabaseSource
@@ -28,56 +28,56 @@ import me.tatarka.inject.annotations.Component
 import me.tatarka.inject.annotations.Provides
 
 @Component
-@FeatureScoped
+@BackendFeatureScoped
 internal abstract class UsersFeatureComponent internal constructor(
-    @Component internal val applicationDependencies: ApplicationComponent,
+    @Component internal val applicationDependencies: BackendApplicationComponent,
     @Component internal val authorizationFeatureComponent: AuthorizationFeatureComponent,
-) : FeatureComponent<UsersFeature>() {
+) : BackendFeatureComponent<UsersFeature>() {
 
     abstract override val feature: UsersFeature
 
     @Provides
-    @FeatureScoped
+    @BackendFeatureScoped
     internal fun provideUserAccessRequestRepository(source: UserAccessRequestDatabaseSource): UserAccessRequestRepository =
         source
 
     @Provides
-    @FeatureScoped
+    @BackendFeatureScoped
     internal fun provideUserAliasRepository(source: UserAliasDatabaseSource): UserAliasRepository =
         source
 
     @Provides
-    @FeatureScoped
+    @BackendFeatureScoped
     internal fun provideUserRepository(source: UserDatabaseSource): UserRepository =
         source
 
     @Provides
-    @FeatureScoped
+    @BackendFeatureScoped
     internal fun provideImportantEventRepository(source: UserImportantEventDatabaseSource): UserImportantEventRepository =
         source
 
     @Provides
-    @FeatureScoped
+    @BackendFeatureScoped
     internal fun provideUsernameBlockRuleRepository(source: UsernameBlockRuleDatabaseSource): UsernameBlockRuleRepository =
         source
 
     @Provides
-    @FeatureScoped
+    @BackendFeatureScoped
     internal fun provideUserProfileRepository(source: UserProfileDatabaseSource): UserProfileRepository =
         source
 
     @Provides
-    @FeatureScoped
+    @BackendFeatureScoped
     internal fun provideUserRelationshipRepository(source: UserRelationshipDatabaseSource): UserRelationshipRepository =
         source
 
     @Provides
-    @FeatureScoped
+    @BackendFeatureScoped
     internal fun provideUserStatusRepository(source: UserStatusDatabaseSource): UserStatusRepository =
         source
 
     @Provides
-    @FeatureScoped
+    @BackendFeatureScoped
     internal fun provideUserService(service: DefaultUserService): UserService = service
 
     internal companion object

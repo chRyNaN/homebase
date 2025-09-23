@@ -1,18 +1,18 @@
 package codes.chriskeenan.home.server.backend.app.plugin
 
-import codes.chriskeenan.home.server.backend.app.di.component.ApplicationComponent
-import codes.chriskeenan.home.server.backend.app.di.dependency.ApplicationDependencies
+import codes.chriskeenan.home.server.backend.app.di.component.BackendApplicationComponent
+import codes.chriskeenan.home.server.backend.app.di.dependency.BackendApplicationDependencies
 import codes.chriskeenan.home.server.backend.app.di.component.create
 import io.ktor.server.application.*
 import io.ktor.util.AttributeKey
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.MainScope
 
-private val AppComponentAttr = AttributeKey<ApplicationDependencies>("app.dependencies")
+private val AppComponentAttr = AttributeKey<BackendApplicationDependencies>("app.dependencies")
 
 public val ApplicationDependencyInjection: ApplicationPlugin<ApplicationDependencyInjectionConfig> =
     createApplicationPlugin("ApplicationDependencyInjection", ::ApplicationDependencyInjectionConfig) {
-        val dependencies = ApplicationComponent.create(
+        val dependencies = BackendApplicationComponent.create(
             application = application,
             coroutineScope = pluginConfig.coroutineScope,
         )
@@ -30,8 +30,8 @@ public class ApplicationDependencyInjectionConfig {
 }
 
 // Convenient accessors
-public val Application.applicationDependencies: ApplicationDependencies
+public val Application.applicationDependencies: BackendApplicationDependencies
     get() = attributes[AppComponentAttr]
 
-public val ApplicationCall.applicationDependencies: ApplicationDependencies
+public val ApplicationCall.applicationDependencies: BackendApplicationDependencies
     get() = application.attributes[AppComponentAttr]

@@ -1,8 +1,8 @@
 package codes.chriskeenan.home.server.backend.feature.home
 
-import codes.chriskeenan.home.server.backend.app.di.dependency.ApplicationDependencies
-import codes.chriskeenan.home.server.backend.app.di.component.FeatureComponent
-import codes.chriskeenan.home.server.backend.app.di.scope.FeatureScoped
+import codes.chriskeenan.home.server.backend.app.di.dependency.BackendApplicationDependencies
+import codes.chriskeenan.home.server.backend.app.di.component.BackendFeatureComponent
+import codes.chriskeenan.home.server.backend.app.di.scope.BackendFeatureScoped
 import codes.chriskeenan.home.server.backend.app.plugin.applicationDependencies
 import codes.chriskeenan.home.server.backend.feature.home.data.source.AppLinksSource
 import codes.chriskeenan.home.server.backend.feature.home.domain.repository.AppLinksRepository
@@ -11,15 +11,15 @@ import me.tatarka.inject.annotations.Component
 import me.tatarka.inject.annotations.Provides
 
 @Component
-@FeatureScoped
+@BackendFeatureScoped
 internal abstract class HomeFeatureComponent internal constructor(
-    @Component internal val applicationDependencies: ApplicationDependencies
-) : FeatureComponent<HomeFeature>() {
+    @Component internal val applicationDependencies: BackendApplicationDependencies
+) : BackendFeatureComponent<HomeFeature>() {
 
     abstract override val feature: HomeFeature
 
     @Provides
-    @FeatureScoped
+    @BackendFeatureScoped
     internal fun provideAppLinksRepository(source: AppLinksSource): AppLinksRepository = source
 
     internal companion object

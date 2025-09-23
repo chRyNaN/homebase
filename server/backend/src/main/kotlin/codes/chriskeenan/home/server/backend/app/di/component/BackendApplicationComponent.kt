@@ -2,8 +2,8 @@ package codes.chriskeenan.home.server.backend.app.di.component
 
 import codes.chriskeenan.home.server.backend.app.config.AppConfig
 import codes.chriskeenan.home.server.backend.app.config.DefaultAppConfigLoader
-import codes.chriskeenan.home.server.backend.app.di.dependency.ApplicationDependencies
-import codes.chriskeenan.home.server.backend.app.di.scope.ApplicationScoped
+import codes.chriskeenan.home.server.backend.app.di.dependency.BackendApplicationDependencies
+import codes.chriskeenan.home.server.backend.app.di.scope.BackendApplicationScoped
 import codes.chriskeenan.home.server.backend.core.data.DefaultHostProvider
 import codes.chriskeenan.home.server.backend.core.data.DefaultServerAppInfoProvider
 import codes.chriskeenan.home.server.backend.core.data.HostProvider
@@ -32,12 +32,12 @@ import kotlin.time.ExperimentalTime
 
 @OptIn(ExperimentalTime::class)
 @Component
-@ApplicationScoped
-internal abstract class ApplicationComponent internal constructor(
+@BackendApplicationScoped
+internal abstract class BackendApplicationComponent internal constructor(
     override val application: Application,
     @get:Provides internal val coroutineScope: CoroutineScope
-) : BaseComponent(),
-    ApplicationDependencies,
+) : BaseBackendComponent(),
+    BackendApplicationDependencies,
     IntegrationDependencies {
 
     abstract override val clock: Clock
@@ -47,22 +47,22 @@ internal abstract class ApplicationComponent internal constructor(
     abstract override val logger: Logger
 
     @Provides
-    @ApplicationScoped
+    @BackendApplicationScoped
     internal fun provideLogger(): Logger = KtorLogger(logger = application.environment.log)
 
     @Provides
-    @ApplicationScoped
+    @BackendApplicationScoped
     internal fun provideClock(): Clock = Clock.System
 
     @Provides
-    @ApplicationScoped
+    @BackendApplicationScoped
     internal fun provideJson(): Json = Json {
         ignoreUnknownKeys = true
         //encodeDefaults = true
     }
 
     @Provides
-    @ApplicationScoped
+    @BackendApplicationScoped
     internal fun provideHttpClient(json: Json): HttpClient =
         HttpClient {
             install(ContentNegotiation) {
@@ -71,53 +71,53 @@ internal abstract class ApplicationComponent internal constructor(
         }
 
     @Provides
-    @ApplicationScoped
+    @BackendApplicationScoped
     internal fun provideApplication(): Application = application
 
     @Provides
-    @ApplicationScoped
+    @BackendApplicationScoped
     internal fun provideApplicationEnvironment(): ApplicationEnvironment = application.environment
 
     @Provides
-    @ApplicationScoped
+    @BackendApplicationScoped
     internal fun provideAppConfigLoader(loader: DefaultAppConfigLoader): AppConfig.Loader = loader
 
     @Provides
-    @ApplicationScoped
+    @BackendApplicationScoped
     internal fun provideHostProvider(provider: DefaultHostProvider): HostProvider = provider
 
     @Provides
-    @ApplicationScoped
+    @BackendApplicationScoped
     internal fun provideServerAppInfoProvider(provider: DefaultServerAppInfoProvider): ServerAppInfoProvider = provider
 
     @Provides
-    @ApplicationScoped
+    @BackendApplicationScoped
     internal fun provideFeatureRegistryProvider(provider: DefaultFeatureRegistryProvider): Feature.RegistryProvider =
         provider
 
     @Provides
-    @ApplicationScoped
+    @BackendApplicationScoped
     internal fun provideFeatureRegistry(registry: DefaultFeatureRegistry): Feature.Registry = registry
 
     @Provides
-    @ApplicationScoped
+    @BackendApplicationScoped
     internal fun provideSqlDriverManager(manager: DefaultSqlDriverManager): SqlDriverManager {
         addCloseable(manager)
         return manager
     }
 
     @Provides
-    @ApplicationScoped
+    @BackendApplicationScoped
     internal fun provideSqlDriverProvider(manager: SqlDriverManager): SqlDriverProvider = manager
 
     companion object
 }
 
-internal fun ApplicationComponent.Companion.create(
+internal fun BackendApplicationComponent.Companion.create(
     application: Application,
     coroutineScope: CoroutineScope
-): ApplicationComponent =
-    ApplicationComponent::class.create(
+): BackendApplicationComponent =
+    BackendApplicationComponent::class.create(
         application = application,
         coroutineScope = coroutineScope
     )

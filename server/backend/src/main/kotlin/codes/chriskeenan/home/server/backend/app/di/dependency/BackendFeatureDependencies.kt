@@ -1,6 +1,6 @@
 package codes.chriskeenan.home.server.backend.app.di.dependency
 
-public interface FeatureDependencies<Feature> : Dependencies {
+public interface BackendFeatureDependencies<Feature> : BackendDependencies {
 
     public val feature: Feature
 
