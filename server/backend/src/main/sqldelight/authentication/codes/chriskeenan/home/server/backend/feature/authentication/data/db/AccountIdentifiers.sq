@@ -1,0 +1,34 @@
+CREATE TABLE account_identifiers (
+    id UUID PRIMARY KEY,
+    user_id UUID NOT NULL,
+    type TEXT NOT NULL CHECK (type IN ('EMAIL', 'PHONE', 'USERNAME')),
+    value TEXT NOT NULL,
+    display_value TEXT,
+    verification_status TEXT NOT NULL DEFAULT 'UNVERIFIED'
+      CHECK (verification_status IN ('UNVERIFIED','PENDING','VERIFIED','REVOKED','EXPIRED')),
+    verified_at TIMESTAMPTZ,
+    revoked_at TIMESTAMPTZ,
+    verification_expires_at TIMESTAMPTZ,
+    last_challenge_at TIMESTAMPTZ,
+    verification_method TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    last_used_at TIMESTAMPTZ,
+    name TEXT,
+
+    -- Primary selection: TRUE = primary, NULL = not primary
+        is_primary BOOLEAN,
+
+    metadata_json TEXT
+);
+
+-- Prevent duplicate identifiers across all users for the same type
+CREATE UNIQUE INDEX account_identifiers_type_value_uniq
+  ON account_identifiers(type, value);
+
+-- Enforce at most one primary per (user, type)
+CREATE UNIQUE INDEX account_identifiers_one_primary_idx
+  ON account_identifiers(user_id, type, is_primary);
+
+CREATE INDEX account_identifiers_user_idx ON account_identifiers(user_id);
+CREATE INDEX account_identifiers_type_user_idx ON account_identifiers(type, user_id);

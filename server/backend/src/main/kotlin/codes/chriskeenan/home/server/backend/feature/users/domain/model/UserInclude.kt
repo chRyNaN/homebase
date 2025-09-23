@@ -5,4 +5,6 @@ public enum class UserInclude {
     Status,
     Relationships,
     Aliases,
+    AccountIdentifiers,
+    Presence,
 }

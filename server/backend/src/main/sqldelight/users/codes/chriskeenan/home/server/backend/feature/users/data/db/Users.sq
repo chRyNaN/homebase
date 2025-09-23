@@ -6,20 +6,18 @@ import kotlinx.serialization.json.JsonElement;
 
 CREATE TABLE users (
   id UUID PRIMARY KEY,
-  did TEXT,
+  did TEXT UNIQUE,
   username TEXT NOT NULL UNIQUE,
   display_name TEXT,
-  email TEXT,
-  phone TEXT,
 
   -- Contact Details
   contact_email TEXT,
   contact_phone TEXT,
 
   -- Images
-  avatar_url TEXT,
-  banner_url TEXT,
-  gravatar_hash TEXT,
+  image_avatar_url TEXT,
+  image_banner_url TEXT,
+  image_gravatar_hash TEXT,
 
   -- Membership
   membership_type TEXT CHECK (membership_type IN ('MEMBER','TEMPORARY','REQUESTER','SERVICE')),
