@@ -4,14 +4,14 @@ import codes.chriskeenan.home.server.backend.feature.home.api.model.AppLinkDto
 import codes.chriskeenan.home.server.backend.feature.home.api.model.AppLinkImagesDto
 import codes.chriskeenan.home.server.backend.feature.home.api.model.AppLinkThemeDto
 import codes.chriskeenan.home.server.backend.feature.home.api.model.AppLinkTypeDto
-import codes.chriskeenan.home.server.backend.feature.home.api.model.HomeBaseInfoAppLinksDto
+import codes.chriskeenan.home.server.backend.feature.home.api.model.AppLinksDto
 import codes.chriskeenan.home.server.backend.feature.home.domain.model.AppLink
 import codes.chriskeenan.home.server.backend.feature.home.domain.model.AppLinkImages
 import codes.chriskeenan.home.server.backend.feature.home.domain.model.AppLinkTheme
 import codes.chriskeenan.home.server.backend.feature.home.domain.model.AppLinkType
-import codes.chriskeenan.home.server.backend.feature.home.domain.model.HomeBaseInfoAppLinks
+import codes.chriskeenan.home.server.backend.feature.home.domain.model.AppLinks
 
-internal fun HomeBaseInfoAppLinksDto.toHomeBaseInfoAppLinks(): HomeBaseInfoAppLinks = HomeBaseInfoAppLinks(
+internal fun AppLinksDto.toAppLinks(): AppLinks = AppLinks(
     custom = this.custom?.map { it.toAppLink() },
     android = this.android?.map { it.toAppLink() },
     ios = this.ios?.map { it.toAppLink() },
@@ -19,7 +19,7 @@ internal fun HomeBaseInfoAppLinksDto.toHomeBaseInfoAppLinks(): HomeBaseInfoAppLi
     desktop = this.desktop?.map { it.toAppLink() },
 )
 
-internal fun HomeBaseInfoAppLinks.toHomeBaseInfoAppLinksDto(): HomeBaseInfoAppLinksDto = HomeBaseInfoAppLinksDto(
+internal fun AppLinks.toAppLinksDto(): AppLinksDto = AppLinksDto(
     custom = this.custom?.map { it.toAppLinkDto() },
     android = this.android?.map { it.toAppLinkDto() },
     ios = this.ios?.map { it.toAppLinkDto() },

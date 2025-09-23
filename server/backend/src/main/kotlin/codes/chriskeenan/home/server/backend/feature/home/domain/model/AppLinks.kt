@@ -112,7 +112,7 @@ public data class AppLinkTheme public constructor(
  * @property web A list of application links that are accessed via a web browser or intended for web contexts.
  * @property desktop A list of application links that are specific to desktop environments or platforms.
  */
-public data class HomeBaseInfoAppLinks public constructor(
+public data class AppLinks public constructor(
     public val custom: List<AppLink>? = null,
     public val android: List<AppLink>? = null,
     public val ios: List<AppLink>? = null,

@@ -7,7 +7,7 @@ import codes.chriskeenan.home.server.backend.feature.home.domain.model.HomeBaseA
 import codes.chriskeenan.home.server.backend.feature.home.domain.model.HomeBaseAuthMethod
 import codes.chriskeenan.home.server.backend.feature.home.domain.model.HomeBaseInfo
 import codes.chriskeenan.home.server.backend.feature.home.domain.model.HomeBaseInfoAndroidAppLinks
-import codes.chriskeenan.home.server.backend.feature.home.domain.model.HomeBaseInfoAppLinks
+import codes.chriskeenan.home.server.backend.feature.home.domain.model.AppLinks
 import codes.chriskeenan.home.server.backend.feature.home.domain.model.HomeBaseOAuthLinks
 import codes.chriskeenan.home.server.backend.core.route.RouteProvider
 import io.ktor.server.routing.Route
@@ -27,7 +27,7 @@ internal class HomeBaseHomeInfoRoute @Inject internal constructor(
                 version = serverAppInfoProvider.version,
                 host = host,
                 base = if (host.startsWith("http")) host else "https://$host",
-                appLinks = HomeBaseInfoAppLinks(
+                appLinks = AppLinks(
                     custom = "homebase://", // TODO: There's a difference between app download links and QR code links to open the server in the app
                     android = HomeBaseInfoAndroidAppLinks(
                         googlePlay = "https://play.google.com/store/apps/details?id=${serverAppInfoProvider.id}&hl=en_US",

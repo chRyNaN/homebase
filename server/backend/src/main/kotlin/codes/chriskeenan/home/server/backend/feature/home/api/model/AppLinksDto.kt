@@ -115,7 +115,7 @@ public data class AppLinkThemeDto public constructor(
  * @property desktop A list of application links formatted for desktop environments.
  */
 @Serializable
-public data class HomeBaseInfoAppLinksDto public constructor(
+public data class AppLinksDto public constructor(
     @SerialName(value = "custom") public val custom: List<AppLinkDto>? = null,
     @SerialName(value = "android") public val android: List<AppLinkDto>? = null,
     @SerialName(value = "ios") public val ios: List<AppLinkDto>? = null,
