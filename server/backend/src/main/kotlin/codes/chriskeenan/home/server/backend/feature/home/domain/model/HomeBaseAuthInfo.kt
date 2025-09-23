@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.server.backend.feature.home.data.model
+package codes.chriskeenan.home.server.backend.feature.home.domain.model
 
 public data class HomeBaseAuthInfo public constructor(
     public val methods: List<HomeBaseAuthMethod> = emptyList(),

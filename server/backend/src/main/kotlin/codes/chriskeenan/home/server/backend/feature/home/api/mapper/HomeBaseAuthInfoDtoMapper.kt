@@ -1,7 +1,7 @@
 package codes.chriskeenan.home.server.backend.feature.home.api.mapper
 
 import codes.chriskeenan.home.server.backend.feature.home.api.model.HomeBaseAuthInfoDto
-import codes.chriskeenan.home.server.backend.feature.home.data.model.HomeBaseAuthInfo
+import codes.chriskeenan.home.server.backend.feature.home.domain.model.HomeBaseAuthInfo
 
 internal fun HomeBaseAuthInfoDto.toHomeBaseAuthInfo(): HomeBaseAuthInfo =
     HomeBaseAuthInfo(

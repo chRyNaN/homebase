@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.server.backend.feature.home.data.model
+package codes.chriskeenan.home.server.backend.feature.home.domain.model
 
 @JvmInline
 public value class HomeBaseAuthMethod public constructor(

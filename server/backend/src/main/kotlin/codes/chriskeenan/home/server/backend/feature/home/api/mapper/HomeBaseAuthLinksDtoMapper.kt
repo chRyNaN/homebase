@@ -2,8 +2,8 @@ package codes.chriskeenan.home.server.backend.feature.home.api.mapper
 
 import codes.chriskeenan.home.server.backend.feature.home.api.model.HomeBaseAuthLinksDto
 import codes.chriskeenan.home.server.backend.feature.home.api.model.HomeBaseOAuthLinksDto
-import codes.chriskeenan.home.server.backend.feature.home.data.model.HomeBaseAuthLinks
-import codes.chriskeenan.home.server.backend.feature.home.data.model.HomeBaseOAuthLinks
+import codes.chriskeenan.home.server.backend.feature.home.domain.model.HomeBaseAuthLinks
+import codes.chriskeenan.home.server.backend.feature.home.domain.model.HomeBaseOAuthLinks
 
 internal fun HomeBaseAuthLinksDto.toHomeBaseAuthLinks(): HomeBaseAuthLinks =
     when (this) {
