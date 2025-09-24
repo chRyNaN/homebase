@@ -5,7 +5,6 @@ import codes.chriskeenan.home.server.backend.app.config.feature.BackendFeatureCo
 import codes.chriskeenan.home.server.backend.core.route.install
 import codes.chriskeenan.home.server.backend.feature.BackendFeature
 import codes.chriskeenan.home.server.backend.feature.authentication.api.route.AuthApiRoutes
-import codes.chriskeenan.home.server.backend.feature.authentication.api.route.AuthWellKnownOpenIdConfigurationRoute
 import codes.chriskeenan.home.server.backend.core.api.model.ApiVersion
 import codes.chriskeenan.home.server.backend.feature.authentication.ui.route.AuthenticationUIRoutes
 import io.ktor.server.routing.Route
@@ -15,7 +14,6 @@ import kotlin.reflect.KClass
 
 internal class AuthenticationFeature @Inject internal constructor(
     private val apiRoutes: AuthApiRoutes,
-    private val authWellKnownOpenIdConfigurationRoute: AuthWellKnownOpenIdConfigurationRoute,
     private val authUIRoutes: AuthenticationUIRoutes,
 ) : BackendFeature {
 
@@ -25,7 +23,6 @@ internal class AuthenticationFeature @Inject internal constructor(
         configurationClass == AuthenticationFeatureConfig::class
 
     override fun Route.installWellKnown() {
-        install(authWellKnownOpenIdConfigurationRoute)
     }
 
     override fun Routing.installApi(version: ApiVersion) {

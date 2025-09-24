@@ -1,6 +1,6 @@
-package codes.chriskeenan.home.server.backend.integration.oauth
+package codes.chriskeenan.home.server.backend.feature.oauth.domain.service
 
-import codes.chriskeenan.home.server.backend.integration.oauth.model.OAuthIntrospectedToken
+import codes.chriskeenan.home.server.backend.feature.oauth.domain.model.OAuthIntrospectedToken
 import kotlinx.serialization.json.JsonElement
 
 public interface OAuthService {

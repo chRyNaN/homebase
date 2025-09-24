@@ -45,8 +45,7 @@ public fun Application.applicationModule(
 
     install(Authentication) {
         homeBase(
-            oAuthService = this@applicationModule.applicationDependencies.oAuthService,
-            clock = this@applicationModule.applicationDependencies.clock,
+            application = this@applicationModule,
         )
     }
 

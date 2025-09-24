@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.server.backend.app.di.qualifier
+package codes.chriskeenan.home.server.backend.feature.oauth.di
 
 import me.tatarka.inject.annotations.Qualifier
 

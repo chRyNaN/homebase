@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.server.backend.integration.oauth.model
+package codes.chriskeenan.home.server.backend.feature.oauth.domain.model
 
 import kotlin.time.ExperimentalTime
 import kotlin.time.Instant

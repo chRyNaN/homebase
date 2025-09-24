@@ -1,7 +1,7 @@
-package codes.chriskeenan.home.server.backend.integration.oauth.mapper
+package codes.chriskeenan.home.server.backend.feature.oauth.api.mapper
 
-import codes.chriskeenan.home.server.backend.integration.oauth.model.OAuthIntrospectedToken
-import codes.chriskeenan.home.server.backend.integration.oauth.model.OAuthIntrospectionResponseDto
+import codes.chriskeenan.home.server.backend.feature.oauth.domain.model.OAuthIntrospectedToken
+import codes.chriskeenan.home.server.backend.feature.oauth.api.model.OAuthIntrospectionResponseDto
 import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 

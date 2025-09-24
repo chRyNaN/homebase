@@ -1,9 +1,13 @@
 package codes.chriskeenan.home.server.backend.feature.authentication.api.plugin
 
-import codes.chriskeenan.home.server.backend.integration.oauth.OAuthService
+import codes.chriskeenan.home.server.backend.app.plugin.applicationDependencies
+import codes.chriskeenan.home.server.backend.feature.get
+import codes.chriskeenan.home.server.backend.feature.oauth.OAuthFeature
+import codes.chriskeenan.home.server.backend.feature.oauth.domain.service.OAuthService
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.auth.HttpAuthHeader
+import io.ktor.server.application.Application
 import io.ktor.server.auth.AuthenticationConfig
 import io.ktor.server.auth.AuthenticationContext
 import io.ktor.server.auth.AuthenticationFailedCause
@@ -101,11 +105,15 @@ public data class HomeBasePrincipal public constructor(
 
 @OptIn(ExperimentalTime::class)
 public fun AuthenticationConfig.homeBase(
-    oAuthService: OAuthService,
-    clock: Clock = Clock.System,
+    application: Application,
     configure: HomeBaseAuthConfig.() -> Unit = {}
 ) {
     val config = HomeBaseAuthConfig().apply(configure)
+    val applicationDependencies = application.applicationDependencies
+    val featureRegistry = applicationDependencies.featureRegistry
+    val oAuthFeature = featureRegistry.get<OAuthFeature>()
+    val oAuthService = oAuthFeature.oAuthService
+    val clock = applicationDependencies.clock
     val provider = HomeBaseAuthPlugin(
         config = config,
         oAuthService = oAuthService,

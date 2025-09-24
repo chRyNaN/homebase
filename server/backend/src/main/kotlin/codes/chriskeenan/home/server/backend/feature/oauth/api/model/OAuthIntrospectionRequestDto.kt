@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.server.backend.integration.oauth.model
+package codes.chriskeenan.home.server.backend.feature.oauth.api.model
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

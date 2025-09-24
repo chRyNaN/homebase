@@ -1,11 +1,11 @@
-package codes.chriskeenan.home.server.backend.integration.oauth
+package codes.chriskeenan.home.server.backend.feature.oauth.domain.service
 
 import codes.chriskeenan.home.server.backend.app.config.AppConfig
-import codes.chriskeenan.home.server.backend.app.di.qualifier.OAuthKtorFit
-import codes.chriskeenan.home.server.backend.integration.oauth.mapper.toOAuthIntrospectedToken
-import codes.chriskeenan.home.server.backend.integration.oauth.model.OAuthIntrospectedToken
-import codes.chriskeenan.home.server.backend.integration.oauth.model.OAuthIntrospectionRequestDto
-import codes.chriskeenan.home.server.backend.integration.oauth.service.OAuthNetworkService
+import codes.chriskeenan.home.server.backend.feature.oauth.di.OAuthKtorFit
+import codes.chriskeenan.home.server.backend.feature.oauth.api.mapper.toOAuthIntrospectedToken
+import codes.chriskeenan.home.server.backend.feature.oauth.api.model.OAuthIntrospectionRequestDto
+import codes.chriskeenan.home.server.backend.feature.oauth.data.service.OAuthNetworkService
+import codes.chriskeenan.home.server.backend.feature.oauth.domain.model.OAuthIntrospectedToken
 import de.jensklingenberg.ktorfit.Ktorfit
 import kotlinx.serialization.json.JsonElement
 import me.tatarka.inject.annotations.Inject

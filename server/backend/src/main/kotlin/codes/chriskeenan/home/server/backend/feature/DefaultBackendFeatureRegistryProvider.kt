@@ -6,6 +6,8 @@ import codes.chriskeenan.home.server.backend.feature.authorization.di.Authorizat
 import codes.chriskeenan.home.server.backend.feature.authorization.di.create
 import codes.chriskeenan.home.server.backend.feature.home.di.HomeFeatureComponent
 import codes.chriskeenan.home.server.backend.feature.home.di.create
+import codes.chriskeenan.home.server.backend.feature.oauth.di.OAuthFeatureComponent
+import codes.chriskeenan.home.server.backend.feature.oauth.di.create
 import codes.chriskeenan.home.server.backend.feature.users.di.UsersFeatureComponent
 import codes.chriskeenan.home.server.backend.feature.users.di.create
 import io.ktor.server.application.Application
@@ -21,6 +23,7 @@ internal class DefaultBackendFeatureRegistryProvider @Inject internal constructo
         return listOf(
             authorizationFeatureComponent.feature,
             AuthenticationFeatureComponent.create(application).feature,
+            OAuthFeatureComponent.create(application).feature,
             HomeFeatureComponent.create(application).feature,
             UsersFeatureComponent.create(
                 application = application,
