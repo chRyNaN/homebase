@@ -4,7 +4,7 @@ import codes.chriskeenan.home.server.backend.app.config.feature.AuthenticationFe
 import codes.chriskeenan.home.server.backend.app.config.feature.BackendFeatureConfig
 import codes.chriskeenan.home.server.backend.core.route.install
 import codes.chriskeenan.home.server.backend.feature.BackendFeature
-import codes.chriskeenan.home.server.backend.feature.authentication.api.route.AuthApiRoutes
+import codes.chriskeenan.home.server.backend.feature.authentication.api.route.AuthenticationApiRoutes
 import codes.chriskeenan.home.server.backend.core.api.model.ApiVersion
 import codes.chriskeenan.home.server.backend.feature.authentication.ui.route.AuthenticationUIRoutes
 import io.ktor.server.routing.Route
@@ -13,7 +13,7 @@ import me.tatarka.inject.annotations.Inject
 import kotlin.reflect.KClass
 
 internal class AuthenticationFeature @Inject internal constructor(
-    private val apiRoutes: AuthApiRoutes,
+    private val apiRoutes: AuthenticationApiRoutes,
     private val authUIRoutes: AuthenticationUIRoutes,
 ) : BackendFeature {
 

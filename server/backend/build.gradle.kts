@@ -112,6 +112,16 @@ dependencies {
     // Database Driver - PostgreSQL
     implementation(libs.database.driver.postgresql)
 
+    // Email Validation
+    implementation(libs.email.validator)
+
+    // Phone Number Validation
+    implementation(libs.phone.libphonenumber)
+
+    // SMTP
+    implementation(libs.smtp.jakarta.mail)
+    implementation(libs.smtp.simple.java.mail)
+
 
     // TESTING
 

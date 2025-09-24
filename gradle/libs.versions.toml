@@ -249,6 +249,11 @@ database-pooling-hikari = "7.0.2"
 
 database-driver-postgresql = "42.7.7"
 
+apache-commons-validator = "1.9.0"
+libphonenumber = "8.13.45"
+jakarta-mail = "2.0.3"
+simple-java-mail = "8.12.3"
+
 [libraries]
 
 # Kotlin
@@ -427,3 +432,8 @@ webauthn-server = { module = "com.yubico:webauthn-server-core", version.ref = "w
 
 # UI - QR Code
 ui-qrcode-qrose = { module = "io.github.alexzhirkevich:qrose", version.ref = "ui-qrcode-qrose" }
+
+email-validator = { group = "commons-validator", name = "commons-validator", version.ref = "apache-commons-validator" }
+phone-libphonenumber = { group = "com.googlecode.libphonenumber", name = "libphonenumber", version.ref = "libphonenumber" }
+smtp-jakarta-mail = { group = "com.sun.mail", name = "jakarta.mail", version.ref = "jakarta-mail" }
+smtp-simple-java-mail = { group = "org.simplejavamail", name = "simple-java-mail", version.ref = "simple-java-mail" }
