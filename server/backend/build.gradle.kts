@@ -32,7 +32,10 @@ dependencies {
     implementation(project(":shared:port:storage"))
     implementation(project(":shared:port:telemetry"))
     implementation(project(":shared:port:validation"))
+
     implementation(project(":shared:adapter:telemetry-server"))
+    api(project(":shared:adapter:storage:datastore:memory"))
+    api(project(":shared:adapter:storage:datastore:redis"))
 
     // Coroutines
     // https://github.com/Kotlin/kotlinx.coroutines

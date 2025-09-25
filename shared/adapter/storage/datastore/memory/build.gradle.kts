@@ -46,10 +46,6 @@ kotlin {
 
                 api(libs.kotlinx.coroutines.core)
                 api(libs.kotlinx.serialization.core)
-
-                api(libs.multiplatform.settings)
-                implementation(libs.multiplatform.settings.serialization)
-                implementation(libs.multiplatform.settings.no.arg)
             }
         }
     }
@@ -60,7 +56,7 @@ kotlin {
 }
 
 android {
-    namespace = "codes.chriskeenan.home.shared.adapter.storage.settings"
+    namespace = "codes.chriskeenan.home.shared.adapter.storage.datastore.memory"
 
     compileSdk = AppConstants.Android.compileSdkVersion
 
