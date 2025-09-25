@@ -147,6 +147,8 @@ public interface DataStore {
      * calling [clear], the context should be in a state equivalent to when it was first initialized.
      */
     public suspend fun clear()
+
+    public companion object
 }
 
 /**

@@ -46,6 +46,8 @@ include(":shared:port:validation")
 
 include(":shared:adapter:telemetry-client")
 include(":shared:adapter:telemetry-server")
+include(":shared:adapter:storage:settings")
+include(":shared:adapter:storage:redis")
 
 include(":client:library:media")
 include(":client:library:game")

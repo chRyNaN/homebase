@@ -46,6 +46,9 @@
             <option value="$PROJECT_DIR$/server/frontend" />
             <option value="$PROJECT_DIR$/shared" />
             <option value="$PROJECT_DIR$/shared/adapter" />
+            <option value="$PROJECT_DIR$/shared/adapter/storage" />
+            <option value="$PROJECT_DIR$/shared/adapter/storage/redis" />
+            <option value="$PROJECT_DIR$/shared/adapter/storage/settings" />
             <option value="$PROJECT_DIR$/shared/adapter/telemetry-client" />
             <option value="$PROJECT_DIR$/shared/adapter/telemetry-server" />
             <option value="$PROJECT_DIR$/shared/contract" />

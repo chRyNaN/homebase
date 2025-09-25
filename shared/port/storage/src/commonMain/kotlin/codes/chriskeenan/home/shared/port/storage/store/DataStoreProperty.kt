@@ -43,4 +43,6 @@ public interface DataStoreProperty<Value : Any> {
      * Removes the current resource or object associated with this instance.
      */
     public suspend fun remove()
+
+    public companion object
 }

@@ -8,9 +8,9 @@ import codes.chriskeenan.home.client.app.shared.core.data.network.plugin.Authori
 import codes.chriskeenan.home.client.app.shared.core.data.network.plugin.DYNAMIC_BASE_URL
 import codes.chriskeenan.home.client.app.shared.core.data.network.plugin.DynamicHost
 import codes.chriskeenan.home.shared.port.storage.store.DataStore
-import codes.chriskeenan.home.shared.port.storage.store.DefaultDataStore
-import codes.chriskeenan.home.client.app.shared.util.Logger
-import codes.chriskeenan.home.client.app.shared.util.info
+import codes.chriskeenan.home.shared.port.telemetry.info
+import codes.chriskeenan.home.shared.adapter.storage.settings.SettingsDataStore
+import codes.chriskeenan.home.shared.port.telemetry.Logger
 import com.mooncloak.kodetools.storagex.keyvalue.MutableKeyValueStorage
 import com.mooncloak.kodetools.storagex.keyvalue.settings.SettingsKeyValueStorage
 import com.russhwolf.settings.Settings
@@ -138,8 +138,8 @@ public abstract class DataComponent : DataDependencies {
     @Provides
     @DataScoped
     public fun provideDataStore(
-        store: DefaultDataStore
-    ): DataStore = store
+        settings: Settings
+    ): DataStore = SettingsDataStore(settings)
 
     public companion object
 }
