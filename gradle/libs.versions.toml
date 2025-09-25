@@ -254,6 +254,8 @@ libphonenumber = "8.13.45"
 jakarta-mail = "2.0.3"
 simple-java-mail = "8.12.3"
 
+lettuce = "6.5.4.RELEASE"
+
 [libraries]
 
 # Kotlin
@@ -437,3 +439,5 @@ email-validator = { group = "commons-validator", name = "commons-validator", ver
 phone-libphonenumber = { group = "com.googlecode.libphonenumber", name = "libphonenumber", version.ref = "libphonenumber" }
 smtp-jakarta-mail = { group = "com.sun.mail", name = "jakarta.mail", version.ref = "jakarta-mail" }
 smtp-simple-java-mail = { group = "org.simplejavamail", name = "simple-java-mail", version.ref = "simple-java-mail" }
+
+redis-lettuce = { module = "io.lettuce:lettuce-core", version.ref = "lettuce" }
