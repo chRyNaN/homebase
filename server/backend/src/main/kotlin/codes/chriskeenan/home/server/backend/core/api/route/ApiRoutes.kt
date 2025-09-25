@@ -3,6 +3,7 @@ package codes.chriskeenan.home.server.backend.core.api.route
 import codes.chriskeenan.home.server.backend.feature.BackendFeature
 import codes.chriskeenan.home.server.backend.core.api.model.ApiVersion
 import codes.chriskeenan.home.server.backend.core.route.preflight
+import codes.chriskeenan.home.server.backend.feature.authentication.api.session.AuthenticationSession
 import io.ktor.http.CacheControl
 import io.ktor.http.content.CachingOptions
 import io.ktor.server.plugins.cachingheaders.CachingHeaders
@@ -19,6 +20,9 @@ internal fun Routing.apiRoutes(
             // client that is authorized. This is normal for an API server. Since these API
             // endpoints will be accessed from client apps anyway.
             anyHost()
+
+            allowHeader(AuthenticationSession.HEADER)
+            exposeHeader(AuthenticationSession.HEADER)
         }
 
         // Required for the CORS plugin. Note that this may be required on all API routes that require preflight

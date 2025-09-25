@@ -6,6 +6,7 @@ import codes.chriskeenan.home.server.backend.app.plugin.dataCreepProtectionRoute
 import codes.chriskeenan.home.server.backend.app.plugin.installRateLimiting
 import codes.chriskeenan.home.server.backend.core.route.install
 import codes.chriskeenan.home.server.backend.feature.authentication.api.plugin.homeBase
+import codes.chriskeenan.home.server.backend.feature.authentication.api.session.AuthenticationSession
 import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.application.Application
@@ -28,6 +29,8 @@ import io.ktor.server.plugins.statuspages.StatusPages
 import io.ktor.server.request.path
 import io.ktor.server.response.respond
 import io.ktor.server.routing.routing
+import io.ktor.server.sessions.Sessions
+import io.ktor.server.sessions.header
 import io.netty.handler.codec.compression.StandardCompressionOptions.deflate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
@@ -114,6 +117,10 @@ public fun Application.applicationModule(
             call.application.environment.log.error("Unhandled exception on '${call.request.path()}'", cause)
             call.respond(HttpStatusCode.InternalServerError)
         }
+    }
+
+    install(Sessions) {
+        header<AuthenticationSession>(AuthenticationSession.HEADER)
     }
 
     routing {
