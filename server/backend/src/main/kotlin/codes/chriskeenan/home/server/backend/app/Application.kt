@@ -14,6 +14,7 @@ import io.ktor.server.application.install
 import io.ktor.server.auth.Authentication
 import io.ktor.server.netty.EngineMain
 import io.ktor.server.plugins.cachingheaders.CachingHeaders
+import io.ktor.server.plugins.calllogging.CallLogging
 import io.ktor.server.plugins.compression.Compression
 import io.ktor.server.plugins.compression.gzip
 import io.ktor.server.plugins.compression.identity
@@ -122,6 +123,8 @@ public fun Application.applicationModule(
     install(Sessions) {
         header<AuthenticationSession>(AuthenticationSession.HEADER)
     }
+
+    install(CallLogging)
 
     routing {
         install(this@applicationModule.applicationDependencies.allRoutes)
