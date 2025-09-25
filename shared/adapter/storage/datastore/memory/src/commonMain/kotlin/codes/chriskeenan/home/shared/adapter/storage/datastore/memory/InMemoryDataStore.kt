@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.shared.adapter.storage.memory
+package codes.chriskeenan.home.shared.adapter.storage.datastore.memory
 
 import codes.chriskeenan.home.shared.port.storage.store.DataStore
 import kotlinx.coroutines.flow.Flow

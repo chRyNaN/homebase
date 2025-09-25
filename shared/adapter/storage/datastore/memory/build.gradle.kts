@@ -48,6 +48,12 @@ kotlin {
                 api(libs.kotlinx.serialization.core)
             }
         }
+
+        val jvmMain by getting {
+            dependencies {
+                api(libs.caffeine)
+            }
+        }
     }
 
     compilerOptions {

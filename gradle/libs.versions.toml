@@ -256,6 +256,8 @@ simple-java-mail = "8.12.3"
 
 lettuce = "6.5.4.RELEASE"
 
+caffeine = "3.2.2"
+
 [libraries]
 
 # Kotlin
@@ -441,3 +443,5 @@ smtp-jakarta-mail = { group = "com.sun.mail", name = "jakarta.mail", version.ref
 smtp-simple-java-mail = { group = "org.simplejavamail", name = "simple-java-mail", version.ref = "simple-java-mail" }
 
 redis-lettuce = { module = "io.lettuce:lettuce-core", version.ref = "lettuce" }
+
+caffeine = { module = "com.github.ben-manes.caffeine:caffeine", version.ref = "caffeine" }

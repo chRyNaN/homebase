@@ -47,9 +47,10 @@
             <option value="$PROJECT_DIR$/shared" />
             <option value="$PROJECT_DIR$/shared/adapter" />
             <option value="$PROJECT_DIR$/shared/adapter/storage" />
-            <option value="$PROJECT_DIR$/shared/adapter/storage/memory" />
-            <option value="$PROJECT_DIR$/shared/adapter/storage/redis" />
-            <option value="$PROJECT_DIR$/shared/adapter/storage/settings" />
+            <option value="$PROJECT_DIR$/shared/adapter/storage/datastore" />
+            <option value="$PROJECT_DIR$/shared/adapter/storage/datastore/memory" />
+            <option value="$PROJECT_DIR$/shared/adapter/storage/datastore/redis" />
+            <option value="$PROJECT_DIR$/shared/adapter/storage/datastore/settings" />
             <option value="$PROJECT_DIR$/shared/adapter/telemetry-client" />
             <option value="$PROJECT_DIR$/shared/adapter/telemetry-server" />
             <option value="$PROJECT_DIR$/shared/contract" />
