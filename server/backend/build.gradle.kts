@@ -122,7 +122,6 @@ dependencies {
     implementation(libs.phone.libphonenumber)
 
     // SMTP
-    implementation(libs.smtp.jakarta.mail)
     implementation(libs.smtp.simple.java.mail)
 
 
