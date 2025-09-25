@@ -7,6 +7,7 @@ import codes.chriskeenan.home.server.backend.app.plugin.installRateLimiting
 import codes.chriskeenan.home.server.backend.core.route.install
 import codes.chriskeenan.home.server.backend.feature.authentication.api.plugin.homeBase
 import codes.chriskeenan.home.server.backend.feature.authentication.api.session.AuthenticationSession
+import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.application.Application
@@ -14,6 +15,9 @@ import io.ktor.server.application.install
 import io.ktor.server.auth.Authentication
 import io.ktor.server.netty.EngineMain
 import io.ktor.server.plugins.cachingheaders.CachingHeaders
+import io.ktor.server.plugins.callid.CallId
+import io.ktor.server.plugins.callid.callIdMdc
+import io.ktor.server.plugins.callid.generate
 import io.ktor.server.plugins.calllogging.CallLogging
 import io.ktor.server.plugins.compression.Compression
 import io.ktor.server.plugins.compression.gzip
@@ -124,7 +128,14 @@ public fun Application.applicationModule(
         header<AuthenticationSession>(AuthenticationSession.HEADER)
     }
 
-    install(CallLogging)
+    install(CallLogging) {
+        callIdMdc("call-id")
+    }
+
+    install(CallId) {
+        retrieveFromHeader(HttpHeaders.XRequestId)
+        generate()
+    }
 
     routing {
         install(this@applicationModule.applicationDependencies.allRoutes)
