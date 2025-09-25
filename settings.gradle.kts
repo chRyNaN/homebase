@@ -48,6 +48,7 @@ include(":shared:adapter:telemetry-client")
 include(":shared:adapter:telemetry-server")
 include(":shared:adapter:storage:settings")
 include(":shared:adapter:storage:redis")
+include(":shared:adapter:storage:memory")
 
 include(":client:library:media")
 include(":client:library:game")
