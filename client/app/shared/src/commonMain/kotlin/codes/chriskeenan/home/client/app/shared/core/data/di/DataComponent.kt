@@ -9,7 +9,7 @@ import codes.chriskeenan.home.client.app.shared.core.data.network.plugin.DYNAMIC
 import codes.chriskeenan.home.client.app.shared.core.data.network.plugin.DynamicHost
 import codes.chriskeenan.home.shared.port.storage.store.DataStore
 import codes.chriskeenan.home.shared.port.telemetry.info
-import codes.chriskeenan.home.shared.adapter.storage.settings.SettingsDataStore
+import codes.chriskeenan.home.shared.adapter.storage.datastore.settings.SettingsDataStore
 import codes.chriskeenan.home.shared.port.telemetry.Logger
 import com.mooncloak.kodetools.storagex.keyvalue.MutableKeyValueStorage
 import com.mooncloak.kodetools.storagex.keyvalue.settings.SettingsKeyValueStorage

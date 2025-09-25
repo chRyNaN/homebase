@@ -1,9 +1,10 @@
-package codes.chriskeenan.home.shared.adapter.storage.redis
+package codes.chriskeenan.home.shared.adapter.storage.datastore.redis
 
 import codes.chriskeenan.home.shared.port.storage.store.DataStore
 import io.lettuce.core.RedisClient
 import io.lettuce.core.RedisURI
 import io.lettuce.core.ScanArgs
+import io.lettuce.core.ScanCursor
 import io.lettuce.core.api.StatefulRedisConnection
 import io.lettuce.core.api.async.RedisAsyncCommands
 import kotlinx.coroutines.flow.Flow
@@ -35,7 +36,7 @@ public class RedisDataStore public constructor(
     override suspend fun count(): Int {
         // Use SCAN to count namespaced keys (non-blocking async + await).
         var total = 0
-        var cursor = io.lettuce.core.ScanCursor.INITIAL
+        var cursor = ScanCursor.INITIAL
         val scanArgs = ScanArgs.Builder.matches("$namespace*").limit(1000)
         do {
             val res = async.scan(cursor, scanArgs).await()
@@ -102,7 +103,7 @@ public class RedisDataStore public constructor(
     override suspend fun clear() {
         // SCAN, batch delete (UNLINK if available, else DEL)
         val batched = mutableListOf<String>()
-        var cursor = io.lettuce.core.ScanCursor.INITIAL
+        var cursor = ScanCursor.INITIAL
         val scanArgs = ScanArgs.Builder.matches("$namespace*").limit(1000)
 
         suspend fun flush() {

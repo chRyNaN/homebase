@@ -1,4 +1,4 @@
-package codes.chriskeenan.home.shared.adapter.storage.settings
+package codes.chriskeenan.home.shared.adapter.storage.datastore.settings
 
 import codes.chriskeenan.home.shared.port.storage.store.DataStore
 import com.russhwolf.settings.ExperimentalSettingsApi
